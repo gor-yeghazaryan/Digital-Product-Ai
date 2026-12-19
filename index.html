@@ -1,261 +1,84 @@
 <!DOCTYPE html>
-<html lang="hy" data-theme="dark">
+<html lang="hy">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 360° Հայերեն Ուղեցույց</title>
-  <style>
-    :root {
-      --bg: #0b0f17;
-      --surface: #131a26;
-      --surface-2: #1b2434;
-      --text: #eef2f7;
-      --muted: #9aa7bd;
-      --accent: #4f8cff;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --border: rgba(255, 255, 255, 0.1);
-    }
-    [data-theme="light"] {
-      --bg: #f6f8fb;
-      --surface: #ffffff;
-      --surface-2: #eef2f7;
-      --text: #111827;
-      --muted: #4b5563;
-      --accent: #2563eb;
-      --border: rgba(17, 24, 39, 0.12);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 20px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav, .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    a { color: var(--text); text-decoration: none; font-size: 14px; }
-    button {
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 14px;
-    }
-    button.primary { background: var(--accent); border-color: transparent; color: #fff; }
-    main { max-width: 1040px; margin: 28px auto; padding: 0 20px 64px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      background: var(--surface-2);
-      color: var(--muted);
-    }
-    .badge.ok { background: rgba(34, 197, 94, 0.16); color: var(--ok); }
-    .badge.warn { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
-    .toast {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 12px 16px;
-      border-radius: 12px;
-      display: none;
-      z-index: 50;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 360° — Գործնական ուղեցույց հայերենով</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Armenian -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Armenian:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Armenian"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        bgMain: '#FAFAFA',
+                        cardBg: '#FFFFFF',
+                        charcoal: '#1F2023',
+                        borderSubtle: '#E5E7EB',
+                        gold: '#C8A96B',
+                        goldDark: '#B39355',
+                        goldSoft: '#F7F3EA',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #FAFAFA; color: #1F2023; -webkit-font-smoothing: antialiased; }
+        .card-hover { transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; }
+        .card-hover:hover { transform: translateY(-3px); border-color: #C8A96B; box-shadow: 0 12px 30px -10px rgba(31, 32, 35, 0.08); }
+        .modal-backdrop { transition: opacity 0.2s ease; }
+        .modal-panel { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .toast-enter { transform: translateY(0); opacity: 1; }
+        .toast-leave { transform: translateY(16px); opacity: 0; }
+        .locked-blur { filter: blur(3px); user-select: none; pointer-events: none; }
+        html.dark-theme body { background-color: #121316; color: #F3F4F6; }
+        html.dark-theme nav.sticky { background-color: rgba(18, 19, 22, 0.92); border-color: #2A2D34; }
+        html.dark-theme .bg-bgMain { background-color: #121316; }
+        html.dark-theme .bg-cardBg { background-color: #1B1D22; }
+        html.dark-theme .border-borderSubtle { border-color: #2D3139; }
+        html.dark-theme .text-charcoal { color: #F3F4F6; }
+        html.dark-theme .text-gray-700, html.dark-theme .text-gray-600 { color: #B8BFC9; }
+        html.dark-theme .text-gray-500 { color: #9CA3AF; }
+        html.dark-theme .bg-goldSoft { background-color: rgba(200, 169, 107, 0.14); }
+        html.dark-theme footer { background-color: #17191E; border-color: #2D3139; }
+    </style>
 </head>
-<body>
-  <header>
-    <div class="nav">
-      <strong>AI 360°</strong>
-      <a href="#/modules">Մոդուլներ</a>
-      <a href="#/terms">Պայմաններ</a>
-      <a href="#/refund">Վերադարձ</a>
-    </div>
-    <div class="actions">
-      <span id="accountStatus" class="badge">Մուտք չկա</span>
-      <button id="googleLoginBtn" class="primary">Շարունակել Google-ով</button>
-      <button id="logoutBtn" style="display:none;">Ելք</button>
-      <button id="themeBtn">Թեմա</button>
-    </div>
-  </header>
+<body class="min-h-screen flex flex-col bg-bgMain text-charcoal transition-colors duration-200">
 
-  <main>
-    <section id="appView"></section>
-  </main>
+    <!-- Վերին Նավիգացիա -->
+    <nav class="sticky top-0 z-30 bg-bgMain/90 backdrop-blur-md border-b border-borderSubtle">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <a href="#/modules" data-home-link class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-charcoal text-gold flex items-center justify-center font-bold text-sm tracking-tight shrink-0 shadow-sm">360°</div>
+                <div class="min-w-0">
+                    <div class="text-sm sm:text-base font-bold text-charcoal leading-tight truncate">AI 360°</div>
+                    <div class="text-[11px] sm:text-xs text-gray-500 truncate">Գործնական ուղեցույց հայերենով</div>
+                </div>
+            </a>
 
-  <div id="toast" class="toast"></div>
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <div id="statusBadge" class="hidden xl:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-goldSoft border border-gold/30 text-xs font-semibold text-goldDark">
+                    <span id="statusDot" class="w-2 h-2 rounded-full bg-gold"></span>
+                    <span id="statusText">Նախադիտում (Demo)</span>
+                </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const SUPABASE_URL = 'https://jntdpkbvazsvkhmzhwai.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpudGRwa2J2YXpzdmtobXpod2FpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MjAzOTksImV4cCI6MjExMzE5NjM5OX0.gFehvwr8vPh1y4l97eEkpMeAmMFtNyoDyx2Ac14P7OQ';
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                <button id="themeToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-borderSubtle bg-cardBg text-charcoal text-xs font-semibold hover:border-gold transition-colors">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeLabel" class="hidden sm:inline">Մուգ</span>
+                </button>
 
-    let currentUserEmail = null;
-    let isUnlocked = false;
-    let purchaseRecords = [];
-
-    const MODULES = Array.from({ length: 16 }, (_, i) => ({
-      id: i + 1,
-      title: `Մոդուլ ${i + 1}`,
-      summary: 'Տեղադրիր քո իրական մոդուլի նկարագրությունը և նյութերը։'
-    }));
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.style.display = 'block';
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3500);
-    }
-
-    function updateAccountHeaderUI() {
-      const statusEl = document.getElementById('accountStatus');
-      const loginBtn = document.getElementById('googleLoginBtn');
-      const logoutBtn = document.getElementById('logoutBtn');
-
-      if (!currentUserEmail) {
-        statusEl.textContent = 'Մուտք չկա';
-        statusEl.className = 'badge';
-        loginBtn.style.display = '';
-        logoutBtn.style.display = 'none';
-        return;
-      }
-
-      statusEl.textContent = isUnlocked
-        ? `${currentUserEmail} • Ակտիվ (paid)`
-        : `${currentUserEmail} • Սպասում է հաստատման`;
-      statusEl.className = isUnlocked ? 'badge ok' : 'badge warn';
-      loginBtn.style.display = 'none';
-      logoutBtn.style.display = '';
-    }
-
-    function renderRoute() {
-      const route = location.hash || '#/modules';
-      const view = document.getElementById('appView');
-
-      if (route === '#/terms') {
-        view.innerHTML = `<div class="card"><h2>Օգտագործման պայմաններ</h2><p>Հայալեզու AI 360° ուղեցույցի կանոններ։</p></div>`;
-        return;
-      }
-      if (route === '#/refund') {
-        view.innerHTML = `<div class="card"><h2>Վերադարձի քաղաքականություն</h2><p>Գնումների և հասանելիության կարգավորումներ։</p></div>`;
-        return;
-      }
-
-      const cardsHtml = MODULES.map(m => `
-        <div class="card">
-          <span class="badge ${isUnlocked ? 'ok' : 'warn'}">${isUnlocked ? 'Բաց է' : 'Փակ է'}</span>
-          <h3>${m.title}</h3>
-          <p>${isUnlocked ? m.summary : 'Մուտք գործիր Google-ով և համոզվիր, որ purchases աղյուսակում ունես paid կարգավիճակ։'}</p>
-        </div>
-      `).join('');
-
-      const rowsHtml = purchaseRecords.length
-        ? `<ul>${purchaseRecords.map(r => `<li>${r.email} — ${r.amount} — <strong>${r.status}</strong></li>`).join('')}</ul>`
-        : '<p>Գրանցված գնումներ չեն գտնվել։</p>';
-
-      view.innerHTML = `
-        <div class="card">
-          <h1>AI 360° Հայերեն Ուղեցույց</h1>
-          <p>Հաշիվ․ <strong>${currentUserEmail || 'չմուտքագրված'}</strong> | Հասանելիություն․ <strong>${isUnlocked ? 'Բացված է' : 'Փակ է'}</strong></p>
-          ${rowsHtml}
-        </div>
-        <div class="grid">${cardsHtml}</div>
-      `;
-    }
-
-    async function syncSupabaseSession(session) {
-      const user = session?.user || null;
-      if (!user?.email) {
-        currentUserEmail = null;
-        isUnlocked = false;
-        purchaseRecords = [];
-        updateAccountHeaderUI();
-        renderRoute();
-        return;
-      }
-
-      const email = user.email.toLowerCase();
-      currentUserEmail = email;
-
-      await sb.from('profiles').upsert({
-        id: user.id,
-        email,
-        full_name: user.user_metadata?.full_name || email.split('@')[0],
-        provider: user.app_metadata?.provider || 'google'
-      }, { onConflict: 'id' });
-
-      const { data, error } = await sb
-        .from('purchases')
-        .select('buyer_name, email, amount, method, status, created_at')
-        .eq('email', email)
-        .order('created_at', { ascending: false });
-
-      if (!error && Array.isArray(data)) {
-        purchaseRecords = data;
-        isUnlocked = data.some(r => r.status === 'paid');
-      } else {
-        purchaseRecords = [];
-        isUnlocked = false;
-      }
-
-      updateAccountHeaderUI();
-      renderRoute();
-    }
-
-    document.getElementById('googleLoginBtn').addEventListener('click', async () => {
-      const redirectTo = window.location.origin + window.location.pathname;
-      const { error } = await sb.auth.signInWithOAuth({
-        provider: 'google',
-        options: { redirectTo }
-      });
-      if (error) showToast('Google մուտքի սխալ․ ' + error.message);
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', async () => {
-      await sb.auth.signOut();
-      showToast('Դուրս եկաք հաշվից');
-    });
-
-    document.getElementById('themeBtn').addEventListener('click', () => {
-      const html = document.documentElement;
-      html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-    });
-
-    window.addEventListener('hashchange', renderRoute);
-    sb.auth.onAuthStateChange((_event, session) => {
-      syncSupabaseSession(session);
-    });
-
-    renderRoute();
-  </script>
-</body>
-</html>
+                <div id="accountControls" class="flex items-center gap-1.5">
+                    <button id="openLoginBtn" type="button" class="px-3 py-2 rounded-xl border border-borderSubtle bg-cardBg text-charcoal text-xs sm:text-sm font-semibold hover:border-gold transition-colors">Մուտք</button>
+                    <button id="openRegisterBtn" type="button" class="px-3 py-2 rounded-xl bg-goldSoft text-goldDark border border-gold/40 text-xs sm:text-sm font-semibold hover:bg-gold hover:text-white transition-colors">Գրանցվել</button>
+                </div>
