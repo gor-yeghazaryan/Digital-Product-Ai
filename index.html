@@ -301,6 +301,12 @@
                             <label class="block text-xs font-semibold text-gray-700 mb-1.5">Գաղտնաբառ</label>
                             <input id="authPassword" type="password" placeholder="Առնվազն 6 նիշ" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-bgMain text-sm text-charcoal" />
                         </div>
+                        <div class="flex items-center justify-between pt-0.5">
+                            <button id="forgotPasswordBtn" type="button" class="text-xs font-semibold text-goldDark hover:underline underline-offset-2">
+                                Մոռացել եմ գաղտնաբառը
+                            </button>
+                            <span class="text-[11px] text-gray-400">Հղումը՝ նշված հասցեին</span>
+                        </div>
                         <p id="authError" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2"></p>
                         <button id="authSubmitBtn" type="submit" class="w-full px-5 py-3.5 rounded-xl bg-charcoal text-white text-sm font-semibold hover:bg-black">Մուտք գործել</button>
                     </form>
@@ -319,6 +325,34 @@
                         <button id="profileLogoutBtn" type="button" class="w-full px-4 py-2.5 rounded-xl border border-red-200 bg-red-50 text-red-700 text-xs sm:text-sm font-semibold hover:bg-red-100">Դուրս գալ հաշվից</button>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Password Modal -->
+    <div id="resetPasswordModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <div id="resetBackdrop" class="modal-backdrop absolute inset-0 bg-charcoal/55 backdrop-blur-[2px] opacity-0"></div>
+        <div class="relative z-10 min-h-full flex items-end sm:items-center justify-center p-0 sm:p-4 pointer-events-none">
+            <div id="resetPanel" class="modal-panel pointer-events-auto w-full sm:max-w-md max-h-[92vh] flex flex-col bg-cardBg border border-borderSubtle rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden transform translate-y-6 opacity-0">
+                <div class="flex items-start justify-between gap-4 px-6 py-5 border-b border-borderSubtle">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-xs font-semibold mb-1.5">Հաշվի վերականգնում</span>
+                        <h2 class="text-xl font-bold text-charcoal">Սահմանել նոր գաղտնաբառ</h2>
+                    </div>
+                    <button id="closeResetBtn" type="button" class="p-2 rounded-xl text-gray-400 hover:text-charcoal">✕</button>
+                </div>
+                <form id="resetPasswordForm" class="p-6 space-y-4" novalidate>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1.5">Նոր գաղտնաբառ</label>
+                        <input id="newPasswordInput" type="password" placeholder="Առնվազն 6 նիշ" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-bgMain text-sm text-charcoal" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1.5">Կրկնել նոր գաղտնաբառը</label>
+                        <input id="confirmPasswordInput" type="password" placeholder="Կրկնիր գաղտնաբառը" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-bgMain text-sm text-charcoal" />
+                    </div>
+                    <p id="resetError" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2"></p>
+                    <button id="resetSubmitBtn" type="submit" class="w-full px-5 py-3.5 rounded-xl bg-charcoal text-white text-sm font-semibold hover:bg-black">Պահպանել նոր գաղտնաբառը</button>
+                </form>
             </div>
         </div>
     </div>
@@ -521,7 +555,7 @@
         let activeMainTab = 'modules', activeModuleCat = 'Բոլորը', activePromptCat = 'Բոլորը', activeToolCat = 'Բոլորը', activeGlossaryCat = 'Բոլորը', activeFaqCat = 'Բոլորը';
         let searchQuery = '', promptSearchQuery = '', toolSearchQuery = '', glossarySearchQuery = '', faqSearchQuery = '';
         let favoritePromptIds = new Set(), currentUser = null, purchaseRecords = [], authModalViewMode = 'login', currentModalItem = null, promptVarValues = {};
-        let indexPollTimer = null;
+        let indexPollTimer = null, isRecoveryFlow = false;
 
         try { favoritePromptIds = new Set(JSON.parse(localStorage.getItem(STORAGE_FAVORITES_KEY) || '[]')); } catch (_) {}
 
@@ -532,6 +566,23 @@
             document.getElementById('toastContainer').appendChild(toast);
             requestAnimationFrame(() => toast.classList.replace('toast-leave', 'toast-enter'));
             setTimeout(() => { toast.classList.replace('toast-enter', 'toast-leave'); setTimeout(() => toast.remove(), 300); }, 2600);
+        }
+
+        function setAuthNotice(text, type = 'error') {
+            const errEl = document.getElementById('authError');
+            errEl.classList.remove('text-red-600', 'bg-red-50', 'border-red-200', 'text-emerald-700', 'bg-emerald-50', 'border-emerald-200');
+            if (type === 'success') {
+                errEl.classList.add('text-emerald-700', 'bg-emerald-50', 'border-emerald-200');
+            } else {
+                errEl.classList.add('text-red-600', 'bg-red-50', 'border-red-200');
+            }
+            errEl.textContent = text;
+            errEl.classList.remove('hidden');
+        }
+
+        function hasRecoveryInUrl() {
+            const full = `${window.location.hash || ''}${window.location.search || ''}`.toLowerCase();
+            return full.includes('type=recovery') || full.includes('/reset-password');
         }
 
         function hasPaidPurchase() { return purchaseRecords.some(p => p.status === 'paid'); }
@@ -733,6 +784,16 @@
         }
         function closeAuthModal() { document.getElementById('authBackdrop').classList.add('opacity-0'); document.getElementById('authPanel').classList.add('opacity-0', 'translate-y-6'); setTimeout(() => document.getElementById('authModal').classList.add('hidden'), 220); }
 
+        function openResetPasswordModal() {
+            isRecoveryFlow = true;
+            document.getElementById('resetError').classList.add('hidden');
+            document.getElementById('newPasswordInput').value = '';
+            document.getElementById('confirmPasswordInput').value = '';
+            const m = document.getElementById('resetPasswordModal'); m.classList.remove('hidden');
+            requestAnimationFrame(() => { document.getElementById('resetBackdrop').classList.remove('opacity-0'); document.getElementById('resetPanel').classList.remove('opacity-0', 'translate-y-6'); });
+        }
+        function closeResetPasswordModal() { isRecoveryFlow = false; document.getElementById('resetBackdrop').classList.add('opacity-0'); document.getElementById('resetPanel').classList.add('opacity-0', 'translate-y-6'); setTimeout(() => document.getElementById('resetPasswordModal').classList.add('hidden'), 220); }
+
         function openCheckoutModal() {
             if (currentUser?.email) {
                 if (!document.getElementById('buyerName').value.trim()) document.getElementById('buyerName').value = currentUser.user_metadata?.full_name || currentUser.email.split('@')[0];
@@ -784,6 +845,8 @@
         document.getElementById('authBackdrop').addEventListener('click', closeAuthModal);
         document.getElementById('authSwitchLoginBtn').addEventListener('click', () => openAuthModal('login'));
         document.getElementById('authSwitchRegisterBtn').addEventListener('click', () => openAuthModal('register'));
+        document.getElementById('closeResetBtn').addEventListener('click', closeResetPasswordModal);
+        document.getElementById('resetBackdrop').addEventListener('click', closeResetPasswordModal);
 
         document.getElementById('googleLoginBtn').addEventListener('click', async (e) => {
             e.preventDefault();
@@ -795,19 +858,80 @@
         document.getElementById('logoutBtn').addEventListener('click', logoutHandler);
         document.getElementById('profileLogoutBtn').addEventListener('click', logoutHandler);
 
+        document.getElementById('forgotPasswordBtn').addEventListener('click', async () => {
+            const email = document.getElementById('authEmail').value.trim().toLowerCase();
+            if (!email || !email.includes('@')) {
+                setAuthNotice('Նախ մուտքագրիր այն էլ․ հասցեն, որին ուղարկենք վերականգնման հղումը։', 'error');
+                return;
+            }
+            const redirectTo = `${window.location.origin}${window.location.pathname}#/reset-password`;
+            const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo });
+            if (error) { setAuthNotice(error.message, 'error'); return; }
+            setAuthNotice('Վերականգնման հղումն ուղարկվեց։ Ստուգիր մուտքային նամակները կամ Spam-ը։', 'success');
+            showToast('Գաղտնաբառի վերականգնման նամակն ուղարկվեց');
+        });
+
         document.getElementById('authForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const email = document.getElementById('authEmail').value.trim().toLowerCase();
             const password = document.getElementById('authPassword').value;
             const fullName = document.getElementById('authFullName').value.trim();
-            const errEl = document.getElementById('authError'); errEl.classList.add('hidden');
-            if (!email || !email.includes('@')) { errEl.textContent = 'Մուտքագրեք վավեր էլ․ հասցե։'; errEl.classList.remove('hidden'); return; }
-            if (!password || password.length < 6) { errEl.textContent = 'Գաղտնաբառը պետք է լինի առնվազն 6 նիշ։'; errEl.classList.remove('hidden'); return; }
-            const res = authModalViewMode === 'register'
-                ? await sb.auth.signUp({ email, password, options: { data: { full_name: fullName } } })
-                : await sb.auth.signInWithPassword({ email, password });
-            if (res.error) { errEl.textContent = res.error.message; errEl.classList.remove('hidden'); return; }
-            closeAuthModal(); showToast('Հաջողությամբ կատարվեց');
+            document.getElementById('authError').classList.add('hidden');
+            if (!email || !email.includes('@')) { setAuthNotice('Մուտքագրեք վավեր էլ․ հասցե։', 'error'); return; }
+            if (!password || password.length < 6) { setAuthNotice('Գաղտնաբառը պետք է լինի առնվազն 6 նիշ։', 'error'); return; }
+
+            if (authModalViewMode === 'register') {
+                const res = await sb.auth.signUp({ email, password, options: { data: { full_name: fullName } } });
+                if (res.error) { setAuthNotice(res.error.message, 'error'); return; }
+                const alreadyExists = res.data?.user && Array.isArray(res.data.user.identities) && res.data.user.identities.length === 0;
+                if (alreadyExists) {
+                    setAuthNotice('Այս Gmail-ով հաշիվ արդեն գոյություն ունի։ Օգտագործիր Google մուտքը կամ «Մոռացել եմ գաղտնաբառը»։', 'error');
+                    return;
+                }
+                if (!res.data?.session) {
+                    setAuthNotice('Հաշիվը ստեղծվեց։ Եթե միացված է էլ․ փոստի հաստատումը, նախ հաստատիր նամակով։', 'success');
+                    return;
+                }
+                closeAuthModal(); showToast('Գրանցումը հաջողվեց ✓');
+                return;
+            }
+
+            const res = await sb.auth.signInWithPassword({ email, password });
+            if (res.error) {
+                const code = res.error.code || '';
+                const msg = res.error.message || '';
+                if (code === 'email_not_confirmed' || msg.toLowerCase().includes('not confirmed')) {
+                    setAuthNotice('Էլ․ փոստը դեռ հաստատված չէ։ Ստուգիր մուտքային նամակները կամ Spam-ը։', 'error');
+                } else if (code === 'invalid_credentials' || msg.toLowerCase().includes('invalid login')) {
+                    setAuthNotice('Սխալ էլ․ փոստ կամ գաղտնաբառ (կամ հաշիվը Google-ով է)։', 'error');
+                } else {
+                    setAuthNotice(msg, 'error');
+                }
+                return;
+            }
+            closeAuthModal(); showToast('Հաջողությամբ մուտք գործեցիք ✓');
+        });
+
+        document.getElementById('resetPasswordForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const pass = document.getElementById('newPasswordInput').value;
+            const confirm = document.getElementById('confirmPasswordInput').value;
+            const errEl = document.getElementById('resetError');
+            const btn = document.getElementById('resetSubmitBtn');
+            errEl.classList.add('hidden');
+            if (!pass || pass.length < 6) { errEl.textContent = 'Գաղտնաբառը պետք է լինի առնվազն 6 նիշ։'; errEl.classList.remove('hidden'); return; }
+            if (pass !== confirm) { errEl.textContent = 'Գաղտնաբառերը չեն համընկնում։'; errEl.classList.remove('hidden'); return; }
+            btn.disabled = true;
+            const { data, error } = await sb.auth.updateUser({ password: pass });
+            btn.disabled = false;
+            if (error) { errEl.textContent = error.message; errEl.classList.remove('hidden'); return; }
+            closeResetPasswordModal();
+            window.history.replaceState({}, document.title, `${window.location.origin}${window.location.pathname}#/modules`);
+            if (data?.user) {
+                const { data: sessionData } = await sb.auth.getSession();
+                await syncSupabaseSession(sessionData.session);
+            }
+            showToast('Նոր գաղտնաբառը պահպանվեց ✓');
         });
 
         document.getElementById('openCheckoutBtn').addEventListener('click', openCheckoutModal);
@@ -874,6 +998,14 @@
         document.getElementById('backFromLegalBtn').addEventListener('click', () => switchMainTab(activeMainTab || 'modules'));
         document.querySelectorAll('[data-legal-doc]').forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); showLegalPage(link.getAttribute('data-legal-doc')); }));
 
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            if (!document.getElementById('resetPasswordModal').classList.contains('hidden')) closeResetPasswordModal();
+            else if (!document.getElementById('authModal').classList.contains('hidden')) closeAuthModal();
+            else if (!document.getElementById('checkoutModal').classList.contains('hidden')) closeCheckoutModal();
+            else if (!document.getElementById('detailModal').classList.contains('hidden')) closeDetailModal();
+        });
+
         document.getElementById('searchInput').addEventListener('input', (e) => { searchQuery = e.target.value; renderCards(); });
         document.getElementById('promptsSearchInput').addEventListener('input', (e) => { promptSearchQuery = e.target.value; renderPrompts(); });
         document.getElementById('toolsSearchInput').addEventListener('input', (e) => { toolSearchQuery = e.target.value; renderTools(); });
@@ -898,9 +1030,16 @@
         updateAccountHeaderUI(); updateCurrencyUI(); updateAccessUI();
         initFilters(); renderCards(); renderPrompts(); renderTools(); renderGlossary(); renderFaq();
 
+        const hadRecoveryParam = hasRecoveryInUrl();
+
         sb.auth.onAuthStateChange(async (event, session) => {
             await syncSupabaseSession(session);
-            if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session?.user?.email) {
+            if (event === 'PASSWORD_RECOVERY') {
+                closeAuthModal();
+                openResetPasswordModal();
+                return;
+            }
+            if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session?.user?.email && !isRecoveryFlow && !hasRecoveryInUrl()) {
                 if (window.location.search.includes('code=') || window.location.hash.includes('access_token=')) {
                     window.history.replaceState({}, document.title, `${window.location.origin}${window.location.pathname}#/modules`);
                 }
@@ -915,6 +1054,10 @@
             }
             const { data } = await sb.auth.getSession();
             await syncSupabaseSession(data.session);
+            if (hadRecoveryParam && data.session) {
+                closeAuthModal();
+                openResetPasswordModal();
+            }
         })();
     </script>
 </body>
