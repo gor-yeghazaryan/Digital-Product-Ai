@@ -138,4 +138,1114 @@
                                     <span id="priceMainDisplay" class="text-3xl sm:text-4xl font-bold text-charcoal">12,900 ֏</span>
                                     <span id="priceOldDisplay" class="text-sm text-gray-400 line-through">24,000 ֏</span>
                                 </div>
-                                <button id="currencyToggleBtn" type="button" class="text
+                                <button id="currencyToggleBtn" type="button" class="text-xs text-gray-500 hover:text-goldDark underline underline-offset-2 mb-4 transition-colors">Ցույց տալ դոլարով ($29)</button>
+                                <button id="openCheckoutBtn" type="button" class="w-full px-5 py-3.5 rounded-xl bg-charcoal text-white text-sm font-semibold hover:bg-black active:scale-[0.99] transition-all shadow-md">Ստանալ ամբողջական հասանելիություն</button>
+                                <p class="mt-2.5 text-[11px] text-gray-500">Անմիջական մուտք բոլոր բաժիններին</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Բաժինների Փոխարկիչ -->
+                <div class="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-cardBg border border-borderSubtle shadow-sm" role="tablist">
+                    <button id="tabModulesBtn" type="button" role="tab" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal text-white shadow-sm transition-all"><span>16 Մոդուլներ</span><span class="px-2 py-0.5 rounded-full text-[11px] bg-white/15 text-white">16</span></button>
+                    <button id="tabPromptsBtn" type="button" role="tab" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all"><span>⚡ Prompt-եր</span><span id="promptsTabCount" class="px-2 py-0.5 rounded-full text-[11px] bg-bgMain text-gray-600">24</span></button>
+                    <button id="tabToolsBtn" type="button" role="tab" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all"><span>AI Գործիքներ</span><span class="px-2 py-0.5 rounded-full text-[11px] bg-bgMain text-gray-600">13</span></button>
+                    <button id="tabGlossaryBtn" type="button" role="tab" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all"><span>📖 Բառարան</span><span class="px-2 py-0.5 rounded-full text-[11px] bg-bgMain text-gray-600">36</span><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Անվճար</span></button>
+                    <button id="tabFaqBtn" type="button" role="tab" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all"><span>❓ Հարցեր (FAQ)</span><span class="px-2 py-0.5 rounded-full text-[11px] bg-bgMain text-gray-600">12</span><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Անվճար</span></button>
+                </div>
+            </header>
+
+            <!-- 1. 16 Մոդուլներ -->
+            <div id="modulesSection">
+                <div class="relative max-w-xl mx-auto mb-6">
+                    <input id="searchInput" type="text" placeholder="Որոնել ուղղություն, գործիք կամ prompt..." class="w-full pl-4 pr-10 py-3.5 bg-cardBg border border-borderSubtle rounded-2xl text-sm sm:text-base text-charcoal focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold shadow-sm" />
+                    <button id="clearSearchBtn" type="button" class="hidden absolute inset-y-0 right-0 pr-3.5 text-gray-400 hover:text-charcoal">✕</button>
+                </div>
+                <div id="filterContainer" class="flex items-center sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8"></div>
+                <section id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></section>
+                <div id="emptyState" class="hidden text-center py-16 px-4 bg-cardBg border border-borderSubtle rounded-3xl mt-4">
+                    <h3 class="text-lg font-semibold text-charcoal mb-2">Արդյունք չի գտնվել</h3>
+                    <button id="resetModulesBtn" type="button" class="px-5 py-2.5 rounded-xl bg-charcoal text-white text-sm font-medium">Ցույց տալ բոլոր 16 ուղղությունները</button>
+                </div>
+            </div>
+
+            <!-- 2. Prompt-եր -->
+            <div id="promptsSection" class="hidden">
+                <div class="text-center max-w-2xl mx-auto mb-6">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mb-2">⚡ Պատրաստի Prompt-երի Գրադարան</h2>
+                    <p class="text-sm sm:text-base text-gray-600">Բոլոր 16 մոդուլների prompt-երը + 8 բոնուս գործնական prompt-եր՝ «Սիրելիներ» ֆիլտրով։</p>
+                </div>
+                <div class="relative max-w-xl mx-auto mb-6">
+                    <input id="promptsSearchInput" type="text" placeholder="Որոնել prompt..." class="w-full pl-4 pr-10 py-3.5 bg-cardBg border border-borderSubtle rounded-2xl text-sm sm:text-base shadow-sm" />
+                </div>
+                <div id="promptsFilterContainer" class="flex items-center sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8"></div>
+                <section id="promptsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></section>
+                <div id="promptsEmptyState" class="hidden text-center py-14 bg-cardBg border border-borderSubtle rounded-3xl text-gray-500">Prompt չի գտնվել</div>
+            </div>
+
+            <!-- 3. AI Գործիքներ -->
+            <div id="toolsSection" class="hidden">
+                <div class="text-center max-w-2xl mx-auto mb-6">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mb-2">Ընտրված AI Գործիքների Կատալոգ</h2>
+                    <p class="text-sm sm:text-base text-gray-600">13 գործնական գործիք՝ կատեգորիաների ֆիլտրով և կիրառման օրինակներով։</p>
+                </div>
+                <div class="relative max-w-xl mx-auto mb-6">
+                    <input id="toolsSearchInput" type="text" placeholder="Որոնել գործիք..." class="w-full pl-4 pr-10 py-3.5 bg-cardBg border border-borderSubtle rounded-2xl text-sm sm:text-base shadow-sm" />
+                </div>
+                <div id="toolsFilterContainer" class="flex items-center sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8"></div>
+                <section id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+                <div id="toolsEmptyState" class="hidden text-center py-14 bg-cardBg border border-borderSubtle rounded-3xl text-gray-500">Գործիք չի գտնվել</div>
+            </div>
+
+            <!-- 4. Բառարան (36 - Անվճար) -->
+            <div id="glossarySection" class="hidden">
+                <div class="text-center max-w-2xl mx-auto mb-6">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mb-2">📖 AI-ի հիմնական հասկացությունների բառարան (36)</h2>
+                    <p class="text-sm sm:text-base text-gray-600">Բոլոր 36 տերմիններն անվճար են և հասանելի՝ առանց սահմանափակումների</p>
+                </div>
+                <div class="relative max-w-xl mx-auto mb-6">
+                    <input id="glossarySearchInput" type="text" placeholder="Որոնել տերմին..." class="w-full pl-4 pr-10 py-3.5 bg-cardBg border border-borderSubtle rounded-2xl text-sm sm:text-base shadow-sm" />
+                </div>
+                <div id="glossaryFilterContainer" class="flex items-center sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8"></div>
+                <section id="glossaryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></section>
+                <div id="glossaryEmptyState" class="hidden text-center py-14 bg-cardBg border border-borderSubtle rounded-3xl text-gray-500">Տերմին չի գտնվել</div>
+            </div>
+
+            <!-- 5. FAQ (Անվճար) -->
+            <div id="faqSection" class="hidden">
+                <div class="text-center max-w-2xl mx-auto mb-6">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mb-2">❓ AI-ի Հաճախ Տրվող Հարցեր (FAQ)</h2>
+                    <p class="text-sm sm:text-base text-gray-600">Պատասխաններ ամենահաճախ տրվող հարցերին՝ AI-ի կիրառման, անվտանգության և փաթեթի մասին։</p>
+                </div>
+                <div class="relative max-w-xl mx-auto mb-6">
+                    <input id="faqSearchInput" type="text" placeholder="Որոնել հարց..." class="w-full pl-4 pr-10 py-3.5 bg-cardBg border border-borderSubtle rounded-2xl text-sm sm:text-base shadow-sm" />
+                </div>
+                <div id="faqFilterContainer" class="flex items-center sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8"></div>
+                <section id="faqList" class="max-w-4xl mx-auto space-y-3.5"></section>
+                <div id="faqEmptyState" class="hidden text-center py-14 bg-cardBg border border-borderSubtle rounded-3xl max-w-4xl mx-auto text-gray-500">Հարց չի գտնվել</div>
+            </div>
+        </div>
+
+        <!-- Ամբողջական Իրավական Էջի Տեսք (Նույն էջում) -->
+        <section id="legalPageView" class="hidden max-w-4xl mx-auto space-y-6">
+            <div class="flex items-center justify-between gap-4">
+                <button id="backFromLegalBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-borderSubtle bg-cardBg text-sm font-semibold text-charcoal hover:border-gold transition-colors">
+                    ← Վերադառնալ ուղեցույցին
+                </button>
+                <span id="legalUrlBadge" class="text-xs font-mono text-gray-500 bg-cardBg border border-borderSubtle px-3 py-1.5 rounded-xl"></span>
+            </div>
+
+            <div class="bg-cardBg border border-borderSubtle rounded-3xl p-6 sm:p-10 shadow-sm">
+                <span id="legalBadge" class="inline-block px-3 py-1 rounded-full bg-goldSoft text-goldDark text-xs font-semibold mb-3"></span>
+                <h1 id="legalTitle" class="text-2xl sm:text-4xl font-bold text-charcoal mb-3"></h1>
+                <p id="legalSubtitle" class="text-sm sm:text-base text-gray-600 leading-relaxed mb-2"></p>
+                <p id="legalUpdated" class="text-xs text-gray-400"></p>
+            </div>
+
+            <div id="legalSections" class="space-y-4"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-borderSubtle bg-cardBg py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <p class="text-sm text-charcoal font-bold tracking-wide">AI 360° • Գործնական ուղեցույց հայերենով</p>
+                    <p class="text-xs text-gray-500 mt-0.5">Իրավական և տեղեկատվական բաժինները բացվում են ամբողջ էջով։</p>
+                </div>
+                <nav aria-label="Իրավական և տեղեկատվական մենյու" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-gray-600">
+                    <a href="#/terms" data-legal-doc="terms" class="hover:text-goldDark transition-colors">Օգտագործման պայմաններ</a>
+                    <a href="#/refund" data-legal-doc="refund" class="hover:text-goldDark transition-colors">Վճարում և վերադարձ</a>
+                    <a href="#/privacy" data-legal-doc="privacy" class="hover:text-goldDark transition-colors">Գաղտնիություն</a>
+                    <a href="#/cookies" data-legal-doc="cookies" class="hover:text-goldDark transition-colors">Cookies</a>
+                    <a href="#/contact" data-legal-doc="contact" class="hover:text-goldDark transition-colors">Կապ</a>
+                </nav>
+            </div>
+            <div class="pt-4 border-t border-borderSubtle/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
+                <p class="text-xs text-gray-400">© 2026 AI 360°. Բոլոր իրավունքները պաշտպանված են։</p>
+                <button id="footerRelockBtn" type="button" class="hidden text-xs font-medium text-gray-500 hover:text-goldDark underline underline-offset-2">Կողպել (Demo)</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- Մուտքի / Գրանցման / Պրոֆիլի Մոդալ -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <div id="authBackdrop" class="modal-backdrop absolute inset-0 bg-charcoal/55 backdrop-blur-[2px] opacity-0"></div>
+        <div class="relative z-10 min-h-full flex items-end sm:items-center justify-center p-0 sm:p-4 pointer-events-none">
+            <div id="authPanel" class="modal-panel pointer-events-auto w-full sm:max-w-lg max-h-[92vh] flex flex-col bg-cardBg border border-borderSubtle rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden transform translate-y-6 opacity-0">
+                <div class="flex items-start justify-between gap-4 px-6 py-5 border-b border-borderSubtle">
+                    <div>
+                        <span id="authBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-xs font-semibold mb-1.5">Հաշվի կառավարում</span>
+                        <h2 id="authModalTitle" class="text-xl font-bold text-charcoal">Մուտք գործել AI 360°</h2>
+                    </div>
+                    <button id="closeAuthBtn" type="button" class="p-2 rounded-xl text-gray-400 hover:text-charcoal">✕</button>
+                </div>
+                <div class="p-6 overflow-y-auto space-y-5">
+                    <div id="authModeTabs" class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-bgMain border border-borderSubtle">
+                        <button id="authSwitchLoginBtn" type="button" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-cardBg text-charcoal shadow-sm border border-borderSubtle">Մուտք</button>
+                        <button id="authSwitchRegisterBtn" type="button" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold text-gray-500 hover:text-charcoal">Գրանցվել</button>
+                    </div>
+
+                    <!-- Google Account մուտքի բլոկ -->
+                    <div id="googleAuthBox" class="space-y-3">
+                        <button id="googleLoginBtn" type="button" class="w-full px-4 py-3 rounded-xl border border-borderSubtle bg-bgMain hover:border-gold text-charcoal text-sm font-semibold flex items-center justify-center gap-2.5 transition-colors">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/>
+                                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.27v3.1C3.24 21.3 7.31 24 12 24z"/>
+                                <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.62H1.27C.46 8.23 0 10.06 0 12s.46 3.77 1.27 5.38l4.01-3.1z"/>
+                                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.24 2.7 1.27 6.62l4.01 3.1c.95-2.85 3.6-4.97 6.72-4.97z"/>
+                            </svg>
+                            <span>Շարունակել Google-ով</span>
+                        </button>
+                        <div class="relative flex items-center justify-center">
+                            <div class="border-t border-borderSubtle w-full"></div>
+                            <span class="bg-cardBg px-3 text-[11px] uppercase tracking-wider text-gray-400 shrink-0">կամ էլ․ հասցեով</span>
+                            <div class="border-t border-borderSubtle w-full"></div>
+                        </div>
+                    </div>
+
+                    <form id="authForm" class="space-y-4" novalidate>
+                        <div id="authNameField" class="hidden">
+                            <label class="block text-xs font-semibold text-gray-700 mb-1.5">Անուն, Ազգանուն</label>
+                            <input id="authFullName" type="text" placeholder="Օր․՝ Մարիամ Հակոբյան" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-bgMain text-sm text-charcoal" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1.5">Էլ․ հասցե</label>
+                            <input id="authEmail" type="email" placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-bgMain text-sm text-charcoal" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1.5">Գաղտնաբառ</label>
+                            <input id="authPassword" type="password" placeholder="Առնվազն 6 նիշ" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-bgMain text-sm text-charcoal" />
+                        </div>
+                        <p id="authError" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2"></p>
+                        <button id="authSubmitBtn" type="submit" class="w-full px-5 py-3.5 rounded-xl bg-charcoal text-white text-sm font-semibold hover:bg-black">Մուտք գործել</button>
+                    </form>
+
+                    <div id="accountProfileView" class="hidden space-y-4">
+                        <div class="p-4 rounded-2xl bg-bgMain border border-borderSubtle space-y-1">
+                            <div class="text-xs text-gray-500">Մուտք գործած հաշիվ</div>
+                            <div id="profileNameText" class="text-base font-bold text-charcoal"></div>
+                            <div id="profileEmailText" class="text-xs text-gray-600"></div>
+                            <div id="profileProviderText" class="text-[11px] text-gray-400"></div>
+                            <div id="profilePurchaseStatus" class="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-goldSoft text-goldDark"></div>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-charcoal mb-2.5">Գնումների գրանցամատյան (ով է գնել փաթեթը)</h3>
+                            <div id="purchasesHistoryList" class="space-y-2.5 max-h-56 overflow-y-auto pr-1"></div>
+                        </div>
+                        <button id="profileLogoutBtn" type="button" class="w-full px-4 py-2.5 rounded-xl border border-red-200 bg-red-50 text-red-700 text-xs sm:text-sm font-semibold hover:bg-red-100">Դուրս գալ հաշվից</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <div id="checkoutBackdrop" class="modal-backdrop absolute inset-0 bg-charcoal/50 backdrop-blur-[2px] opacity-0"></div>
+        <div class="relative z-10 min-h-full flex items-end sm:items-center justify-center p-0 sm:p-4 pointer-events-none">
+            <div id="checkoutPanel" class="modal-panel pointer-events-auto w-full sm:max-w-lg max-h-[92vh] flex flex-col bg-cardBg border border-borderSubtle rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden transform translate-y-6 opacity-0">
+                <div class="flex items-start justify-between gap-4 px-6 py-5 border-b border-borderSubtle">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-xs font-semibold mb-1.5">Supabase Checkout • Գրանցում</span>
+                        <h2 class="text-xl font-bold text-charcoal">AI 360° Ամբողջական Փաթեթ</h2>
+                    </div>
+                    <button id="closeCheckoutBtn" type="button" class="p-2 rounded-xl text-gray-400 hover:text-charcoal">✕</button>
+                </div>
+                <div id="checkoutFormView" class="p-6 overflow-y-auto space-y-5">
+                    <div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-bgMain border border-borderSubtle">
+                        <span class="text-sm font-semibold text-charcoal">Ընդհանուր վճարման գումար</span>
+                        <span id="checkoutPriceText" class="text-xl font-bold text-charcoal">12,900 ֏</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-bgMain border border-borderSubtle">
+                        <button id="tabCardBtn" type="button" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-cardBg text-charcoal shadow-sm border border-borderSubtle">Բանկային քարտ</button>
+                        <button id="tabWalletBtn" type="button" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold text-gray-500">Idram / Telcell</button>
+                    </div>
+                    <form id="checkoutForm" class="space-y-4" novalidate>
+                        <input id="buyerName" type="text" placeholder="Անուն, Ազգանուն" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-bgMain text-sm text-charcoal" />
+                        <input id="buyerEmail" type="email" placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-bgMain text-sm text-charcoal" />
+                        <div id="cardFieldsGroup" class="space-y-3">
+                            <input id="cardNumber" type="text" placeholder="4000 1234 5678 9010" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-bgMain text-sm text-charcoal" />
+                            <div class="grid grid-cols-2 gap-3">
+                                <input id="cardExpiry" type="text" placeholder="08/28" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-bgMain text-sm text-charcoal" />
+                                <input id="cardCvc" type="text" placeholder="123" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-bgMain text-sm text-charcoal" />
+                            </div>
+                        </div>
+                        <div id="walletFieldsGroup" class="hidden space-y-3">
+                            <input id="walletPhone" type="tel" placeholder="+374 99 123456" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-bgMain text-sm text-charcoal" />
+                        </div>
+                        <p id="checkoutError" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2"></p>
+                        <button id="paySubmitBtn" type="submit" class="w-full px-5 py-3.5 rounded-xl bg-charcoal text-white text-sm font-semibold hover:bg-black"><span id="payBtnText">Գրանցել հայտը (12,900 ֏)</span></button>
+                    </form>
+                </div>
+                <div id="checkoutProcessingView" class="hidden p-10 text-center space-y-4">
+                    <div class="w-12 h-12 rounded-full border-4 border-goldSoft border-t-gold animate-spin mx-auto"></div>
+                    <h3 class="text-lg font-bold text-charcoal">Հայտը գրանցվում է...</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <div id="modalBackdrop" class="modal-backdrop absolute inset-0 bg-charcoal/40 backdrop-blur-[2px] opacity-0"></div>
+        <div class="relative z-10 min-h-full flex items-end sm:items-center justify-center p-0 sm:p-4 pointer-events-none">
+            <div id="modalPanel" class="modal-panel pointer-events-auto w-full sm:max-w-2xl max-h-[90vh] flex flex-col bg-cardBg border border-borderSubtle rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden transform translate-y-6 opacity-0">
+                <div class="flex items-start justify-between gap-4 px-6 py-5 border-b border-borderSubtle bg-cardBg sticky top-0 z-10">
+                    <div>
+                        <span id="modalBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-xs font-semibold mb-1.5"></span>
+                        <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold text-charcoal"></h2>
+                    </div>
+                    <button id="closeModalBtn" type="button" class="p-2 rounded-xl text-gray-400 hover:text-charcoal">✕</button>
+                </div>
+                <div class="p-6 overflow-y-auto space-y-6">
+                    <p id="modalDescription" class="text-sm sm:text-base text-gray-700 leading-relaxed"></p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-4 rounded-2xl bg-bgMain border border-borderSubtle"><h3 class="text-xs font-bold uppercase text-charcoal mb-1.5">Ե՞րբ օգտագործել</h3><p id="modalUseCase" class="text-xs sm:text-sm text-gray-600"></p></div>
+                        <div class="p-4 rounded-2xl bg-bgMain border border-borderSubtle"><h3 class="text-xs font-bold uppercase text-charcoal mb-1.5">Գործիքների տրամաբանություն</h3><p id="modalToolsLogic" class="text-xs sm:text-sm text-gray-600"></p></div>
+                    </div>
+                    <div id="promptVarsBox" class="hidden p-4 rounded-2xl bg-goldSoft/50 border border-gold/30 space-y-3">
+                        <h3 class="text-xs font-bold uppercase text-goldDark">Լրացրու փոփոխականները</h3>
+                        <div id="promptVarsInputs" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <h3 class="text-xs font-bold uppercase text-goldDark">Պատրաստի Prompt</h3>
+                            <button id="copyPromptBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-charcoal text-white text-xs font-semibold"><span id="copyBtnText">Պատճենել Prompt-ը</span></button>
+                        </div>
+                        <div class="rounded-2xl bg-[#1F2023] text-gray-100 p-4 sm:p-5"><pre id="modalPrompt" class="font-sans text-sm whitespace-pre-wrap break-words"></pre></div>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-bold uppercase text-charcoal mb-3">QA Ստուգաթերթ</h3>
+                        <ul id="modalChecklist" class="space-y-2.5"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // ==================== SUPABASE CONFIG ====================
+        const SUPABASE_URL = 'https://jntdpkbvazsvkhmzhwai.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpudGRwa2J2YXpzdmtobXpod2FpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MjAzOTksImV4cCI6MjExMzE5NjM5OX0.gFehvwr8vPh1y4l97eEkpMeAmMFtNyoDyx2Ac14P7OQ';
+        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+            auth: {
+                persistSession: true,
+                autoRefreshToken: true,
+                detectSessionInUrl: true
+            }
+        });
+
+        // ==================== ՏՎՅԱԼՆԵՐ ====================
+        const MODULE_CATEGORIES = ['Բոլորը', 'Հիմունքներ', 'Բիզնես և Վաճառք', 'Կոնտենտ և Դիզայն', 'Տեխնիկական և Տվյալներ', 'Աշխատանք և Առօրյա'];
+        const DIRECTIONS = [
+            { id: 1, preview: true, title: 'Հիմունքներ և անվտանգություն', category: 'Հիմունքներ', shortDesc: 'Ինչ է AI-ը, սահմանափակումները և տվյալների պաշտպանությունը։', description: 'Անվտանգության և հալյուցինացիաների հիմունքներ։', useCase: 'Թիմային կանոնների սահմանում։', toolsLogic: 'ChatGPT / Claude / Gemini։', prompt: 'Բացատրիր [ոլորտի անունը] ոլորտում AI-ի անվտանգ կիրառումը՝ նշելով տվյալների պաշտպանության կանոնները։', checklist: ['Հանե՞լ ես անձնական տվյալները։', 'Ստուգվա՞ծ են փաստերը։'] },
+            { id: 2, preview: true, title: 'Prompt Engineering-ի հիմքեր', category: 'Հիմունքներ', shortDesc: 'Դեր, համատեքստ, սահմանափակումներ և ֆորմատ։', description: 'Ճիշտ հարցադրում կազմելու արվեստը։', useCase: 'Ընդհանուր պատասխանների բարելավում։', toolsLogic: 'Ցանկացած LLM։', prompt: 'Բարելավիր հետևյալ prompt-ը՝ «[սևագիր prompt]»՝ ավելացնելով դեր, համատեքստ և կառուցվածքային ելք։', checklist: ['Նշվա՞ծ է լսարանը։', 'Կա՞ կոնկրետ ֆորմատ։'] },
+            { id: 3, preview: false, title: 'Մարքեթինգ և SMM', category: 'Բիզնես և Վաճառք', shortDesc: 'Կոնտենտ պլաններ, hook-եր և արշավների կառուցվածք։', description: 'Սոցցանցերի ռազմավարություն և վաճառող տեքստեր։', useCase: 'Instagram / TikTok / LinkedIn արշավներ։', toolsLogic: 'ChatGPT + Canva Magic Studio։', prompt: 'Կազմիր 14-օրյա SMM կոնտենտ պլան [բրենդի անունը] բրենդի համար՝ [թիրախային լսարան] լսարանի համար։', checklist: ['Կա՞ հստակ CTA։', 'Համապատասխանո՞ւմ է բրենդի tone-ին։'] },
+            { id: 4, preview: false, title: 'Վաճառք և CRM', category: 'Բիզնես և Վաճառք', shortDesc: 'Առաջարկներ, առարկությունների մշակում և follow-up։', description: 'Վաճառքի սցենարների արագացում։', useCase: 'B2B և B2C նամակագրություն։', toolsLogic: 'Claude / ChatGPT։', prompt: 'Գրիր կարճ follow-up նամակ [հաճախորդի անունը] հաճախորդին՝ [առաջարկվող ծառայություն] առաջարկի շուրջ։', checklist: ['Ներառվա՞ծ է հաջորդ քայլը։'] },
+            { id: 5, preview: false, title: 'E-commerce և Shopify', category: 'Բիզնես և Վաճառք', shortDesc: 'Ապրանքի նկարագրություններ, SEO և փաթեթավորման տեքստեր։', description: 'Օնլայն խանութի կոնվերսիայի բարձրացում։', useCase: 'Քարտերի օպտիմալացում։', toolsLogic: 'ChatGPT + Midjourney։', prompt: 'Գրիր վաճառող ապրանքի նկարագրություն [ապրանքի անունը] համար՝ 3 առավելությամբ և FAQ-ով։', checklist: ['Հստա՞կ են չափսերն ու նյութը։'] },
+            { id: 6, preview: false, title: 'Պատկերի գեներացիա', category: 'Կոնտենտ և Դիզայն', shortDesc: 'Studio լուսանկարներ, վիզուալ հայեցակարգեր և ոճեր։', description: 'Տեսողական նյութերի արագ ստեղծում։', useCase: 'Բաներներ և moodboard-եր։', toolsLogic: 'Midjourney / Gemini։', prompt: 'Ստեղծիր մինիմալիստական studio լուսանկար [ապրանքի անունը] համար՝ [լուսավորության ոճ] լուսավորությամբ։', checklist: ['Չկա՞ն աղավաղված տեքստեր։'] },
+            { id: 7, preview: false, title: 'Տեսանյութ և Reels', category: 'Կոնտենտ և Դիզայն', shortDesc: 'Սցենարներ, ենթագրեր և կարճ հոլովակների մոնտաժ։', description: 'Կարճ ֆորմատի վիդեո արտադրություն։', useCase: 'Reels / Shorts / TikTok։', toolsLogic: 'CapCut AI + Runway։', prompt: 'Գրիր 30 վայրկյանանոց Reels-ի սցենար [թեմայի անունը] թեմայով՝ առաջին 3 վայրկյանի hook-ով։', checklist: ['Կա՞ տեսողական փոփոխություն։'] },
+            { id: 8, preview: false, title: 'Ձայն և Ավատարներ', category: 'Կոնտենտ և Դիզայն', shortDesc: 'Voiceover, սցենարների հնչյունավորում և թվային հաղորդավարներ։', description: 'Աուդիո և ավատարային ներկայացումներ։', useCase: 'Ուսուցողական հոլովակներ։', toolsLogic: 'ElevenLabs։', prompt: 'Պատրաստիր բնական հայերեն voiceover տեքստ [թեմայի անունը] մասին՝ դադարների նշումով։', checklist: ['Արտասանությունը բնական է՞։'] },
+            { id: 9, preview: false, title: 'Կոդ և Vibe Coding', category: 'Տեխնիկական և Տվյալներ', shortDesc: 'Landing էջեր, բաղադրիչներ և արագ debug։', description: 'Ծրագրային նախատիպերի ստեղծում։', useCase: 'MVP և վեբ գործիքներ։', toolsLogic: 'Cursor / Claude։', prompt: 'Գրիր մաքուր և մեկնաբանված կոդ [ֆունկցիայի նպատակը] խնդրի լուծման համար։', checklist: ['Կա՞ error handling։'] },
+            { id: 10, preview: false, title: 'Տվյալների վերլուծություն', category: 'Տեխնիկական և Տվյալներ', shortDesc: 'Աղյուսակներ, KPI ամփոփումներ և միտումներ։', description: 'Թվային տվյալներից գործնական եզրակացություններ։', useCase: 'Շաբաթական հաշվետվություններ։', toolsLogic: 'ChatGPT / NotebookLM։', prompt: 'Վերլուծիր [տվյալների աղբյուրը] տվյալները և առանձնացրու 3 հիմնական անկում կամ աճ։', checklist: ['Ստուգվա՞ծ են բանաձևերը։'] },
+            { id: 11, preview: false, title: 'Ավտոմատացում և Agents', category: 'Տեխնիկական և Տվյալներ', shortDesc: 'Trigger → Action հոսքեր և ծանուցումներ։', description: 'Կրկնվող պրոցեսների ավտոմատացում։', useCase: 'Հայտերի և նամակների մշակում։', toolsLogic: 'Zapier / Make։', prompt: 'Նախագծիր ավտոմատացման workflow՝ [սկզբնական trigger] իրադարձությունից մինչև [վերջնական action]։', checklist: ['Կա՞ fallback սխալի դեպքում։'] },
+            { id: 12, preview: false, title: 'Հետազոտություն և RAG', category: 'Տեխնիկական և Տվյալներ', shortDesc: 'Փաստաթղթերի ամփոփում և աղբյուրների համեմատություն։', description: 'Արագ ուսումնասիրություն մեծ նյութերից։', useCase: 'Շուկայի և մրցակիցների վերլուծություն։', toolsLogic: 'Perplexity / NotebookLM։', prompt: 'Ամփոփիր [փաստաթղթի թեման] նյութը՝ առանձնացնելով փաստերը և չհաստատված պնդումները։', checklist: ['Նշվա՞ծ են աղբյուրները։'] },
+            { id: 13, preview: false, title: 'Նամակագրություն և PR', category: 'Աշխատանք և Առօրյա', shortDesc: 'Պաշտոնական նամակներ, մամլո հաղորդագրություններ։', description: 'Հաղորդակցության ստանդարտացում։', useCase: 'Գործընկերային նամակներ։', toolsLogic: 'Claude / ChatGPT։', prompt: 'Գրիր քաղաքավարի և հստակ նամակ [հասցեատերը] հասցեատիրոջը՝ [հիմնական նպատակը] նպատակով։', checklist: ['Պահպանվա՞ծ է ճշգրիտ տոնը։'] },
+            { id: 14, preview: false, title: 'Կրթություն և Ուսուցում', category: 'Աշխատանք և Առօրյա', shortDesc: 'Թեմաների պարզ բացատրություն և ինքնաստուգում։', description: 'Անձնական AI դաստիարակ։', useCase: 'Նոր մասնագիտության յուրացում։', toolsLogic: 'NotebookLM / Gemini։', prompt: 'Բացատրիր [թեմայի անունը] թեման պարզ օրինակով և տուր 5 ստուգող հարց։', checklist: ['Կա՞ գործնական վարժություն։'] },
+            { id: 15, preview: false, title: 'Ժամանակի կառավարում', category: 'Աշխատանք և Առօրյա', shortDesc: 'Օրվա պլանավորում, առաջնահերթություններ և հանդիպումներ։', description: 'Անձնական արտադրողականության համակարգ։', useCase: 'Շաբաթական sprint-եր։', toolsLogic: 'Notion AI / ChatGPT։', prompt: 'Կազմիր առաջնահերթությունների ցանկ հետևյալ գործերից՝ [գործերի ցանկ]՝ օգտագործելով Eisenhower մատրիցան։', checklist: ['Թողնվա՞ծ է բուֆերային ժամ։'] },
+            { id: 16, preview: false, title: 'Արտադրանքի և UX մտածողություն', category: 'Աշխատանք և Առօրյա', shortDesc: 'User stories, onboarding և հաճախորդի ճանապարհ։', description: 'Պրոդուկտային որոշումների արագացում։', useCase: 'Նոր ֆունկցիայի նախագծում։', toolsLogic: 'ChatGPT / Claude։', prompt: 'Գրիր user story-ներ և acceptance criteria [ֆունկցիայի անունը] ֆունկցիայի համար։', checklist: ['Հաշվի առնվա՞ծ են edge case-երը։'] }
+        ];
+
+        const BONUS_PROMPTS = [
+            { id: 101, title: 'Landing Page-ի վերնագիր և ենթավերնագիր', category: 'Բիզնես և Վաճառք', prompt: 'Առաջարկիր 5 տարբերակ [պրոդուկտի անունը] համար՝ կենտրոնանալով հիմնական օգուտի վրա։' },
+            { id: 102, title: 'Հակիրճ ժողովի արձանագրություն', category: 'Աշխատանք և Առօրյա', prompt: 'Առանձնացրու որոշումները, պատասխանատուներին և ժամկետները՝ [ժողովի նշումներ] տեքստից։' },
+            { id: 103, title: 'SEO Meta Title և Description', category: 'Բիզնես և Վաճառք', prompt: 'Գրիր հայերեն SEO meta title և description [էջի թեման] էջի համար։' },
+            { id: 104, title: 'Bug Report-ի կառուցվածք', category: 'Տեխնիկական և Տվյալներ', prompt: 'Ձևակերպիր bug report՝ [խնդրի նկարագրությունը] համար՝ վերարտադրման քայլերով։' },
+            { id: 105, title: 'Առարկության պատասխան (Թանկ է)', category: 'Բիզնես և Վաճառք', prompt: 'Գրիր 3 տարբերակ՝ ինչպես պատասխանել «թանկ է» առարկությանը [ծառայության անունը] դեպքում։' },
+            { id: 106, title: 'Սցենարից Carousel տեքստ', category: 'Կոնտենտ և Դիզայն', prompt: 'Վերածիր [հոդվածի թեման] 7 սլայդանոց Instagram carousel-ի։' },
+            { id: 107, title: 'JSON ֆորմատով արդյունք', category: 'Տեխնիկական և Տվյալներ', prompt: 'Վերադարձրու տվյալները մաքուր JSON ֆորմատով՝ [դաշտերի ցանկ] դաշտերով։' },
+            { id: 108, title: 'Շաբաթվա ամփոփում թիմի համար', category: 'Աշխատանք և Առօրյա', prompt: 'Ամփոփիր շաբաթվա ձեռքբերումները և հաջորդ շաբաթվա ֆոկուսը՝ [թիմի անունը] համար։' }
+        ];
+
+        const TOOL_CATEGORIES = ['Բոլորը', 'Տեքստ և Չաթ', 'Վիզուալ և Վիդեո', 'Կոդ և Ավտոմատացում'];
+        const AI_TOOLS = [
+            { id: 1, preview: true, name: 'ChatGPT', category: 'Տեքստ և Չաթ', tier: 'Freemium', purpose: 'Ունիվերսալ AI օգնական։', bestUse: 'Նամակներ, գաղափարներ և վերլուծություն։' },
+            { id: 2, preview: true, name: 'Claude', category: 'Տեքստ և Չաթ', tier: 'Freemium', purpose: 'Երկար տեքստերի և կոդի խորը մշակում։', bestUse: 'Խմբագրում և ճարտարապետություն։' },
+            { id: 3, preview: true, name: 'Gemini', category: 'Տեքստ և Չաթ', tier: 'Freemium', purpose: 'Մուլտիմոդալ աշխատանք Google էկոհամակարգում։', bestUse: 'Փաստաթղթեր և արագ հարցումներ։' },
+            { id: 4, preview: false, name: 'Midjourney', category: 'Վիզուալ և Վիդեո', tier: 'Paid', purpose: 'Բարձր որակի պատկերների գեներացիա։', bestUse: 'Բրենդային վիզուալներ։' },
+            { id: 5, preview: false, name: 'Canva Magic Studio', category: 'Վիզուալ և Վիդեո', tier: 'Freemium', purpose: 'Արագ դիզայն և սոցցանցային ձևանմուշներ։', bestUse: 'SMM փաթեթներ։' },
+            { id: 6, preview: false, name: 'Runway', category: 'Վիզուալ և Վիդեո', tier: 'Freemium', purpose: 'AI տեսանյութի ստեղծում և խմբագրում։', bestUse: 'Կարճ տեսարաններ։' },
+            { id: 7, preview: false, name: 'CapCut AI', category: 'Վիզուալ և Վիդեո', tier: 'Freemium', purpose: 'Ավտոմատ ենթագրեր և Reels մոնտաժ։', bestUse: 'TikTok / Reels։' },
+            { id: 8, preview: false, name: 'ElevenLabs', category: 'Վիզուալ և Վիդեո', tier: 'Freemium', purpose: 'Բնական ձայնային գեներացիա։', bestUse: 'Voiceover։' },
+            { id: 9, preview: false, name: 'Cursor', category: 'Կոդ և Ավտոմատացում', tier: 'Freemium', purpose: 'AI կոդային միջավայր։', bestUse: 'Vibe Coding։' },
+            { id: 10, preview: false, name: 'Zapier / Make', category: 'Կոդ և Ավտոմատացում', tier: 'Freemium', purpose: 'Հավելվածների ավտոմատացում։', bestUse: 'CRM և ծանուցումներ։' },
+            { id: 11, preview: false, name: 'Perplexity', category: 'Տեքստ և Չաթ', tier: 'Freemium', purpose: 'Աղբյուրներով որոնում։', bestUse: 'Շուկայի հետազոտություն։' },
+            { id: 12, preview: false, name: 'NotebookLM', category: 'Տեքստ և Չաթ', tier: 'Free', purpose: 'Աշխատանք սեփական աղբյուրների հետ։', bestUse: 'Գիտելիքի բազա։' },
+            { id: 13, preview: false, name: 'Notion AI', category: 'Կոդ և Ավտոմատացում', tier: 'Paid', purpose: 'Նշումների և պրոդուկտի փաստաթղթեր։', bestUse: 'Թիմային wiki։' }
+        ];
+
+        const GLOSSARY_CATEGORIES = ['Բոլորը', 'Հիմունքներ', 'Չաթ և Prompt-եր', 'Մեդիա և Ավատարներ', 'Գնագոյացում', 'Կոդ և Ավտոմատացում', 'Վեբ և Մարքեթինգ'];
+        const AI_GLOSSARY = [
+            { id: 1, term: 'AI (Artificial Intelligence)', category: 'Հիմունքներ', definition: 'Արհեստական բանականություն։ Տեխնոլոգիաների ամբողջություն, որը համակարգիչներին հնարավորություն է տալիս կատարել մարդկային բանականություն պահանջող առաջադրանքներ։', example: 'Տեքստի, պատկերի կամ կոդի ավտոմատ մշակում։' },
+            { id: 2, term: 'Generative AI', category: 'Հիմունքներ', definition: 'Գեներատիվ AI, որը ստեղծում է նոր բովանդակություն՝ տեքստ, պատկեր, ձայն, տեսանյութ և կոդ։', example: 'Նոր գովազդային տեքստի գրում։' },
+            { id: 3, term: 'Model', category: 'Հիմունքներ', definition: 'Տվյալների հիման վրա մարզված համակարգ, որը ճանաչում է օրինաչափություններ և կատարում առաջադրանքներ։', example: 'GPT, Claude կամ Gemini մոդելներ։' },
+            { id: 4, term: 'LLM', category: 'Հիմունքներ', definition: 'Լեզվային մեծ մոդել՝ տեքստ մշակելու և գեներացնելու համար։', example: 'Ամփոփում, թարգմանություն և չաթ։' },
+            { id: 5, term: 'Chatbot', category: 'Չաթ և Prompt-եր', definition: 'Ծրագիր, որը զրուցում է օգտատիրոջ հետ՝ կանոններով կամ AI-ով։', example: 'Կայքի աջակցության բոտ։' },
+            { id: 6, term: 'AI Chat', category: 'Չաթ և Prompt-եր', definition: 'Միջավայր՝ AI-ի հետ երկխոսության համար։', example: 'ChatGPT, Claude, Gemini։' },
+            { id: 7, term: 'Prompt', category: 'Չաթ և Prompt-եր', definition: 'Հրահանգ կամ հարց՝ ցանկալի արդյունք ստանալու համար։', example: '«Գրիր 3 hook Instagram-ի համար»։' },
+            { id: 8, term: 'Context', category: 'Չաթ և Prompt-եր', definition: 'Այն տեղեկությունը, որը AI-ը հաշվի է առնում պատասխանելիս։', example: 'Ապրանքի նկարագրություն և լսարան։' },
+            { id: 9, term: 'Hallucination', category: 'Հիմունքներ', definition: 'Երբ AI-ը ներկայացնում է չհաստատված կամ սխալ փաստ՝ վստահ տոնով։', example: 'Միշտ ստուգիր թվերն ու հղումները։' },
+            { id: 10, term: 'AI Assistant', category: 'Չաթ և Prompt-եր', definition: 'Օգնական՝ առօրյա և աշխատանքային խնդիրների համար։', example: 'Նամակների սևագրում։' },
+            { id: 11, term: 'AI Agent', category: 'Չաթ և Prompt-եր', definition: 'Համակարգ, որն ինքնուրույն ընտրում է քայլեր և գործիքներ՝ նպատակին հասնելու համար։', example: 'Հայտի ստուգում և CRM թարմացում։' },
+            { id: 12, term: 'AI Memory', category: 'Չաթ և Prompt-եր', definition: 'Նախորդ զրույցներից կարևոր փաստերի պահպանում։', example: 'Բրենդի ոճի հիշում։' },
+            { id: 13, term: 'Custom Instructions', category: 'Չաթ և Prompt-եր', definition: 'Մշտական նախասիրություններ՝ AI-ի պատասխանների ձևի մասին։', example: '«Պատասխանիր կարճ և հայերեն»։' },
+            { id: 14, term: 'Text-to-Image', category: 'Մեդիա և Ավատարներ', definition: 'Պատկերի ստեղծում տեքստային նկարագրությունից։', example: 'Ապրանքի ֆոնի փոփոխություն։' },
+            { id: 15, term: 'Text-to-Video', category: 'Մեդիա և Ավատարներ', definition: 'Տեսանյութի ստեղծում տեքստից։', example: 'Կարճ կոնցեպտային հոլովակ։' },
+            { id: 16, term: 'Image-to-Video', category: 'Մեդիա և Ավատարներ', definition: 'Անշարժ նկարին շարժում հաղորդելու տեխնոլոգիա։', example: 'Ֆոտոյի աշխուժացում։' },
+            { id: 17, term: 'Voiceover', category: 'Մեդիա և Ավատարներ', definition: 'Ձայնային ուղեկցություն տեսանյութի համար։', example: 'Reels-ի հնչյունավորում։' },
+            { id: 18, term: 'Voice Cloning', category: 'Մեդիա և Ավատարներ', definition: 'Ձայնի թվային նմանակի ստեղծում համաձայնությամբ։', example: 'Հեղինակային ձայնի շարունակականություն։' },
+            { id: 19, term: 'AI Avatar', category: 'Մեդիա և Ավատարներ', definition: 'Թվային կերպար՝ տեքստ ներկայացնելու համար։', example: 'Վիրտուալ հաղորդավար։' },
+            { id: 20, term: 'Deepfake', category: 'Մեդիա և Ավատարներ', definition: 'Իրականի տպավորություն ստեղծող սինթետիկ մեդիա։', example: 'Անհրաժեշտ է պիտակավորում և էթիկա։' },
+            { id: 21, term: 'Free', category: 'Գնագոյացում', definition: 'Անվճար տարբերակ՝ սահմանափակումներով։', example: 'Փորձարկման փուլ։' },
+            { id: 22, term: 'Freemium', category: 'Գնագոյացում', definition: 'Հիմնականը անվճար է, լրացուցիչը՝ վճարովի։', example: 'Canva / ChatGPT։' },
+            { id: 23, term: 'Paid', category: 'Գնագոյացում', definition: 'Վճարովի տարբերակ։', example: 'Pro պլաններ։' },
+            { id: 24, term: 'Subscription', category: 'Գնագոյացում', definition: 'Պարբերական բաժանորդագրություն։', example: 'Ամսական վճար։' },
+            { id: 25, term: 'Credits', category: 'Գնագոյացում', definition: 'Միավորներ՝ գործառույթների օգտագործման դիմաց։', example: 'Վիդեո գեներացիայի կրեդիտներ։' },
+            { id: 26, term: 'Pay-as-you-go', category: 'Գնագոյացում', definition: 'Վճարում՝ ըստ փաստացի ծավալի։', example: 'API օգտագործում։' },
+            { id: 27, term: 'API', category: 'Կոդ և Ավտոմատացում', definition: 'Ծրագրերի միջև տվյալների փոխանակման միջերես։', example: 'AI-ի միացում կայքին։' },
+            { id: 28, term: 'API Key', category: 'Կոդ և Ավտոմատացում', definition: 'Գաղտնի բանալի՝ API մուտքի համար։', example: 'Չի կարելի հրապարակել կոդում։' },
+            { id: 29, term: 'Open Source', category: 'Հիմունքներ', definition: 'Բաց կոդով ծրագրային ապահովում։', example: 'Համայնքային մոդելներ։' },
+            { id: 30, term: 'Automation', category: 'Կոդ և Ավտոմատացում', definition: 'Գործընթացների ավտոմատ կատարում։', example: 'Նոր հայտի գրանցում։' },
+            { id: 31, term: 'Workflow', category: 'Կոդ և Ավտոմատացում', definition: 'Փոխկապակցված քայլերի հաջորդականություն։', example: 'Trigger → AI → Email։' },
+            { id: 32, term: 'Trigger', category: 'Կոդ և Ավտոմատացում', definition: 'Իրադարձություն, որը սկսում է հոսքը։', example: 'Նոր ֆորմայի լրացում։' },
+            { id: 33, term: 'Action', category: 'Կոդ և Ավտոմատացում', definition: 'Գործողություն՝ հոսքի ներսում։', example: 'Տողի ավելացում Sheets-ում։' },
+            { id: 34, term: 'Vibe Coding', category: 'Կոդ և Ավտոմատացում', definition: 'Ծրագրերի ստեղծում՝ բնական լեզվով նկարագրելու միջոցով։', example: 'Արագ prototype-ների հավաքում։' },
+            { id: 35, term: 'No-code', category: 'Կոդ և Ավտոմատացում', definition: 'Կայքերի և հոսքերի հավաքում՝ առանց ձեռքով կոդ գրելու։', example: 'Տեսողական բլոկային կառուցում։' },
+            { id: 36, term: 'Landing Page', category: 'Վեբ և Մարքեթինգ', definition: 'Կոնկրետ նպատակով կայքէջ՝ գնման կամ գրանցման համար։', example: 'Փաթեթի վաճառքի էջ։' }
+        ];
+
+        const FAQ_CATEGORIES = ['Բոլորը', 'Հիմունքներ', 'Անվտանգություն և որակ', 'Գործնական կիրառում', 'Փաթեթ և վճարում'];
+        const AI_FAQ = [
+            { id: 1, category: 'Հիմունքներ', question: 'Ինչի՞ց սկսել, եթե AI-ի հետ առաջին անգամ եմ աշխատում։', answer: 'Սկսիր «Հիմունքներ և անվտանգություն» մոդուլից և 36 տերմինանոց բառարանից, որպեսզի հասկանաս հիմնական հասկացությունները։' },
+            { id: 2, category: 'Անվտանգություն և որակ', question: 'Ինչո՞ւ է AI-ը երբեմն սխալ փաստեր գրում։', answer: 'Սա Hallucination երևույթն է։ Միշտ ստուգիր թվերը, անունները և աղբյուրները։' },
+            { id: 3, category: 'Գործնական կիրառում', question: 'Ո՞րն է տարբերությունը մոդուլների և «Prompt-եր» բաժնի միջև։', answer: 'Մոդուլները տալիս են ռազմավարություն և QA ստուգաթերթ, իսկ «Prompt-եր» բաժինը՝ արագ որոնում և «Սիրելիներ»։' },
+            { id: 4, category: 'Փաթեթ և վճարում', question: 'Ինչպե՞ս ենք իմանում, թե ով է գնել փաթեթը։', answer: 'Գնման ժամանակ նշված անունն ու էլ․ հասցեն կապվում են օգտատիրոջ հաշվին և պահվում Supabase-ի purchases աղյուսակում։' }
+        ];
+
+        const LEGAL_DOCS = {
+            terms: { badge: 'Օգտագործման պայմաններ', title: 'Օգտագործման պայմաններ', subtitle: 'AI 360° թվային ուղեցույցի օգտագործման կանոնները։', updated: 'Թարմացված է՝ Դեկտեմբեր 2026', sections: [{ heading: '1. Լիցենզիա', body: 'Փաթեթը նախատեսված է անձնական կամ ներքին թիմային օգտագործման համար։' }, { heading: '2. Պատասխանատվություն', body: 'Օգտատերը ստուգում է AI արդյունքները նախքան հրապարակելը։' }] },
+            refund: { badge: 'Վճարում և վերադարձ', title: 'Վճարում և վերադարձի քաղաքականություն', subtitle: 'Պայմաններ՝ թվային փաթեթի վճարման և վերադարձի վերաբերյալ։', updated: 'Թարմացված է՝ Դեկտեմբեր 2026', sections: [{ heading: '1. Հաստատում', body: 'Հասանելիությունը բացվում է purchases աղյուսակում status = paid հաստատումից հետո։' }, { heading: '2. Վերադարձ', body: 'Կրկնակի վճարման կամ տեխնիկական խափանման դեպքում դիմել support@ai360-guide.am։' }] },
+            privacy: { badge: 'Գաղտնիություն', title: 'Գաղտնիության քաղաքականություն', subtitle: 'Ինչպես են պահվում հաշիվների և գնումների տվյալները։', updated: 'Թարմացված է՝ Դեկտեմբեր 2026', sections: [{ heading: '1. Supabase Auth և RLS', body: 'Օգտատերերի նույնականացումը կատարվում է Supabase Auth-ով, իսկ տվյալները պաշտպանված են Row Level Security կանոններով։' }] },
+            cookies: { badge: 'Cookies', title: 'Cookies և տեղային պահոց', subtitle: 'Ֆունկցիոնալ նշիչների կիրառում։', updated: 'Թարմացված է՝ Դեկտեմբեր 2026', sections: [{ heading: '1. Բանալիներ', body: 'Օգտագործվում են Supabase սեսիայի տոկենները, ai360_favorite_prompts և ai360_theme բանալիները։' }] },
+            contact: { badge: 'Կապ', title: 'Կապ մեզ հետ', subtitle: 'Աջակցություն և առաջարկներ։', updated: 'Թարմացված է՝ Դեկտեմբեր 2026', sections: [{ heading: '1. Էլ․ փոստ', body: 'support@ai360-guide.am — պատասխանում ենք 24 ժամվա ընթացքում։' }] }
+        };
+
+        // ==================== STATE ====================
+        const STORAGE_FAVORITES_KEY = 'ai360_favorite_prompts';
+        const STORAGE_THEME_KEY = 'ai360_theme';
+
+        let isUnlocked = false;
+        let demoRelocked = false;
+        let currencyMode = 'AMD';
+        let paymentMethod = 'card';
+        let activeMainTab = 'modules';
+        let activeModuleCat = 'Բոլորը';
+        let activePromptCat = 'Բոլորը';
+        let activeToolCat = 'Բոլորը';
+        let activeGlossaryCat = 'Բոլորը';
+        let activeFaqCat = 'Բոլորը';
+        let searchQuery = '';
+        let promptSearchQuery = '';
+        let toolSearchQuery = '';
+        let glossarySearchQuery = '';
+        let faqSearchQuery = '';
+        let favoritePromptIds = new Set();
+        let currentUser = null;
+        let purchaseRecords = [];
+        let authModalViewMode = 'login';
+        let currentModalItem = null;
+        let promptVarValues = {};
+
+        try {
+            favoritePromptIds = new Set(JSON.parse(localStorage.getItem(STORAGE_FAVORITES_KEY) || '[]'));
+        } catch (err) {}
+
+        // ==================== HELPERS ====================
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-leave px-4 py-3 rounded-2xl bg-charcoal text-white text-xs sm:text-sm font-medium shadow-xl border border-white/10 transition-all duration-300';
+            toast.textContent = msg;
+            document.getElementById('toastContainer').appendChild(toast);
+            requestAnimationFrame(() => toast.classList.replace('toast-leave', 'toast-enter'));
+            setTimeout(() => {
+                toast.classList.replace('toast-enter', 'toast-leave');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        function hasPaidPurchase() {
+            return purchaseRecords.some(p => p.status === 'paid');
+        }
+
+        function applyTheme(theme) {
+            const dark = theme === 'dark';
+            document.documentElement.classList.toggle('dark-theme', dark);
+            document.getElementById('themeIcon').textContent = dark ? '☀️' : '🌙';
+            document.getElementById('themeLabel').textContent = dark ? 'Բաց' : 'Մուգ';
+            try { localStorage.setItem(STORAGE_THEME_KEY, dark ? 'dark' : 'light'); } catch (err) {}
+        }
+
+        function updateAccountHeaderUI() {
+            const controls = document.getElementById('accountControls');
+            const badge = document.getElementById('userAccountBadge');
+            const label = document.getElementById('userDisplayLabel');
+
+            if (currentUser?.email) {
+                controls?.classList.add('hidden');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    badge.classList.add('flex');
+                }
+                const displayName = currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || currentUser.email;
+                if (label) label.textContent = `Մուտք՝ ${displayName}`;
+            } else {
+                controls?.classList.remove('hidden');
+                if (badge) {
+                    badge.classList.add('hidden');
+                    badge.classList.remove('flex');
+                }
+            }
+        }
+
+        function updateAccessUI() {
+            const effectiveUnlocked = isUnlocked && !demoRelocked;
+            document.getElementById('heroLockedBlock').classList.toggle('hidden', effectiveUnlocked);
+            document.getElementById('unlockedBanner').classList.toggle('hidden', !effectiveUnlocked);
+            document.getElementById('topBuyBtn').classList.toggle('hidden', effectiveUnlocked);
+            document.getElementById('relockDemoBtn').classList.toggle('hidden', !effectiveUnlocked);
+            document.getElementById('footerRelockBtn').classList.toggle('hidden', !effectiveUnlocked);
+
+            const statusText = document.getElementById('statusText');
+            if (!currentUser?.email) {
+                statusText.textContent = 'Նախադիտում (Demo)';
+            } else if (effectiveUnlocked) {
+                statusText.textContent = 'Ամբողջական հասանելիություն ✓';
+            } else {
+                statusText.textContent = `Մուտք գործած է • ${currentUser.email}`;
+            }
+
+            document.getElementById('unlockedOwnerText').textContent = currentUser?.email
+                ? `Հաշիվ՝ ${currentUser.email} • Բոլոր բաժինները բաց են։`
+                : '16 մոդուլ, 24 prompt, 13 AI գործիք և 36 տերմինանոց բառարան։';
+        }
+
+        function isItemUnlocked(preview) {
+            return (isUnlocked && !demoRelocked) || Boolean(preview);
+        }
+
+        function updateCurrencyUI() {
+            const amd = currencyMode === 'AMD';
+            document.getElementById('priceMainDisplay').textContent = amd ? '12,900 ֏' : '$29';
+            document.getElementById('priceOldDisplay').textContent = amd ? '24,000 ֏' : '$49';
+            document.getElementById('currencyToggleBtn').textContent = amd ? 'Ցույց տալ դոլարով ($29)' : 'Ցույց տալ դրամով (12,900 ֏)';
+            document.getElementById('checkoutPriceText').textContent = amd ? '12,900 ֏' : '$29';
+            document.getElementById('payBtnText').textContent = amd ? 'Գրանցել հայտը (12,900 ֏)' : 'Գրանցել հայտը ($29)';
+        }
+
+        async function syncSupabaseSession(session) {
+            const user = session?.user || null;
+            currentUser = user;
+            demoRelocked = false;
+
+            // Անմիջապես ցույց տալ մուտք գործած հաշիվը՝ չսպասելով բազայի հարցումներին
+            updateAccountHeaderUI();
+            updateAccessUI();
+
+            if (!user?.email) {
+                purchaseRecords = [];
+                isUnlocked = false;
+                updateAccessUI();
+                renderCards();
+                renderPrompts();
+                renderTools();
+                return;
+            }
+
+            const email = user.email.toLowerCase();
+            const fullName = user.user_metadata?.full_name || user.user_metadata?.name || email.split('@')[0];
+
+            try {
+                await sb.from('profiles').upsert({
+                    id: user.id,
+                    email,
+                    full_name: fullName,
+                    provider: user.app_metadata?.provider || 'google'
+                }, { onConflict: 'id' });
+            } catch (_) {}
+
+            try {
+                const { data, error } = await sb
+                    .from('purchases')
+                    .select('id, buyer_name, email, amount, method, status, created_at')
+                    .eq('email', email)
+                    .order('created_at', { ascending: false });
+
+                if (!error && Array.isArray(data)) {
+                    purchaseRecords = data;
+                    isUnlocked = hasPaidPurchase();
+                } else {
+                    purchaseRecords = [];
+                    isUnlocked = false;
+                }
+            } catch (_) {
+                purchaseRecords = [];
+                isUnlocked = false;
+            }
+
+            updateAccountHeaderUI();
+            updateAccessUI();
+            renderCards();
+            renderPrompts();
+            renderTools();
+        }
+
+        // ==================== RENDERERS ====================
+        function renderChips(containerId, categories, activeCat, onSelect) {
+            const el = document.getElementById(containerId);
+            el.innerHTML = categories.map(cat => {
+                const active = cat === activeCat;
+                return `<button type="button" data-cat="${cat}" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${active ? 'bg-charcoal text-white border-charcoal' : 'bg-cardBg text-gray-600 border-borderSubtle hover:border-gold'}">${cat}</button>`;
+            }).join('');
+            el.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => onSelect(btn.getAttribute('data-cat'))));
+        }
+
+        function renderCards() {
+            const list = DIRECTIONS.filter(d => {
+                const catOk = activeModuleCat === 'Բոլորը' || d.category === activeModuleCat;
+                const q = searchQuery.trim().toLowerCase();
+                const qOk = !q || d.title.toLowerCase().includes(q) || d.shortDesc.toLowerCase().includes(q) || d.prompt.toLowerCase().includes(q);
+                return catOk && qOk;
+            });
+            const grid = document.getElementById('cardsGrid');
+            document.getElementById('emptyState').classList.toggle('hidden', list.length > 0);
+            grid.innerHTML = list.map(d => {
+                const unlocked = isItemUnlocked(d.preview);
+                const locked = !unlocked;
+                return `
+                    <article data-id="${d.id}" class="module-card card-hover cursor-pointer bg-cardBg border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-[11px] font-semibold">${d.category}</span>
+                                <span class="text-[11px] font-semibold ${locked ? 'text-amber-700' : 'text-emerald-700'}">${locked ? '🔒 Կողպված' : (d.preview ? 'Անվճար' : 'Բաց է')}</span>
+                            </div>
+                            <h3 class="text-base font-bold text-charcoal mb-2">${d.id}. ${d.title}</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed ${locked ? 'locked-blur' : ''}">${d.shortDesc}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-borderSubtle/70 flex items-center justify-between text-xs font-semibold text-goldDark">
+                            <span>${locked ? 'Բացել վճարումով' : 'Բացել Prompt-ը'}</span>
+                            <span>→</span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+            grid.querySelectorAll('.module-card').forEach(card => card.addEventListener('click', () => openModuleModal(Number(card.getAttribute('data-id')))));
+        }
+
+        function getAllPrompts() {
+            const modPrompts = DIRECTIONS.map(d => ({
+                id: d.id,
+                title: d.title,
+                category: d.category,
+                prompt: d.prompt,
+                preview: d.preview,
+                source: 'Մոդուլ'
+            }));
+            const bonus = BONUS_PROMPTS.map(b => ({ ...b, preview: false, source: 'Բոնուս' }));
+            return [...modPrompts, ...bonus];
+        }
+
+        function renderPrompts() {
+            const all = getAllPrompts();
+            const list = all.filter(p => {
+                const catOk = activePromptCat === 'Բոլորը' || (activePromptCat === 'Սիրելիներ' ? favoritePromptIds.has(p.id) : p.category === activePromptCat);
+                const q = promptSearchQuery.trim().toLowerCase();
+                const qOk = !q || p.title.toLowerCase().includes(q) || p.prompt.toLowerCase().includes(q);
+                return catOk && qOk;
+            });
+            const grid = document.getElementById('promptsGrid');
+            document.getElementById('promptsEmptyState').classList.toggle('hidden', list.length > 0);
+            grid.innerHTML = list.map(p => {
+                const locked = !isItemUnlocked(p.preview);
+                const fav = favoritePromptIds.has(p.id);
+                return `
+                    <article class="bg-cardBg border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-[11px] font-semibold">${p.category} • ${p.source}</span>
+                                <button type="button" data-fav="${p.id}" class="fav-btn text-sm ${fav ? 'text-amber-500' : 'text-gray-400'}">${fav ? '★' : '☆'}</button>
+                            </div>
+                            <h3 class="text-base font-bold text-charcoal mb-2">${p.title}</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 bg-bgMain border border-borderSubtle rounded-xl p-3 ${locked ? 'locked-blur' : ''}">${p.prompt}</p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] text-gray-400">${locked ? 'Պահանջում է փաթեթ' : 'Պատրաստ է'}</span>
+                            <button type="button" data-pid="${p.id}" class="prompt-action-btn px-3.5 py-1.5 rounded-xl ${locked ? 'bg-goldSoft text-goldDark' : 'bg-charcoal text-white'} text-xs font-semibold">${locked ? 'Բացել փաթեթը' : 'Պատճենել'}</button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+            grid.querySelectorAll('.fav-btn').forEach(btn => btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = Number(btn.getAttribute('data-fav'));
+                if (favoritePromptIds.has(id)) favoritePromptIds.delete(id);
+                else favoritePromptIds.add(id);
+                try { localStorage.setItem(STORAGE_FAVORITES_KEY, JSON.stringify([...favoritePromptIds])); } catch (err) {}
+                renderPrompts();
+            }));
+            grid.querySelectorAll('.prompt-action-btn').forEach(btn => btn.addEventListener('click', () => {
+                const id = Number(btn.getAttribute('data-pid'));
+                const item = all.find(x => x.id === id);
+                if (!item) return;
+                if (!isItemUnlocked(item.preview)) { openCheckoutModal(); return; }
+                navigator.clipboard?.writeText(item.prompt).catch(() => {});
+                showToast('Prompt-ը պատճենվեց');
+            }));
+        }
+
+        function renderTools() {
+            const list = AI_TOOLS.filter(t => {
+                const catOk = activeToolCat === 'Բոլորը' || t.category === activeToolCat;
+                const q = toolSearchQuery.trim().toLowerCase();
+                const qOk = !q || t.name.toLowerCase().includes(q) || t.purpose.toLowerCase().includes(q);
+                return catOk && qOk;
+            });
+            const grid = document.getElementById('toolsGrid');
+            document.getElementById('toolsEmptyState').classList.toggle('hidden', list.length > 0);
+            grid.innerHTML = list.map(t => {
+                const locked = !isItemUnlocked(t.preview);
+                return `
+                    <article class="bg-cardBg border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-[11px] font-semibold">${t.category}</span>
+                                <span class="text-[11px] font-semibold text-gray-500">${t.tier}</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-charcoal mb-1">${t.name}</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 ${locked ? 'locked-blur' : ''}">${t.purpose}</p>
+                        </div>
+                        <div class="pt-3 border-t border-borderSubtle/70 flex items-center justify-between text-xs">
+                            <span class="text-gray-500 ${locked ? 'locked-blur' : ''}">${t.bestUse}</span>
+                            ${locked ? `<button type="button" class="unlock-tool-btn text-goldDark font-semibold">Բացել</button>` : ''}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+            grid.querySelectorAll('.unlock-tool-btn').forEach(btn => btn.addEventListener('click', openCheckoutModal));
+        }
+
+        function renderGlossary() {
+            const list = AI_GLOSSARY.filter(g => {
+                const catOk = activeGlossaryCat === 'Բոլորը' || g.category === activeGlossaryCat;
+                const q = glossarySearchQuery.trim().toLowerCase();
+                const qOk = !q || g.term.toLowerCase().includes(q) || g.definition.toLowerCase().includes(q);
+                return catOk && qOk;
+            });
+            const grid = document.getElementById('glossaryGrid');
+            document.getElementById('glossaryEmptyState').classList.toggle('hidden', list.length > 0);
+            grid.innerHTML = list.map(g => `
+                <article class="bg-cardBg border border-borderSubtle rounded-2xl p-5 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-[11px] font-semibold">${g.category}</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold">Անվճար</span>
+                    </div>
+                    <h3 class="text-base font-bold text-charcoal">${g.term}</h3>
+                    <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">${g.definition}</p>
+                    <p class="text-xs text-gray-500">Օրինակ՝ ${g.example}</p>
+                </article>
+            `).join('');
+        }
+
+        function renderFaq() {
+            const list = AI_FAQ.filter(f => {
+                const catOk = activeFaqCat === 'Բոլորը' || f.category === activeFaqCat;
+                const q = faqSearchQuery.trim().toLowerCase();
+                const qOk = !q || f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q);
+                return catOk && qOk;
+            });
+            const wrap = document.getElementById('faqList');
+            document.getElementById('faqEmptyState').classList.toggle('hidden', list.length > 0);
+            wrap.innerHTML = list.map(f => `
+                <details class="bg-cardBg border border-borderSubtle rounded-2xl p-5 group">
+                    <summary class="cursor-pointer list-none flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-charcoal">
+                        <span>${f.question}</span>
+                        <span class="text-goldDark text-lg">+</span>
+                    </summary>
+                    <p class="mt-3 pt-3 border-t border-borderSubtle/70 text-xs sm:text-sm text-gray-600 leading-relaxed">${f.answer}</p>
+                </details>
+            `).join('');
+        }
+
+        // ==================== ROUTING (TABS & LEGAL FULL PAGE) ====================
+        function showLegalPage(docKey, push = true) {
+            const doc = LEGAL_DOCS[docKey];
+            if (!doc) return;
+            document.getElementById('guideShell').classList.add('hidden');
+            document.getElementById('legalPageView').classList.remove('hidden');
+            document.getElementById('legalUrlBadge').textContent = `#/${docKey}`;
+            document.getElementById('legalBadge').textContent = doc.badge;
+            document.getElementById('legalTitle').textContent = doc.title;
+            document.getElementById('legalSubtitle').textContent = doc.subtitle;
+            document.getElementById('legalUpdated').textContent = doc.updated;
+            document.getElementById('legalSections').innerHTML = doc.sections.map(s => `
+                <article class="bg-cardBg border border-borderSubtle rounded-2xl p-6 shadow-sm">
+                    <h2 class="text-lg font-bold text-charcoal mb-2">${s.heading}</h2>
+                    <p class="text-sm sm:text-base text-gray-700 leading-relaxed">${s.body}</p>
+                </article>
+            `).join('');
+            if (push) history.pushState({ view: 'legal', docKey }, '', `#/${docKey}`);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchMainTab(key, push = true) {
+            activeMainTab = key;
+            document.getElementById('legalPageView').classList.add('hidden');
+            document.getElementById('guideShell').classList.remove('hidden');
+            const map = { modules: 'modulesSection', prompts: 'promptsSection', tools: 'toolsSection', glossary: 'glossarySection', faq: 'faqSection' };
+            const tabMap = { modules: 'tabModulesBtn', prompts: 'tabPromptsBtn', tools: 'tabToolsBtn', glossary: 'tabGlossaryBtn', faq: 'tabFaqBtn' };
+            Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle('hidden', k !== key));
+            Object.entries(tabMap).forEach(([k, id]) => {
+                const btn = document.getElementById(id);
+                btn.className = k === key
+                    ? 'main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal text-white shadow-sm transition-all'
+                    : 'main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all';
+            });
+            if (push) history.pushState({ view: 'tab', key }, '', `#/${key}`);
+        }
+
+        // ==================== MODALS ====================
+        function openAuthModal(mode = 'login') {
+            authModalViewMode = mode;
+            const isProfile = mode === 'profile' && Boolean(currentUser?.email);
+            document.getElementById('authModeTabs').classList.toggle('hidden', isProfile);
+            document.getElementById('googleAuthBox').classList.toggle('hidden', isProfile);
+            document.getElementById('authForm').classList.toggle('hidden', isProfile);
+            document.getElementById('accountProfileView').classList.toggle('hidden', !isProfile);
+            document.getElementById('authError').classList.add('hidden');
+
+            if (isProfile) {
+                const name = currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || currentUser.email.split('@')[0];
+                document.getElementById('authBadge').textContent = 'Օգտատիրոջ պրոֆիլ';
+                document.getElementById('authModalTitle').textContent = 'Իմ հաշիվը և գնումները';
+                document.getElementById('profileNameText').textContent = name;
+                document.getElementById('profileEmailText').textContent = currentUser.email;
+                document.getElementById('profileProviderText').textContent = currentUser.app_metadata?.provider === 'google' ? 'Մուտք՝ Google OAuth (Supabase)' : 'Մուտք՝ Էլ․ հասցե';
+                document.getElementById('profilePurchaseStatus').textContent = hasPaidPurchase() ? '✓ Հաստատված է (paid)' : 'Փաթեթը դեռ paid չէ';
+                document.getElementById('purchasesHistoryList').innerHTML = purchaseRecords.length === 0
+                    ? '<div class="p-3.5 rounded-xl bg-bgMain border border-borderSubtle text-xs text-gray-500">Դեռ գնումներ չկան։</div>'
+                    : purchaseRecords.map(r => `<div class="p-3.5 rounded-xl bg-bgMain border border-borderSubtle text-xs space-y-1"><div class="flex justify-between font-bold text-charcoal"><span>${r.buyer_name}</span><span class="${r.status === 'paid' ? 'text-emerald-700' : 'text-amber-600'}">${r.amount} (${r.status})</span></div><div class="text-gray-600">${r.email}</div><div class="text-[11px] text-gray-400">${r.method} • ${new Date(r.created_at).toLocaleString('hy-AM')}</div></div>`).join('');
+            } else {
+                const reg = mode === 'register';
+                document.getElementById('authBadge').textContent = reg ? 'Նոր հաշիվ' : 'Հաշվի մուտք';
+                document.getElementById('authModalTitle').textContent = reg ? 'Գրանցվել AI 360°-ում' : 'Մուտք գործել հաշիվ';
+                document.getElementById('authNameField').classList.toggle('hidden', !reg);
+                document.getElementById('authSubmitBtn').textContent = reg ? 'Ստեղծել հաշիվ' : 'Մուտք գործել';
+                document.getElementById('authSwitchLoginBtn').className = !reg ? 'py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-cardBg text-charcoal shadow-sm border border-borderSubtle' : 'py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold text-gray-500';
+                document.getElementById('authSwitchRegisterBtn').className = reg ? 'py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-cardBg text-charcoal shadow-sm border border-borderSubtle' : 'py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold text-gray-500';
+            }
+
+            const m = document.getElementById('authModal');
+            m.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                document.getElementById('authBackdrop').classList.remove('opacity-0');
+                document.getElementById('authPanel').classList.remove('opacity-0', 'translate-y-6');
+            });
+        }
+        function closeAuthModal() {
+            document.getElementById('authBackdrop').classList.add('opacity-0');
+            document.getElementById('authPanel').classList.add('opacity-0', 'translate-y-6');
+            setTimeout(() => document.getElementById('authModal').classList.add('hidden'), 220);
+        }
+
+        function openCheckoutModal() {
+            if (currentUser?.email) {
+                if (!document.getElementById('buyerName').value.trim()) {
+                    document.getElementById('buyerName').value = currentUser.user_metadata?.full_name || currentUser.email.split('@')[0];
+                }
+                if (!document.getElementById('buyerEmail').value.trim()) {
+                    document.getElementById('buyerEmail').value = currentUser.email;
+                }
+            }
+            document.getElementById('checkoutError').classList.add('hidden');
+            document.getElementById('checkoutFormView').classList.remove('hidden');
+            document.getElementById('checkoutProcessingView').classList.add('hidden');
+            const m = document.getElementById('checkoutModal');
+            m.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                document.getElementById('checkoutBackdrop').classList.remove('opacity-0');
+                document.getElementById('checkoutPanel').classList.remove('opacity-0', 'translate-y-6');
+            });
+        }
+        function closeCheckoutModal() {
+            document.getElementById('checkoutBackdrop').classList.add('opacity-0');
+            document.getElementById('checkoutPanel').classList.add('opacity-0', 'translate-y-6');
+            setTimeout(() => document.getElementById('checkoutModal').classList.add('hidden'), 220);
+        }
+
+        function openModuleModal(id) {
+            const d = DIRECTIONS.find(x => x.id === id);
+            if (!d) return;
+            if (!isItemUnlocked(d.preview)) { openCheckoutModal(); return; }
+            currentModalItem = d;
+            promptVarValues = {};
+            document.getElementById('modalBadge').textContent = d.category;
+            document.getElementById('modalTitle').textContent = `${d.id}. ${d.title}`;
+            document.getElementById('modalDescription').textContent = d.description;
+            document.getElementById('modalUseCase').textContent = d.useCase;
+            document.getElementById('modalToolsLogic').textContent = d.toolsLogic;
+            document.getElementById('modalChecklist').innerHTML = d.checklist.map(c => `<li class="flex items-center gap-2.5 text-xs sm:text-sm text-gray-700"><input type="checkbox" class="rounded border-borderSubtle text-gold focus:ring-gold" /><span>${c}</span></li>`).join('');
+
+            const vars = [...new Set([...d.prompt.matchAll(/\[([^\]]+)\]/g)].map(m => m[1]))];
+            const box = document.getElementById('promptVarsBox');
+            const inputs = document.getElementById('promptVarsInputs');
+            if (vars.length > 0) {
+                box.classList.remove('hidden');
+                inputs.innerHTML = vars.map(v => `<input type="text" data-var="${v}" placeholder="${v}" class="prompt-var-input px-3 py-2 rounded-xl border border-gold/40 bg-cardBg text-xs sm:text-sm text-charcoal" />`).join('');
+                inputs.querySelectorAll('.prompt-var-input').forEach(inp => inp.addEventListener('input', () => {
+                    promptVarValues[inp.getAttribute('data-var')] = inp.value;
+                    updateModalPromptText();
+                }));
+            } else {
+                box.classList.add('hidden');
+            }
+            updateModalPromptText();
+
+            const m = document.getElementById('detailModal');
+            m.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                document.getElementById('modalBackdrop').classList.remove('opacity-0');
+                document.getElementById('modalPanel').classList.remove('opacity-0', 'translate-y-6');
+            });
+        }
+        function updateModalPromptText() {
+            if (!currentModalItem) return;
+            let text = currentModalItem.prompt;
+            Object.entries(promptVarValues).forEach(([k, v]) => {
+                if (v.trim()) text = text.replaceAll(`[${k}]`, v.trim());
+            });
+            document.getElementById('modalPrompt').textContent = text;
+        }
+        function closeDetailModal() {
+            document.getElementById('modalBackdrop').classList.add('opacity-0');
+            document.getElementById('modalPanel').classList.add('opacity-0', 'translate-y-6');
+            setTimeout(() => document.getElementById('detailModal').classList.add('hidden'), 220);
+        }
+
+        // ==================== EVENTS ====================
+        document.getElementById('themeToggleBtn').addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark-theme') ? 'light' : 'dark'));
+        document.getElementById('currencyToggleBtn').addEventListener('click', () => { currencyMode = currencyMode === 'AMD' ? 'USD' : 'AMD'; updateCurrencyUI(); });
+
+        document.getElementById('openLoginBtn').addEventListener('click', () => openAuthModal('login'));
+        document.getElementById('openRegisterBtn').addEventListener('click', () => openAuthModal('register'));
+        document.getElementById('openProfileBtn').addEventListener('click', () => openAuthModal('profile'));
+        document.getElementById('closeAuthBtn').addEventListener('click', closeAuthModal);
+        document.getElementById('authBackdrop').addEventListener('click', closeAuthModal);
+        document.getElementById('authSwitchLoginBtn').addEventListener('click', () => openAuthModal('login'));
+        document.getElementById('authSwitchRegisterBtn').addEventListener('click', () => openAuthModal('register'));
+
+        // Իրական Google OAuth մուտք Supabase-ի միջոցով (մաքուր redirectTo)
+        document.getElementById('googleLoginBtn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            const cleanRedirect = `${window.location.origin}${window.location.pathname}`;
+            const { error } = await sb.auth.signInWithOAuth({
+                provider: 'google',
+                options: {
+                    redirectTo: cleanRedirect,
+                    queryParams: { prompt: 'select_account' }
+                }
+            });
+            if (error) {
+                const errEl = document.getElementById('authError');
+                errEl.textContent = 'Google մուտքի սխալ․ ' + error.message;
+                errEl.classList.remove('hidden');
+                showToast('Google մուտքի սխալ');
+            }
+        });
+
+        const logoutHandler = async () => {
+            await sb.auth.signOut();
+            closeAuthModal();
+            showToast('Դուրս եկաք հաշվից');
+        };
+        document.getElementById('logoutBtn').addEventListener('click', logoutHandler);
+        document.getElementById('profileLogoutBtn').addEventListener('click', logoutHandler);
+
+        document.getElementById('authForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('authEmail').value.trim().toLowerCase();
+            const password = document.getElementById('authPassword').value;
+            const fullName = document.getElementById('authFullName').value.trim();
+            const errEl = document.getElementById('authError');
+            errEl.classList.add('hidden');
+
+            if (!email || !email.includes('@')) { errEl.textContent = 'Մուտքագրեք վավեր էլ․ հասցե։'; errEl.classList.remove('hidden'); return; }
+            if (!password || password.length < 6) { errEl.textContent = 'Գաղտնաբառը պետք է լինի առնվազն 6 նիշ։'; errEl.classList.remove('hidden'); return; }
+
+            if (authModalViewMode === 'register') {
+                if (fullName.length < 2) { errEl.textContent = 'Մուտքագրեք անունը և ազգանունը։'; errEl.classList.remove('hidden'); return; }
+                const { error } = await sb.auth.signUp({
+                    email,
+                    password,
+                    options: { data: { full_name: fullName } }
+                });
+                if (error) { errEl.textContent = error.message; errEl.classList.remove('hidden'); return; }
+                closeAuthModal();
+                showToast('Գրանցման հղումը ուղարկվեց (կամ մուտքը ակտիվացավ)');
+                return;
+            }
+
+            const { error } = await sb.auth.signInWithPassword({ email, password });
+            if (error) { errEl.textContent = 'Սխալ էլ․ հասցե կամ գաղտնաբառ։'; errEl.classList.remove('hidden'); return; }
+            closeAuthModal();
+            showToast('Հաջողությամբ մուտք գործեցիք');
+        });
+
+        document.getElementById('openCheckoutBtn').addEventListener('click', openCheckoutModal);
+        document.getElementById('topBuyBtn').addEventListener('click', openCheckoutModal);
+        document.getElementById('closeCheckoutBtn').addEventListener('click', closeCheckoutModal);
+        document.getElementById('checkoutBackdrop').addEventListener('click', closeCheckoutModal);
+        document.getElementById('tabCardBtn').addEventListener('click', () => { paymentMethod = 'card'; document.getElementById('cardFieldsGroup').classList.remove('hidden'); document.getElementById('walletFieldsGroup').classList.add('hidden'); });
+        document.getElementById('tabWalletBtn').addEventListener('click', () => { paymentMethod = 'wallet'; document.getElementById('walletFieldsGroup').classList.remove('hidden'); document.getElementById('cardFieldsGroup').classList.add('hidden'); });
+
+        document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nameVal = document.getElementById('buyerName').value.trim();
+            const emailVal = document.getElementById('buyerEmail').value.trim().toLowerCase();
+            const errEl = document.getElementById('checkoutError');
+            if (!nameVal || !emailVal || !emailVal.includes('@')) { errEl.textContent = 'Լրացրեք անունը և էլ․ հասցեն։'; errEl.classList.remove('hidden'); return; }
+
+            if (!currentUser?.email) {
+                errEl.textContent = 'Նախ մուտք գործիր Google-ով կամ հաշվով, որպեսզի հայտը կապվի քո էլ․ հասցեին։';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            document.getElementById('checkoutFormView').classList.add('hidden');
+            document.getElementById('checkoutProcessingView').classList.remove('hidden');
+
+            const { error } = await sb.from('purchases').insert({
+                user_id: currentUser.id,
+                email: currentUser.email.toLowerCase(),
+                buyer_name: nameVal,
+                amount: currencyMode === 'AMD' ? '12,900 ֏' : '$29',
+                method: paymentMethod === 'card' ? 'Բանկային քարտ' : 'Idram / Telcell',
+                status: 'pending'
+            });
+
+            if (error) {
+                document.getElementById('checkoutProcessingView').classList.add('hidden');
+                document.getElementById('checkoutFormView').classList.remove('hidden');
+                errEl.textContent = 'Հայտի գրանցման սխալ․ ' + error.message;
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            const { data: sessionData } = await sb.auth.getSession();
+            await syncSupabaseSession(sessionData.session);
+            closeCheckoutModal();
+            showToast('Հայտը գրանցվեց (pending)։ Փաթեթը կբացվի paid հաստատումից հետո');
+        });
+
+        const relock = () => { demoRelocked = true; updateAccessUI(); renderCards(); renderPrompts(); renderTools(); showToast('Վերադարձաք նախադիտման ռեժիմին'); };
+        document.getElementById('relockDemoBtn').addEventListener('click', relock);
+        document.getElementById('bannerRelockBtn').addEventListener('click', relock);
+        document.getElementById('footerRelockBtn').addEventListener('click', relock);
+
+        document.getElementById('closeModalBtn').addEventListener('click', closeDetailModal);
+        document.getElementById('modalBackdrop').addEventListener('click', closeDetailModal);
+        document.getElementById('copyPromptBtn').addEventListener('click', () => {
+            navigator.clipboard?.writeText(document.getElementById('modalPrompt').textContent).catch(() => {});
+            showToast('Prompt-ը պատճենվեց');
+        });
+
+        document.getElementById('tabModulesBtn').addEventListener('click', () => switchMainTab('modules'));
+        document.getElementById('tabPromptsBtn').addEventListener('click', () => switchMainTab('prompts'));
+        document.getElementById('tabToolsBtn').addEventListener('click', () => switchMainTab('tools'));
+        document.getElementById('tabGlossaryBtn').addEventListener('click', () => switchMainTab('glossary'));
+        document.getElementById('tabFaqBtn').addEventListener('click', () => switchMainTab('faq'));
+        document.querySelector('[data-home-link]').addEventListener('click', (e) => { e.preventDefault(); switchMainTab('modules'); });
+        document.getElementById('backFromLegalBtn').addEventListener('click', () => switchMainTab(activeMainTab || 'modules'));
+
+        document.querySelectorAll('[data-legal-doc]').forEach(link => link.addEventListener('click', (e) => {
+            e.preventDefault();
+            showLegalPage(link.getAttribute('data-legal-doc'));
+        }));
+
+        window.addEventListener('popstate', () => {
+            const hash = location.hash.replace(/^#\/?/, '');
+            if (LEGAL_DOCS[hash]) showLegalPage(hash, false);
+            else if (['modules', 'prompts', 'tools', 'glossary', 'faq'].includes(hash)) switchMainTab(hash, false);
+            else switchMainTab('modules', false);
+        });
+
+        document.getElementById('searchInput').addEventListener('input', (e) => { searchQuery = e.target.value; renderCards(); });
+        document.getElementById('promptsSearchInput').addEventListener('input', (e) => { promptSearchQuery = e.target.value; renderPrompts(); });
+        document.getElementById('toolsSearchInput').addEventListener('input', (e) => { toolSearchQuery = e.target.value; renderTools(); });
+        document.getElementById('glossarySearchInput').addEventListener('input', (e) => { glossarySearchQuery = e.target.value; renderGlossary(); });
+        document.getElementById('faqSearchInput').addEventListener('input', (e) => { faqSearchQuery = e.target.value; renderFaq(); });
+        document.getElementById('resetModulesBtn').addEventListener('click', () => { activeModuleCat = 'Բոլորը'; searchQuery = ''; document.getElementById('searchInput').value = ''; initFilters(); renderCards(); });
+
+        function initFilters() {
+            renderChips('filterContainer', MODULE_CATEGORIES, activeModuleCat, (c) => { activeModuleCat = c; initFilters(); renderCards(); });
+            renderChips('promptsFilterContainer', ['Բոլորը', 'Սիրելիներ', ...MODULE_CATEGORIES.slice(1)], activePromptCat, (c) => { activePromptCat = c; initFilters(); renderPrompts(); });
+            renderChips('toolsFilterContainer', TOOL_CATEGORIES, activeToolCat, (c) => { activeToolCat = c; initFilters(); renderTools(); });
+            renderChips('glossaryFilterContainer', GLOSSARY_CATEGORIES, activeGlossaryCat, (c) => { activeGlossaryCat = c; initFilters(); renderGlossary(); });
+            renderChips('faqFilterContainer', FAQ_CATEGORIES, activeFaqCat, (c) => { activeFaqCat = c; initFilters(); renderFaq(); });
+        }
+
+        // ==================== INIT & AUTH LISTENER ====================
+        let savedTheme = 'light';
+        try { savedTheme = localStorage.getItem(STORAGE_THEME_KEY) || 'light'; } catch (err) {}
+        applyTheme(savedTheme);
+        updateAccountHeaderUI();
+        updateCurrencyUI();
+        updateAccessUI();
+        initFilters();
+        renderCards();
+        renderPrompts();
+        renderTools();
+        renderGlossary();
+        renderFaq();
+
+        sb.auth.onAuthStateChange(async (event, session) => {
+            await syncSupabaseSession(session);
+            if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session?.user?.email) {
+                const cleanUrl = `${window.location.origin}${window.location.pathname}#/modules`;
+                if (window.location.search.includes('code=') || window.location.hash.includes('access_token=')) {
+                    window.history.replaceState({}, document.title, cleanUrl);
+                }
+                closeAuthModal();
+            }
+        });
+
+        (async () => {
+            const url = new URL(window.location.href);
+            const code = url.searchParams.get('code');
+            if (code && typeof sb.auth.exchangeCodeForSession === 'function') {
+                try {
+                    await sb.auth.exchangeCodeForSession(code);
+                } catch (_) {}
+            }
+            const { data } = await sb.auth.getSession();
+            await syncSupabaseSession(data.session);
+        })();
+    </script>
+</body>
+</html>
