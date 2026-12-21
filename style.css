@@ -57,3 +57,48 @@ html.dark-theme .locked-overlay {
     opacity: 0;
     transform: translateY(12px);
 }
+[role="tablist"] {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.375rem;
+    border-radius: 1rem;
+}
+
+.main-tab-btn {
+    white-space: nowrap;
+}
+
+.main-tab-btn.bg-charcoal span[id$="TabCount"],
+.main-tab-btn.bg-charcoal span:nth-child(2) {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+}
+
+html.dark-theme [role="tablist"] {
+    background-color: #1B1D22;
+    border-color: #2D3139;
+}
+
+html.dark-theme .main-tab-btn:not(.bg-charcoal) {
+    color: #B8BFC9;
+}
+
+html.dark-theme .main-tab-btn:not(.bg-charcoal):hover {
+    color: #F3F4F6;
+    background-color: #121316;
+}
+
+html.dark-theme .main-tab-btn:not(.bg-charcoal) span[id$="TabCount"] {
+    background-color: #121316;
+    color: #B8BFC9;
+}
+
+html.dark-theme .main-tab-btn .bg-emerald-50 {
+    background-color: rgba(16, 185, 129, 0.14);
+    color: #6EE7B7;
+    border-color: rgba(16, 185, 129, 0.35);
+}
+
