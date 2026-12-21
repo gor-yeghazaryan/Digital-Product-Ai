@@ -1,59 +1,6 @@
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background-color: #FAFAFA;
-    color: #1F2023;
-    -webkit-font-smoothing: antialiased;
-}
-
-.card-hover {
-    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-}
-
-.card-hover:hover {
-    transform: translateY(-3px);
-    border-color: #C8A96B;
-    box-shadow: 0 12px 30px -10px rgba(31, 32, 35, 0.08);
-}
-
-.modal-backdrop {
-    transition: opacity 0.2s ease;
-}
-
-.modal-panel {
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-    display: none;
-}
-
-.no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-}
-
-.toast-enter,
-.toast-leave {
-    transition: transform 0.28s ease, opacity 0.28s ease;
-}
-
-.toast-enter {
-    transform: translateY(0);
-    opacity: 1;
-}
-
-.toast-leave {
-    transform: translateY(16px);
-    opacity: 0;
-}
-
 .locked-blur {
     filter: blur(5px);
     user-select: none;
-    pointer-events: none;
 }
 
 .locked-card {
@@ -84,6 +31,10 @@ body {
     -webkit-backdrop-filter: blur(3px);
 }
 
+html.dark-theme .locked-overlay {
+    background: linear-gradient(180deg, rgba(18, 19, 22, 0.45) 0%, rgba(10, 11, 14, 0.78) 100%);
+}
+
 .locked-overlay-pill {
     display: inline-flex;
     align-items: center;
@@ -97,51 +48,12 @@ body {
     border: 1px solid rgba(200, 169, 107, 0.7);
 }
 
-html.dark-theme body {
-    background-color: #121316;
-    color: #F3F4F6;
+.toast-enter {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-html.dark-theme header,
-html.dark-theme nav.sticky {
-    background-color: rgba(18, 19, 22, 0.92);
-    border-color: #2A2D34;
-}
-
-html.dark-theme .bg-bgMain {
-    background-color: #121316;
-}
-
-html.dark-theme .bg-cardBg {
-    background-color: #1B1D22;
-}
-
-html.dark-theme .border-borderSubtle {
-    border-color: #2D3139;
-}
-
-html.dark-theme .text-charcoal {
-    color: #F3F4F6;
-}
-
-html.dark-theme .text-gray-700,
-html.dark-theme .text-gray-600 {
-    color: #B8BFC9;
-}
-
-html.dark-theme .text-gray-500 {
-    color: #9CA3AF;
-}
-
-html.dark-theme .bg-goldSoft {
-    background-color: rgba(200, 169, 107, 0.14);
-}
-
-html.dark-theme .locked-overlay {
-    background: linear-gradient(180deg, rgba(18, 19, 22, 0.45) 0%, rgba(10, 11, 14, 0.78) 100%);
-}
-
-html.dark-theme footer {
-    background-color: #17191E;
-    border-color: #2D3139;
+.toast-leave {
+    opacity: 0;
+    transform: translateY(12px);
 }
