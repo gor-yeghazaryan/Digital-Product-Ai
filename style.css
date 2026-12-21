@@ -130,7 +130,7 @@ body {
     display: none;
 }
 
-/* ================= FULL DARK THEME ================= */
+/* ================= DARK THEME (COLORS ONLY) ================= */
 html.dark-theme,
 html.dark-theme body,
 html.dark-theme #guideShell,
@@ -142,9 +142,8 @@ html.dark-theme section {
 }
 
 html.dark-theme header,
-html.dark-theme nav,
 html.dark-theme nav.sticky {
-    background-color: rgba(18, 19, 22, 0.95) !important;
+    background-color: rgba(18, 19, 22, 0.94) !important;
     border-color: #2A2D34 !important;
 }
 
@@ -152,11 +151,7 @@ html.dark-theme [class*="bg-white"],
 html.dark-theme [class*="bg-cardBg"],
 html.dark-theme article,
 html.dark-theme details,
-html.dark-theme .modal-panel,
-html.dark-theme #authPanel,
-html.dark-theme #checkoutPanel,
-html.dark-theme #detailModal .bg-white,
-html.dark-theme #resetPasswordModal .bg-white {
+html.dark-theme .modal-panel {
     background-color: #1B1D22 !important;
     color: #F3F4F6 !important;
     border-color: #2D3139 !important;
@@ -189,15 +184,17 @@ html.dark-theme [class*="bg-goldSoft"] {
     background-color: rgba(200, 169, 107, 0.16) !important;
 }
 
-html.dark-theme input,
+/* Որոնման դաշտերի և մուտքագրման դաշտերի միայն գույնը (առանց չափ/ձև փոխելու) */
+html.dark-theme input:not([type="checkbox"]):not([type="radio"]),
 html.dark-theme textarea,
 html.dark-theme select,
 html.dark-theme pre {
-    background-color: #14161A !important;
+    background-color: #1B1D22 !important;
     color: #F3F4F6 !important;
-    border-color: #2F343E !important;
+    border-color: #2D3139 !important;
 }
 
+/* Ենթամենյուի (tablist) միայն գույնը */
 html.dark-theme [role="tablist"] {
     background-color: #1B1D22 !important;
     border-color: #2D3139 !important;
@@ -217,6 +214,7 @@ html.dark-theme .main-tab-btn:not(.bg-charcoal) span[id$="TabCount"] {
     color: #B8BFC9 !important;
 }
 
+/* Կարգավիճակների գույներ */
 html.dark-theme [class*="bg-emerald-50"] {
     background-color: rgba(16, 185, 129, 0.15) !important;
     border-color: rgba(16, 185, 129, 0.35) !important;
@@ -236,12 +234,6 @@ html.dark-theme [class*="bg-amber-50"] {
 html.dark-theme [class*="text-amber-700"],
 html.dark-theme [class*="text-amber-800"] {
     color: #FCD34D !important;
-}
-
-html.dark-theme #searchInput {
-    background-color: #1B1D22 !important;
-    border-color: #2D3139 !important;
-    color: #F3F4F6 !important;
 }
 
 html.dark-theme #clearSearchBtn {
