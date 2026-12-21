@@ -373,7 +373,7 @@ if (IS_PAYMENT_PAGE) {
 
     function showToast(msg) {
         const toast = document.createElement('div');
-        toast.className = 'toast-leave px-4 py-3 rounded-2xl bg-charcoal text-white text-xs sm:text-sm font-medium shadow-xl border border-white/10 transition-all duration-300';
+        toast.className = 'toast-leave px-4 py-3 rounded-2xl bg-charcoal text-white text-xs sm:text-sm font-medium shadow-xl border border-white/10';
         toast.textContent = msg;
         document.getElementById('toastContainer').appendChild(toast);
         requestAnimationFrame(() => toast.classList.replace('toast-leave', 'toast-enter'));
@@ -411,8 +411,10 @@ if (IS_PAYMENT_PAGE) {
     function applyTheme(theme) {
         const dark = theme === 'dark';
         document.documentElement.classList.toggle('dark-theme', dark);
-        document.getElementById('themeIcon').textContent = dark ? '☀️' : '🌙';
-        document.getElementById('themeLabel').textContent = dark ? 'Բաց' : 'Մուգ';
+        const icon = document.getElementById('themeIcon');
+        const label = document.getElementById('themeLabel');
+        if (icon) icon.textContent = dark ? '☀️' : '🌙';
+        if (label) label.textContent = dark ? 'Բաց' : 'Մուգ';
         try { localStorage.setItem(STORAGE_THEME_KEY, dark ? 'dark' : 'light'); } catch (_) {}
     }
 
@@ -438,8 +440,8 @@ if (IS_PAYMENT_PAGE) {
         const openCheckoutBtn = document.getElementById('openCheckoutBtn');
         const topBuyBtn = document.getElementById('topBuyBtn');
 
-        document.getElementById('heroLockedBlock').classList.toggle('hidden', effectiveUnlocked);
-        document.getElementById('unlockedBanner').classList.toggle('hidden', !effectiveUnlocked);
+        document.getElementById('heroLockedBlock')?.classList.toggle('hidden', effectiveUnlocked);
+        document.getElementById('unlockedBanner')?.classList.toggle('hidden', !effectiveUnlocked);
 
         if (topBuyBtn) {
             topBuyBtn.classList.toggle('hidden', effectiveUnlocked);
@@ -458,23 +460,34 @@ if (IS_PAYMENT_PAGE) {
             }
         }
 
-        document.getElementById('relockDemoBtn').classList.toggle('hidden', !effectiveUnlocked);
-        document.getElementById('footerRelockBtn').classList.toggle('hidden', !effectiveUnlocked);
-        document.getElementById('statusText').textContent = !currentUser?.email
-            ? 'Նախադիտում (Demo)'
-            : (effectiveUnlocked ? 'Ամբողջական հասանելիություն ✓' : (isPending ? 'Սպասվում է հաստատմանը' : `Մուտք գործած է • ${currentUser.email}`));
-        document.getElementById('unlockedOwnerText').textContent = currentUser?.email
-            ? `Հաշիվ՝ ${currentUser.email} • Բոլոր բաժինները բաց են։`
-            : '16 մոդուլ, 24 prompt, 13 AI գործիք և 36 տերմինանոց բառարան։';
+        document.getElementById('relockDemoBtn')?.classList.toggle('hidden', !effectiveUnlocked);
+        document.getElementById('footerRelockBtn')?.classList.toggle('hidden', !effectiveUnlocked);
+        const statusText = document.getElementById('statusText');
+        if (statusText) {
+            statusText.textContent = !currentUser?.email
+                ? 'Նախադիտում (Demo)'
+                : (effectiveUnlocked ? 'Ամբողջական հասանելիություն ✓' : (isPending ? 'Սպասվում է հաստատմանը' : `Մուտք գործած է • ${currentUser.email}`));
+        }
+        const ownerText = document.getElementById('unlockedOwnerText');
+        if (ownerText) {
+            ownerText.textContent = currentUser?.email
+                ? `Հաշիվ՝ ${currentUser.email} • Բոլոր բաժինները բաց են։`
+                : '16 մոդուլ, 24 prompt, 13 AI գործիք և 36 տերմինանոց բառարան։';
+        }
     }
 
     function updateCurrencyUI() {
         const amd = currencyMode === 'AMD';
-        document.getElementById('priceMainDisplay').textContent = amd ? '12,900 ֏' : '$29';
-        document.getElementById('priceOldDisplay').textContent = amd ? '24,000 ֏' : '$49';
-        document.getElementById('currencyToggleBtn').textContent = amd ? 'Ցույց տալ դոլարով ($29)' : 'Ցույց տալ դրամով (12,900 ֏)';
-        document.getElementById('checkoutPriceText').textContent = amd ? '12,900 ֏' : '$29';
-        document.getElementById('payBtnText').textContent = amd ? 'Գրանցել հայտը (12,900 ֏)' : 'Գրանցել հայտը ($29)';
+        const priceMain = document.getElementById('priceMainDisplay');
+        const priceOld = document.getElementById('priceOldDisplay');
+        const currencyBtn = document.getElementById('currencyToggleBtn');
+        const checkoutPrice = document.getElementById('checkoutPriceText');
+        const payBtnText = document.getElementById('payBtnText');
+        if (priceMain) priceMain.textContent = amd ? '12,900 ֏' : '$29';
+        if (priceOld) priceOld.textContent = amd ? '24,000 ֏' : '$49';
+        if (currencyBtn) currencyBtn.textContent = amd ? 'Ցույց տալ դոլարով ($29)' : 'Ցույց տալ դրամով (12,900 ֏)';
+        if (checkoutPrice) checkoutPrice.textContent = amd ? '12,900 ֏' : '$29';
+        if (payBtnText) payBtnText.textContent = amd ? 'Գրանցել հայտը (12,900 ֏)' : 'Գրանցել հայտը ($29)';
     }
 
     function stopPurchasesPolling() {
@@ -536,6 +549,7 @@ if (IS_PAYMENT_PAGE) {
 
     function renderChips(containerId, categories, activeCat, onSelect) {
         const el = document.getElementById(containerId);
+        if (!el) return;
         el.innerHTML = categories.map(cat => `<button type="button" data-cat="${cat}" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${cat === activeCat ? 'bg-charcoal text-white border-charcoal' : 'bg-cardBg text-gray-600 border-borderSubtle hover:border-gold'}">${cat}</button>`).join('');
         el.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => onSelect(btn.getAttribute('data-cat'))));
     }
@@ -543,7 +557,8 @@ if (IS_PAYMENT_PAGE) {
     function renderCards() {
         const list = DIRECTIONS.filter(d => (activeModuleCat === 'Բոլորը' || d.category === activeModuleCat) && (!searchQuery.trim() || d.title.toLowerCase().includes(searchQuery.trim().toLowerCase()) || d.shortDesc.toLowerCase().includes(searchQuery.trim().toLowerCase())));
         const grid = document.getElementById('cardsGrid');
-        document.getElementById('emptyState').classList.toggle('hidden', list.length > 0);
+        if (!grid) return;
+        document.getElementById('emptyState')?.classList.toggle('hidden', list.length > 0);
         grid.innerHTML = list.map(d => {
             const locked = !isItemUnlocked(d.preview);
             return `
@@ -575,7 +590,8 @@ if (IS_PAYMENT_PAGE) {
         const all = getAllPrompts();
         const list = all.filter(p => (activePromptCat === 'Բոլորը' || (activePromptCat === 'Սիրելիներ' ? favoritePromptIds.has(p.id) : p.category === activePromptCat)) && (!promptSearchQuery.trim() || p.title.toLowerCase().includes(promptSearchQuery.trim().toLowerCase()) || p.prompt.toLowerCase().includes(promptSearchQuery.trim().toLowerCase())));
         const grid = document.getElementById('promptsGrid');
-        document.getElementById('promptsEmptyState').classList.toggle('hidden', list.length > 0);
+        if (!grid) return;
+        document.getElementById('promptsEmptyState')?.classList.toggle('hidden', list.length > 0);
         grid.innerHTML = list.map(p => {
             const locked = !isItemUnlocked(p.preview), fav = favoritePromptIds.has(p.id);
             return `
@@ -603,7 +619,8 @@ if (IS_PAYMENT_PAGE) {
     function renderTools() {
         const list = AI_TOOLS.filter(t => (activeToolCat === 'Բոլորը' || t.category === activeToolCat) && (!toolSearchQuery.trim() || t.name.toLowerCase().includes(toolSearchQuery.trim().toLowerCase())));
         const grid = document.getElementById('toolsGrid');
-        document.getElementById('toolsEmptyState').classList.toggle('hidden', list.length > 0);
+        if (!grid) return;
+        document.getElementById('toolsEmptyState')?.classList.toggle('hidden', list.length > 0);
         grid.innerHTML = list.map(t => {
             const locked = !isItemUnlocked(t.preview);
             return `
@@ -630,21 +647,23 @@ if (IS_PAYMENT_PAGE) {
     function renderGlossary() {
         const q = glossarySearchQuery.trim().toLowerCase();
         const list = AI_GLOSSARY.filter(g => (activeGlossaryCat === 'Բոլորը' || g.category === activeGlossaryCat) && (!q || g.term.toLowerCase().includes(q) || g.definition.toLowerCase().includes(q) || g.example.toLowerCase().includes(q)));
-        document.getElementById('glossaryEmptyState').classList.toggle('hidden', list.length > 0);
-        document.getElementById('glossaryGrid').innerHTML = list.map(g => `<article class="bg-cardBg border border-borderSubtle rounded-2xl p-5 space-y-2"><div class="flex items-center justify-between gap-2"><span class="px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-[11px] font-semibold">${g.category}</span><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold">Անվճար</span></div><h3 class="text-base font-bold text-charcoal">${g.term}</h3><p class="text-xs sm:text-sm text-gray-700">${g.definition}</p><p class="text-xs text-gray-500">Օրինակ՝ ${g.example}</p></article>`).join('');
+        document.getElementById('glossaryEmptyState')?.classList.toggle('hidden', list.length > 0);
+        const grid = document.getElementById('glossaryGrid');
+        if (grid) grid.innerHTML = list.map(g => `<article class="bg-cardBg border border-borderSubtle rounded-2xl p-5 space-y-2"><div class="flex items-center justify-between gap-2"><span class="px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-[11px] font-semibold">${g.category}</span><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold">Անվճար</span></div><h3 class="text-base font-bold text-charcoal">${g.term}</h3><p class="text-xs sm:text-sm text-gray-700">${g.definition}</p><p class="text-xs text-gray-500">Օրինակ՝ ${g.example}</p></article>`).join('');
     }
 
     function renderFaq() {
         const q = faqSearchQuery.trim().toLowerCase();
         const list = AI_FAQ.filter(f => (activeFaqCat === 'Բոլորը' || f.category === activeFaqCat) && (!q || f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q)));
-        document.getElementById('faqEmptyState').classList.toggle('hidden', list.length > 0);
-        document.getElementById('faqList').innerHTML = list.map(f => `<details class="bg-cardBg border border-borderSubtle rounded-2xl p-5"><summary class="cursor-pointer list-none flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-charcoal"><span>${f.question}</span><span class="text-goldDark text-lg">+</span></summary><p class="mt-3 pt-3 border-t border-borderSubtle/70 text-xs sm:text-sm text-gray-600">${f.answer}</p></details>`).join('');
+        document.getElementById('faqEmptyState')?.classList.toggle('hidden', list.length > 0);
+        const listEl = document.getElementById('faqList');
+        if (listEl) listEl.innerHTML = list.map(f => `<details class="bg-cardBg border border-borderSubtle rounded-2xl p-5"><summary class="cursor-pointer list-none flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-charcoal"><span>${f.question}</span><span class="text-goldDark text-lg">+</span></summary><p class="mt-3 pt-3 border-t border-borderSubtle/70 text-xs sm:text-sm text-gray-600">${f.answer}</p></details>`).join('');
     }
 
     function showLegalPage(docKey, push = true) {
         const doc = LEGAL_DOCS[docKey]; if (!doc) return;
-        document.getElementById('guideShell').classList.add('hidden');
-        document.getElementById('legalPageView').classList.remove('hidden');
+        document.getElementById('guideShell')?.classList.add('hidden');
+        document.getElementById('legalPageView')?.classList.remove('hidden');
         document.getElementById('legalUrlBadge').textContent = `#/${docKey}`;
         document.getElementById('legalBadge').textContent = doc.badge;
         document.getElementById('legalTitle').textContent = doc.title;
@@ -656,23 +675,26 @@ if (IS_PAYMENT_PAGE) {
 
     function switchMainTab(key, push = true) {
         activeMainTab = key;
-        document.getElementById('legalPageView').classList.add('hidden');
-        document.getElementById('guideShell').classList.remove('hidden');
+        document.getElementById('legalPageView')?.classList.add('hidden');
+        document.getElementById('guideShell')?.classList.remove('hidden');
         const map = { modules: 'modulesSection', prompts: 'promptsSection', tools: 'toolsSection', glossary: 'glossarySection', faq: 'faqSection' };
         const tabMap = { modules: 'tabModulesBtn', prompts: 'tabPromptsBtn', tools: 'tabToolsBtn', glossary: 'tabGlossaryBtn', faq: 'tabFaqBtn' };
-        Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle('hidden', k !== key));
-        Object.entries(tabMap).forEach(([k, id]) => { document.getElementById(id).className = k === key ? 'main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal text-white shadow-sm transition-all' : 'main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all'; });
+        Object.entries(map).forEach(([k, id]) => document.getElementById(id)?.classList.toggle('hidden', k !== key));
+        Object.entries(tabMap).forEach(([k, id]) => {
+            const btn = document.getElementById(id);
+            if (btn) btn.className = k === key ? 'main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal text-white shadow-sm transition-all' : 'main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all';
+        });
         if (push) history.pushState({ view: 'tab', key }, '', `#/${key}`);
     }
 
     function openAuthModal(mode = 'login') {
         authModalViewMode = mode;
         const isProfile = mode === 'profile' && Boolean(currentUser?.email);
-        document.getElementById('authModeTabs').classList.toggle('hidden', isProfile);
-        document.getElementById('googleAuthBox').classList.toggle('hidden', isProfile);
-        document.getElementById('authForm').classList.toggle('hidden', isProfile);
-        document.getElementById('accountProfileView').classList.toggle('hidden', !isProfile);
-        document.getElementById('authError').classList.add('hidden');
+        document.getElementById('authModeTabs')?.classList.toggle('hidden', isProfile);
+        document.getElementById('googleAuthBox')?.classList.toggle('hidden', isProfile);
+        document.getElementById('authForm')?.classList.toggle('hidden', isProfile);
+        document.getElementById('accountProfileView')?.classList.toggle('hidden', !isProfile);
+        document.getElementById('authError')?.classList.add('hidden');
         if (isProfile) {
             document.getElementById('authBadge').textContent = 'Օգտատիրոջ պրոֆիլ';
             document.getElementById('authModalTitle').textContent = 'Իմ հաշիվը և գնումները';
@@ -684,23 +706,23 @@ if (IS_PAYMENT_PAGE) {
         } else {
             const reg = mode === 'register';
             document.getElementById('authModalTitle').textContent = reg ? 'Գրանցվել AI 360°-ում' : 'Մուտք գործել հաշիվ';
-            document.getElementById('authNameField').classList.toggle('hidden', !reg);
+            document.getElementById('authNameField')?.classList.toggle('hidden', !reg);
             document.getElementById('authSubmitBtn').textContent = reg ? 'Ստեղծել հաշիվ' : 'Մուտք գործել';
         }
-        const m = document.getElementById('authModal'); m.classList.remove('hidden');
-        requestAnimationFrame(() => { document.getElementById('authBackdrop').classList.remove('opacity-0'); document.getElementById('authPanel').classList.remove('opacity-0', 'translate-y-6'); });
+        const m = document.getElementById('authModal'); m?.classList.remove('hidden');
+        requestAnimationFrame(() => { document.getElementById('authBackdrop')?.classList.remove('opacity-0'); document.getElementById('authPanel')?.classList.remove('opacity-0', 'translate-y-6'); });
     }
-    function closeAuthModal() { document.getElementById('authBackdrop').classList.add('opacity-0'); document.getElementById('authPanel').classList.add('opacity-0', 'translate-y-6'); setTimeout(() => document.getElementById('authModal').classList.add('hidden'), 220); }
+    function closeAuthModal() { document.getElementById('authBackdrop')?.classList.add('opacity-0'); document.getElementById('authPanel')?.classList.add('opacity-0', 'translate-y-6'); setTimeout(() => document.getElementById('authModal')?.classList.add('hidden'), 220); }
 
     function openResetPasswordModal() {
         isRecoveryFlow = true;
-        document.getElementById('resetError').classList.add('hidden');
+        document.getElementById('resetError')?.classList.add('hidden');
         document.getElementById('newPasswordInput').value = '';
         document.getElementById('confirmPasswordInput').value = '';
-        const m = document.getElementById('resetPasswordModal'); m.classList.remove('hidden');
-        requestAnimationFrame(() => { document.getElementById('resetBackdrop').classList.remove('opacity-0'); document.getElementById('resetPanel').classList.remove('opacity-0', 'translate-y-6'); });
+        const m = document.getElementById('resetPasswordModal'); m?.classList.remove('hidden');
+        requestAnimationFrame(() => { document.getElementById('resetBackdrop')?.classList.remove('opacity-0'); document.getElementById('resetPanel')?.classList.remove('opacity-0', 'translate-y-6'); });
     }
-    function closeResetPasswordModal() { isRecoveryFlow = false; document.getElementById('resetBackdrop').classList.add('opacity-0'); document.getElementById('resetPanel').classList.add('opacity-0', 'translate-y-6'); setTimeout(() => document.getElementById('resetPasswordModal').classList.add('hidden'), 220); }
+    function closeResetPasswordModal() { isRecoveryFlow = false; document.getElementById('resetBackdrop')?.classList.add('opacity-0'); document.getElementById('resetPanel')?.classList.add('opacity-0', 'translate-y-6'); setTimeout(() => document.getElementById('resetPasswordModal')?.classList.add('hidden'), 220); }
 
     async function fetchCustomerProfile(user) {
         if (!user?.email) return { fullName: '', email: '' };
@@ -715,9 +737,9 @@ if (IS_PAYMENT_PAGE) {
     }
 
     async function openCheckoutModal() {
-        document.getElementById('checkoutError').classList.add('hidden');
-        document.getElementById('checkoutFormView').classList.remove('hidden');
-        document.getElementById('checkoutProcessingView').classList.add('hidden');
+        document.getElementById('checkoutError')?.classList.add('hidden');
+        document.getElementById('checkoutFormView')?.classList.remove('hidden');
+        document.getElementById('checkoutProcessingView')?.classList.add('hidden');
 
         if (currentUser?.email) {
             const confirmedPaid = await verifyPaidPurchaseFromDb(currentUser);
@@ -753,10 +775,10 @@ if (IS_PAYMENT_PAGE) {
             emailInput.value = '';
         }
 
-        const m = document.getElementById('checkoutModal'); m.classList.remove('hidden');
-        requestAnimationFrame(() => { document.getElementById('checkoutBackdrop').classList.remove('opacity-0'); document.getElementById('checkoutPanel').classList.remove('opacity-0', 'translate-y-6'); });
+        const m = document.getElementById('checkoutModal'); m?.classList.remove('hidden');
+        requestAnimationFrame(() => { document.getElementById('checkoutBackdrop')?.classList.remove('opacity-0'); document.getElementById('checkoutPanel')?.classList.remove('opacity-0', 'translate-y-6'); });
     }
-    function closeCheckoutModal() { document.getElementById('checkoutBackdrop').classList.add('opacity-0'); document.getElementById('checkoutPanel').classList.add('opacity-0', 'translate-y-6'); setTimeout(() => document.getElementById('checkoutModal').classList.add('hidden'), 220); }
+    function closeCheckoutModal() { document.getElementById('checkoutBackdrop')?.classList.add('opacity-0'); document.getElementById('checkoutPanel')?.classList.add('opacity-0', 'translate-y-6'); setTimeout(() => document.getElementById('checkoutModal')?.classList.add('hidden'), 220); }
 
     function openModuleModal(id) {
         const d = DIRECTIONS.find(x => x.id === id); if (!d) return;
@@ -776,8 +798,8 @@ if (IS_PAYMENT_PAGE) {
             inputs.querySelectorAll('.prompt-var-input').forEach(inp => inp.addEventListener('input', () => { promptVarValues[inp.getAttribute('data-var')] = inp.value; updateModalPromptText(); }));
         } else box.classList.add('hidden');
         updateModalPromptText();
-        const m = document.getElementById('detailModal'); m.classList.remove('hidden');
-        requestAnimationFrame(() => { document.getElementById('modalBackdrop').classList.remove('opacity-0'); document.getElementById('modalPanel').classList.remove('opacity-0', 'translate-y-6'); });
+        const m = document.getElementById('detailModal'); m?.classList.remove('hidden');
+        requestAnimationFrame(() => { document.getElementById('modalBackdrop')?.classList.remove('opacity-0'); document.getElementById('modalPanel')?.classList.remove('opacity-0', 'translate-y-6'); });
     }
     function updateModalPromptText() {
         if (!currentModalItem) return;
@@ -785,21 +807,21 @@ if (IS_PAYMENT_PAGE) {
         Object.entries(promptVarValues).forEach(([k, v]) => { if (v.trim()) text = text.replaceAll(`[${k}]`, v.trim()); });
         document.getElementById('modalPrompt').textContent = text;
     }
-    function closeDetailModal() { document.getElementById('modalBackdrop').classList.add('opacity-0'); document.getElementById('modalPanel').classList.add('opacity-0', 'translate-y-6'); setTimeout(() => document.getElementById('detailModal').classList.add('hidden'), 220); }
+    function closeDetailModal() { document.getElementById('modalBackdrop')?.classList.add('opacity-0'); document.getElementById('modalPanel')?.classList.add('opacity-0', 'translate-y-6'); setTimeout(() => document.getElementById('detailModal')?.classList.add('hidden'), 220); }
 
-    document.getElementById('themeToggleBtn').addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark-theme') ? 'light' : 'dark'));
-    document.getElementById('currencyToggleBtn').addEventListener('click', () => { currencyMode = currencyMode === 'AMD' ? 'USD' : 'AMD'; updateCurrencyUI(); });
-    document.getElementById('openLoginBtn').addEventListener('click', () => openAuthModal('login'));
-    document.getElementById('openRegisterBtn').addEventListener('click', () => openAuthModal('register'));
-    document.getElementById('openProfileBtn').addEventListener('click', () => openAuthModal('profile'));
-    document.getElementById('closeAuthBtn').addEventListener('click', closeAuthModal);
-    document.getElementById('authBackdrop').addEventListener('click', closeAuthModal);
-    document.getElementById('authSwitchLoginBtn').addEventListener('click', () => openAuthModal('login'));
-    document.getElementById('authSwitchRegisterBtn').addEventListener('click', () => openAuthModal('register'));
-    document.getElementById('closeResetBtn').addEventListener('click', closeResetPasswordModal);
-    document.getElementById('resetBackdrop').addEventListener('click', closeResetPasswordModal);
+    document.getElementById('themeToggleBtn')?.addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark-theme') ? 'light' : 'dark'));
+    document.getElementById('currencyToggleBtn')?.addEventListener('click', () => { currencyMode = currencyMode === 'AMD' ? 'USD' : 'AMD'; updateCurrencyUI(); });
+    document.getElementById('openLoginBtn')?.addEventListener('click', () => openAuthModal('login'));
+    document.getElementById('openRegisterBtn')?.addEventListener('click', () => openAuthModal('register'));
+    document.getElementById('openProfileBtn')?.addEventListener('click', () => openAuthModal('profile'));
+    document.getElementById('closeAuthBtn')?.addEventListener('click', closeAuthModal);
+    document.getElementById('authBackdrop')?.addEventListener('click', closeAuthModal);
+    document.getElementById('authSwitchLoginBtn')?.addEventListener('click', () => openAuthModal('login'));
+    document.getElementById('authSwitchRegisterBtn')?.addEventListener('click', () => openAuthModal('register'));
+    document.getElementById('closeResetBtn')?.addEventListener('click', closeResetPasswordModal);
+    document.getElementById('resetBackdrop')?.addEventListener('click', closeResetPasswordModal);
 
-    document.getElementById('googleLoginBtn').addEventListener('click', async (e) => {
+    document.getElementById('googleLoginBtn')?.addEventListener('click', async (e) => {
         e.preventDefault();
         if (window.location.protocol === 'file:') { setAuthNotice('Google մուտքի համար բացիր կայքը HTTP սերվերով կամ GitHub Pages-ով։', 'error'); return; }
         const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${window.location.origin}${window.location.pathname}`, queryParams: { prompt: 'select_account' } } });
@@ -807,10 +829,10 @@ if (IS_PAYMENT_PAGE) {
     });
 
     const logoutHandler = async () => { stopPurchasesPolling(); await sb.auth.signOut(); closeAuthModal(); showToast('Դուրս եկաք հաշվից'); };
-    document.getElementById('logoutBtn').addEventListener('click', logoutHandler);
-    document.getElementById('profileLogoutBtn').addEventListener('click', logoutHandler);
+    document.getElementById('logoutBtn')?.addEventListener('click', logoutHandler);
+    document.getElementById('profileLogoutBtn')?.addEventListener('click', logoutHandler);
 
-    document.getElementById('forgotPasswordBtn').addEventListener('click', async () => {
+    document.getElementById('forgotPasswordBtn')?.addEventListener('click', async () => {
         const email = document.getElementById('authEmail').value.trim().toLowerCase();
         if (!email || !email.includes('@')) { setAuthNotice('Նախ մուտքագրիր այն էլ․ հասցեն, որին ուղարկենք վերականգնման հղումը։', 'error'); return; }
         if (window.location.protocol === 'file:') { setAuthNotice('Գաղտնաբառի վերականգնման համար բացիր կայքը HTTP սերվերով կամ GitHub Pages-ով։', 'error'); return; }
@@ -821,12 +843,12 @@ if (IS_PAYMENT_PAGE) {
         showToast('Գաղտնաբառի վերականգնման նամակն ուղարկվեց');
     });
 
-    document.getElementById('authForm').addEventListener('submit', async (e) => {
+    document.getElementById('authForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const email = document.getElementById('authEmail').value.trim().toLowerCase();
         const password = document.getElementById('authPassword').value;
         const fullName = document.getElementById('authFullName').value.trim();
-        document.getElementById('authError').classList.add('hidden');
+        document.getElementById('authError')?.classList.add('hidden');
         if (!email || !email.includes('@')) { setAuthNotice('Մուտքագրեք վավեր էլ․ հասցե։', 'error'); return; }
         if (!password || password.length < 6) { setAuthNotice('Գաղտնաբառը պետք է լինի առնվազն 6 նիշ։', 'error'); return; }
 
@@ -852,13 +874,13 @@ if (IS_PAYMENT_PAGE) {
         closeAuthModal(); showToast('Հաջողությամբ մուտք գործեցիք ✓');
     });
 
-    document.getElementById('resetPasswordForm').addEventListener('submit', async (e) => {
+    document.getElementById('resetPasswordForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const pass = document.getElementById('newPasswordInput').value;
         const confirm = document.getElementById('confirmPasswordInput').value;
         const errEl = document.getElementById('resetError');
         const btn = document.getElementById('resetSubmitBtn');
-        errEl.classList.add('hidden');
+        errEl?.classList.add('hidden');
         if (!pass || pass.length < 6) { errEl.textContent = 'Գաղտնաբառը պետք է լինի առնվազն 6 նիշ։'; errEl.classList.remove('hidden'); return; }
         if (pass !== confirm) { errEl.textContent = 'Գաղտնաբառերը չեն համընկնում։'; errEl.classList.remove('hidden'); return; }
         btn.disabled = true;
@@ -874,22 +896,22 @@ if (IS_PAYMENT_PAGE) {
         showToast('Նոր գաղտնաբառը պահպանվեց ✓');
     });
 
-    document.getElementById('openCheckoutBtn').addEventListener('click', openCheckoutModal);
-    document.getElementById('topBuyBtn').addEventListener('click', openCheckoutModal);
-    document.getElementById('closeCheckoutBtn').addEventListener('click', closeCheckoutModal);
-    document.getElementById('checkoutBackdrop').addEventListener('click', closeCheckoutModal);
+    document.getElementById('openCheckoutBtn')?.addEventListener('click', openCheckoutModal);
+    document.getElementById('topBuyBtn')?.addEventListener('click', openCheckoutModal);
+    document.getElementById('closeCheckoutBtn')?.addEventListener('click', closeCheckoutModal);
+    document.getElementById('checkoutBackdrop')?.addEventListener('click', closeCheckoutModal);
 
-    document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+    document.getElementById('checkoutForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const nameVal = document.getElementById('buyerName').value.trim();
         const emailVal = document.getElementById('buyerEmail').value.trim().toLowerCase();
-        const errEl = document.getElementById('checkoutError'); errEl.classList.add('hidden');
+        const errEl = document.getElementById('checkoutError'); errEl?.classList.add('hidden');
         if (!nameVal || !emailVal || !emailVal.includes('@')) { errEl.textContent = 'Լրացրեք անունը և էլ․ հասցեն։'; errEl.classList.remove('hidden'); return; }
         if (!currentUser?.email) { errEl.textContent = 'Նախ մուտք գործիր Google-ով կամ հաշվով։'; errEl.classList.remove('hidden'); return; }
 
         const accountEmail = currentUser.email.toLowerCase();
-        document.getElementById('checkoutFormView').classList.add('hidden');
-        document.getElementById('checkoutProcessingView').classList.remove('hidden');
+        document.getElementById('checkoutFormView')?.classList.add('hidden');
+        document.getElementById('checkoutProcessingView')?.classList.remove('hidden');
 
         const { data: existingRows, error: checkErr } = await sb
             .from('purchases')
@@ -900,8 +922,8 @@ if (IS_PAYMENT_PAGE) {
 
         if (!checkErr && existingRows && existingRows.length > 0) {
             const existing = existingRows[0];
-            document.getElementById('checkoutProcessingView').classList.add('hidden');
-            document.getElementById('checkoutFormView').classList.remove('hidden');
+            document.getElementById('checkoutProcessingView')?.classList.add('hidden');
+            document.getElementById('checkoutFormView')?.classList.remove('hidden');
             if (existing.status === 'paid') {
                 errEl.textContent = 'Այս հաշվով փաթեթն արդեն գնված է (մեկ հաշիվ = մեկ գնում)։';
                 errEl.classList.remove('hidden');
@@ -928,8 +950,8 @@ if (IS_PAYMENT_PAGE) {
         });
 
         if (error) {
-            document.getElementById('checkoutProcessingView').classList.add('hidden');
-            document.getElementById('checkoutFormView').classList.remove('hidden');
+            document.getElementById('checkoutProcessingView')?.classList.add('hidden');
+            document.getElementById('checkoutFormView')?.classList.remove('hidden');
             errEl.textContent = error.code === '23505'
                 ? 'Այս հաշվով արդեն գրանցված է ակտիվ կամ հաստատված գնում։'
                 : 'Հայտի գրանցման սխալ․ ' + error.message;
@@ -947,36 +969,40 @@ if (IS_PAYMENT_PAGE) {
     });
 
     const relock = () => { demoRelocked = true; updateAccessUI(); renderCards(); renderPrompts(); renderTools(); showToast('Նախադիտման ռեժիմ'); };
-    document.getElementById('relockDemoBtn').addEventListener('click', relock);
-    document.getElementById('bannerRelockBtn').addEventListener('click', relock);
-    document.getElementById('footerRelockBtn').addEventListener('click', relock);
-    document.getElementById('closeModalBtn').addEventListener('click', closeDetailModal);
-    document.getElementById('modalBackdrop').addEventListener('click', closeDetailModal);
-    document.getElementById('copyPromptBtn').addEventListener('click', () => { navigator.clipboard?.writeText(document.getElementById('modalPrompt').textContent).catch(() => {}); showToast('Prompt-ը պատճենվեց'); });
+    document.getElementById('relockDemoBtn')?.addEventListener('click', relock);
+    document.getElementById('bannerRelockBtn')?.addEventListener('click', relock);
+    document.getElementById('footerRelockBtn')?.addEventListener('click', relock);
+    document.getElementById('closeModalBtn')?.addEventListener('click', closeDetailModal);
+    document.getElementById('modalBackdrop')?.addEventListener('click', closeDetailModal);
+    document.getElementById('copyPromptBtn')?.addEventListener('click', () => { navigator.clipboard?.writeText(document.getElementById('modalPrompt').textContent).catch(() => {}); showToast('Prompt-ը պատճենվեց'); });
 
-    document.getElementById('tabModulesBtn').addEventListener('click', () => switchMainTab('modules'));
-    document.getElementById('tabPromptsBtn').addEventListener('click', () => switchMainTab('prompts'));
-    document.getElementById('tabToolsBtn').addEventListener('click', () => switchMainTab('tools'));
-    document.getElementById('tabGlossaryBtn').addEventListener('click', () => switchMainTab('glossary'));
-    document.getElementById('tabFaqBtn').addEventListener('click', () => switchMainTab('faq'));
-    document.querySelector('[data-home-link]').addEventListener('click', (e) => { e.preventDefault(); switchMainTab('modules'); });
-    document.getElementById('backFromLegalBtn').addEventListener('click', () => switchMainTab(activeMainTab || 'modules'));
+    document.getElementById('tabModulesBtn')?.addEventListener('click', () => switchMainTab('modules'));
+    document.getElementById('tabPromptsBtn')?.addEventListener('click', () => switchMainTab('prompts'));
+    document.getElementById('tabToolsBtn')?.addEventListener('click', () => switchMainTab('tools'));
+    document.getElementById('tabGlossaryBtn')?.addEventListener('click', () => switchMainTab('glossary'));
+    document.getElementById('tabFaqBtn')?.addEventListener('click', () => switchMainTab('faq'));
+    document.querySelector('[data-home-link]')?.addEventListener('click', (e) => { e.preventDefault(); switchMainTab('modules'); });
+    document.getElementById('backFromLegalBtn')?.addEventListener('click', () => switchMainTab(activeMainTab || 'modules'));
     document.querySelectorAll('[data-legal-doc]').forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); showLegalPage(link.getAttribute('data-legal-doc')); }));
 
     document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
-        if (!document.getElementById('resetPasswordModal').classList.contains('hidden')) closeResetPasswordModal();
-        else if (!document.getElementById('authModal').classList.contains('hidden')) closeAuthModal();
-        else if (!document.getElementById('checkoutModal').classList.contains('hidden')) closeCheckoutModal();
-        else if (!document.getElementById('detailModal').classList.contains('hidden')) closeDetailModal();
+        if (!document.getElementById('resetPasswordModal')?.classList.contains('hidden')) closeResetPasswordModal();
+        else if (!document.getElementById('authModal')?.classList.contains('hidden')) closeAuthModal();
+        else if (!document.getElementById('checkoutModal')?.classList.contains('hidden')) closeCheckoutModal();
+        else if (!document.getElementById('detailModal')?.classList.contains('hidden')) closeDetailModal();
     });
 
-    document.getElementById('searchInput').addEventListener('input', (e) => { searchQuery = e.target.value; renderCards(); });
-    document.getElementById('promptsSearchInput').addEventListener('input', (e) => { promptSearchQuery = e.target.value; renderPrompts(); });
-    document.getElementById('toolsSearchInput').addEventListener('input', (e) => { toolSearchQuery = e.target.value; renderTools(); });
-    document.getElementById('glossarySearchInput').addEventListener('input', (e) => { glossarySearchQuery = e.target.value; renderGlossary(); });
-    document.getElementById('faqSearchInput').addEventListener('input', (e) => { faqSearchQuery = e.target.value; renderFaq(); });
-    document.getElementById('resetModulesBtn').addEventListener('click', () => { activeModuleCat = 'Բոլորը'; searchQuery = ''; document.getElementById('searchInput').value = ''; initFilters(); renderCards(); });
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const syncSearchClear = () => { clearSearchBtn?.classList.toggle('hidden', !searchQuery.trim()); };
+
+    document.getElementById('searchInput')?.addEventListener('input', (e) => { searchQuery = e.target.value; syncSearchClear(); renderCards(); });
+    clearSearchBtn?.addEventListener('click', () => { searchQuery = ''; document.getElementById('searchInput').value = ''; syncSearchClear(); renderCards(); });
+    document.getElementById('promptsSearchInput')?.addEventListener('input', (e) => { promptSearchQuery = e.target.value; renderPrompts(); });
+    document.getElementById('toolsSearchInput')?.addEventListener('input', (e) => { toolSearchQuery = e.target.value; renderTools(); });
+    document.getElementById('glossarySearchInput')?.addEventListener('input', (e) => { glossarySearchQuery = e.target.value; renderGlossary(); });
+    document.getElementById('faqSearchInput')?.addEventListener('input', (e) => { faqSearchQuery = e.target.value; renderFaq(); });
+    document.getElementById('resetModulesBtn')?.addEventListener('click', () => { activeModuleCat = 'Բոլորը'; searchQuery = ''; document.getElementById('searchInput').value = ''; syncSearchClear(); initFilters(); renderCards(); });
 
     function initFilters() {
         renderChips('filterContainer', MODULE_CATEGORIES, activeModuleCat, (c) => { activeModuleCat = c; initFilters(); renderCards(); });
@@ -986,8 +1012,12 @@ if (IS_PAYMENT_PAGE) {
         renderChips('faqFilterContainer', FAQ_CATEGORIES, activeFaqCat, (c) => { activeFaqCat = c; initFilters(); renderFaq(); });
     }
 
-    document.getElementById('glossaryTabCount').textContent = String(AI_GLOSSARY.length);
-    document.getElementById('faqTabCount').textContent = String(AI_FAQ.length);
+    const promptsCountEl = document.getElementById('promptsTabCount');
+    const glossaryCountEl = document.getElementById('glossaryTabCount');
+    const faqCountEl = document.getElementById('faqTabCount');
+    if (promptsCountEl) promptsCountEl.textContent = String(getAllPrompts().length);
+    if (glossaryCountEl) glossaryCountEl.textContent = String(AI_GLOSSARY.length);
+    if (faqCountEl) faqCountEl.textContent = String(AI_FAQ.length);
 
     let savedTheme = 'light';
     try { savedTheme = localStorage.getItem(STORAGE_THEME_KEY) || 'light'; } catch (_) {}
