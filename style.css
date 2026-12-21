@@ -20,3 +20,53 @@ html.dark-theme .text-gray-700, html.dark-theme .text-gray-600 { color: #B8BFC9;
 html.dark-theme .text-gray-500 { color: #9CA3AF; }
 html.dark-theme .bg-goldSoft { background-color: rgba(200, 169, 107, 0.14); }
 html.dark-theme footer { background-color: #17191E; border-color: #2D3139; }
+.locked-blur {
+    filter: blur(5px);
+    user-select: none;
+}
+
+.locked-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.locked-card-content {
+    filter: blur(5px);
+    opacity: 0.35;
+    user-select: none;
+    pointer-events: none;
+}
+
+.locked-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(250, 250, 250, 0.45) 0%, rgba(31, 32, 35, 0.65) 100%);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+html.dark-theme .locked-overlay {
+    background: linear-gradient(180deg, rgba(18, 19, 22, 0.45) 0%, rgba(10, 11, 14, 0.78) 100%);
+}
+
+.locked-overlay-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: rgba(31, 32, 35, 0.9);
+    border: 1px solid rgba(200, 169, 107, 0.7);
+}
+
