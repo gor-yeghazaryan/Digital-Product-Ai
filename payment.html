@@ -41,7 +41,7 @@
       <div class="text-sm space-y-2.5">
         <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
           <span class="text-gray-500">Եղանակ:</span>
-          <span id="pMethod" class="font-semibold text-[#1F2023]">Բանկային քարտ</span>
+          <span id="pMethod" class="font-semibold text-[#1F2023]">Փոխանցում</span>
         </div>
         <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
           <span class="text-gray-500">Ստացող / Հաշիվ:</span>
@@ -96,6 +96,7 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpudGRwa2J2YXpzdmtobXpod2FpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MjAzOTksImV4cCI6MjExMzE5NjM5OX0.gFehvwr8vPh1y4l97eEkpMeAmMFtNyoDyx2Ac14P7OQ';
 
     const DESTINATIONS = {
+      'Փոխանցում': 'ԱՆՈՒՆ ԱԶԳԱՆՈՒՆ • 0000 0000 0000 0000',
       'Բանկային քարտ': 'ԱՆՈՒՆ ԱԶԳԱՆՈՒՆ • 0000 0000 0000 0000',
       'Idram / Telcell': 'ID / ՀԵՌԱԽՈՍԱՀԱՄԱՐԸ'
     };
@@ -103,8 +104,8 @@
     const q = new URLSearchParams(location.search);
     const email = (q.get('email') || '—').trim().toLowerCase();
     const amount = q.get('amount') || '12,900 ֏';
-    const method = q.get('method') || 'Բանկային քարտ';
-    const dest = DESTINATIONS[method] || DESTINATIONS['Բանկային քարտ'];
+    const method = q.get('method') || 'Փոխանցում';
+    const dest = DESTINATIONS[method] || DESTINATIONS['Փոխանցում'];
     const note = `AI360 — ${email}`;
     const subject = 'AI 360° վճարման հաստատում';
 
