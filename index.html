@@ -86,13 +86,14 @@
       <button id="bannerRelockBtn" type="button" class="px-4 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-900 text-xs font-semibold">Demo կողպում</button>
     </section>
 
-    <nav class="flex flex-wrap gap-2 bg-cardBg p-2 rounded-2xl border border-borderSubtle">
-      <button id="tabModulesBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal text-white shadow-sm transition-all">Մոդուլներ</button>
-      <button id="tabPromptsBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all">Prompt-եր</button>
-      <button id="tabToolsBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all">Գործիքներ</button>
-      <button id="tabGlossaryBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all">Բառարան (<span id="glossaryTabCount">0</span>)</button>
-      <button id="tabFaqBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all">FAQ (<span id="faqTabCount">0</span>)</button>
-    </nav>
+    <div class="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-cardBg border border-borderSubtle shadow-sm" role="tablist">
+      <button id="tabModulesBtn" type="button" role="tab" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal text-white shadow-sm transition-all"><span>16 Մոդուլներ</span><span class="px-2 py-0.5 rounded-full text-[11px] bg-white/15 text-white">16</span></button>
+      <button id="tabPromptsBtn" type="button" role="tab" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all"><span>⚡ Prompt-եր</span><span id="promptsTabCount" class="px-2 py-0.5 rounded-full text-[11px] bg-bgMain text-gray-600">24</span></button>
+      <button id="tabToolsBtn" type="button" role="tab" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all"><span>AI Գործիքներ</span><span class="px-2 py-0.5 rounded-full text-[11px] bg-bgMain text-gray-600">13</span></button>
+      <button id="tabGlossaryBtn" type="button" role="tab" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all"><span>📖 Բառարան</span><span id="glossaryTabCount" class="px-2 py-0.5 rounded-full text-[11px] bg-bgMain text-gray-600">36</span><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Անվճար</span></button>
+      <button id="tabFaqBtn" type="button" role="tab" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all"><span>❓ Հարցեր (FAQ)</span><span id="faqTabCount" class="px-2 py-0.5 rounded-full text-[11px] bg-bgMain text-gray-600">12</span><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Անվճար</span></button>
+    </div>
+
 
     <section id="modulesSection" class="space-y-4">
       <div class="flex flex-col sm:flex-row gap-3 justify-between">
