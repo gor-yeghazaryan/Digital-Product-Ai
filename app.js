@@ -1,7 +1,20 @@
 const SUPABASE_URL = 'https://jntdpkbvazsvkhmzhwai.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpudGRwa2J2YXpzdmtobXpod2FpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MjAzOTksImV4cCI6MjExMzE5NjM5OX0.gFehvwr8vPh1y4l97eEkpMeAmMFtNyoDyx2Ac14P7OQ';
 
+const STORAGE_THEME_KEY = 'ai360_theme';
 const IS_PAYMENT_PAGE = document.body?.dataset?.page === 'payment' || Boolean(document.getElementById('actionButtonsRow'));
+
+function applySavedThemeToDocument() {
+    let savedTheme = 'light';
+    try {
+        savedTheme = localStorage.getItem(STORAGE_THEME_KEY) || 'light';
+    } catch (_) {}
+    const isDark = savedTheme === 'dark';
+    document.documentElement.classList.toggle('dark-theme', isDark);
+    return isDark ? 'dark' : 'light';
+}
+
+applySavedThemeToDocument();
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     auth: {
@@ -200,9 +213,20 @@ function initPaymentPage() {
     } catch (_) {}
 
     document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') { beginSentTimerIfNeeded(); pollPurchaseStatus(); }
+        if (document.visibilityState === 'visible') {
+            applySavedThemeToDocument();
+            beginSentTimerIfNeeded();
+            pollPurchaseStatus();
+        }
     });
-    window.addEventListener('focus', () => { beginSentTimerIfNeeded(); pollPurchaseStatus(); });
+    window.addEventListener('focus', () => {
+        applySavedThemeToDocument();
+        beginSentTimerIfNeeded();
+        pollPurchaseStatus();
+    });
+    window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_THEME_KEY) applySavedThemeToDocument();
+    });
 
     copyDestBtn?.addEventListener('click', async () => {
         if (isApproved) return;
@@ -330,7 +354,7 @@ if (IS_PAYMENT_PAGE) {
         { id: 27, term: 'AI Agent', category: 'Կոդ և Ավտոմատացում', definition: 'Համակարգ, որը կարող է պլանավորել քայլեր, կանչել գործիքներ և ստուգել արդյունքը։', example: 'Հայտերի դասակարգում և պատասխանի սևագրի պատրաստում։' },
         { id: 28, term: 'Workflow Automation', category: 'Կոդ և Ավտոմատացում', definition: 'Trigger → Action կանոններով կրկնվող գործընթացների միացում։', example: 'Նոր գրառում → ծանուցում → աղյուսակի թարմացում։' },
         { id: 29, term: 'Vibe Coding', category: 'Կոդ և Ավտոմատացում', definition: 'Ինտերակտիվ ծրագրավորման մոտեցում, երբ AI-ի հետ արագ իտերացիաներով կառուցվում է UI/տրամաբանություն։', example: 'Landing էջի և մոդալների արագ նախատիպավորում։' },
-        { id: 30, term: 'RLS (Row Level Security)', category: 'Կոդ և Ավտոմատացում', definition: 'Տվյալների բազայի մակարդակի անվտանգության կանոններ՝ յուրաքանչյուր տողի հասանելիության համար։', example: 'Օգտատերը տեսնում է միայն իր `purchases` գրառումները։' },
+        { id: 30, term: 'RLS (Row Level Security)', category: 'Կոդ և Ավտոմատացում', definition: 'Տվյալների բազայի մակարդակի անվտանգության կանոններ՝ յուրաքանչյուր տողի հասանելիության համար։', example: 'Օգտատերը տեսնում է միայն իր purchases գրառումները։' },
         { id: 31, term: 'Landing Page', category: 'Վեբ և Մարքեթինգ', definition: 'Նպատակային էջ, որը կենտրոնացած է մեկ հիմնական առաջարկի և գործողության վրա։', example: 'Թվային ուղեցույցի ներկայացման էջ։' },
         { id: 32, term: 'CTA (Call to Action)', category: 'Վեբ և Մարքեթինգ', definition: 'Կոչ կամ կոճակ, որը հստակ ուղղորդում է օգտատիրոջ հաջորդ քայլը։', example: '«Գրանցել հայտը» կամ «Ուղարկել Gmail-ով»։' },
         { id: 33, term: 'Conversion Rate', category: 'Վեբ և Մարքեթինգ', definition: 'Այցելուների այն մասնաբաժինը, որը կատարում է նպատակային գործողություն։', example: 'Checkout բացողներից հայտ գրանցողների տոկոսը։' },
@@ -362,7 +386,6 @@ if (IS_PAYMENT_PAGE) {
     };
 
     const STORAGE_FAVORITES_KEY = 'ai360_favorite_prompts';
-    const STORAGE_THEME_KEY = 'ai360_theme';
     let isUnlocked = false, demoRelocked = false, currencyMode = 'AMD', hasScrolledForPaid = false;
     let activeMainTab = 'modules', activeModuleCat = 'Բոլորը', activePromptCat = 'Բոլորը', activeToolCat = 'Բոլորը', activeGlossaryCat = 'Բոլորը', activeFaqCat = 'Բոլորը';
     let searchQuery = '', promptSearchQuery = '', toolSearchQuery = '', glossarySearchQuery = '', faqSearchQuery = '';
@@ -395,7 +418,8 @@ if (IS_PAYMENT_PAGE) {
 
     function hasPaidPurchase() { return purchaseRecords.some(p => p.status === 'paid'); }
     function hasPendingPurchase() { return purchaseRecords.some(p => p.status === 'pending'); }
-    function isItemUnlocked(preview) { return (isUnlocked && !demoRelocked) || Boolean(preview); }
+    function isPackagePurchased() { return Boolean(currentUser?.email) && isUnlocked && !demoRelocked; }
+    function isItemUnlocked(preview) { return isPackagePurchased() || Boolean(preview); }
 
     async function verifyPaidPurchaseFromDb(user) {
         if (!user?.id && !user?.email) return false;
@@ -617,30 +641,43 @@ if (IS_PAYMENT_PAGE) {
     }
 
     function renderTools() {
-        const list = AI_TOOLS.filter(t => (activeToolCat === 'Բոլորը' || t.category === activeToolCat) && (!toolSearchQuery.trim() || t.name.toLowerCase().includes(toolSearchQuery.trim().toLowerCase())));
+        const packagePaid = isPackagePurchased();
+        const list = AI_TOOLS.filter(t =>
+            (activeToolCat === 'Բոլորը' || t.category === activeToolCat) &&
+            (!toolSearchQuery.trim() || t.name.toLowerCase().includes(toolSearchQuery.trim().toLowerCase()))
+        );
         const grid = document.getElementById('toolsGrid');
         if (!grid) return;
         document.getElementById('toolsEmptyState')?.classList.toggle('hidden', list.length > 0);
+
         grid.innerHTML = list.map(t => {
-            const locked = !isItemUnlocked(t.preview);
+            const locked = !packagePaid;
+            const statusBadge = packagePaid
+                ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Բաց է</span>`
+                : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">🔒 Կողպված</span>`;
+
             return `
                 <article class="bg-cardBg border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between gap-3 ${locked ? 'locked-card' : ''}">
                     <div class="${locked ? 'locked-card-content' : ''}">
                         <div class="flex items-center justify-between gap-2 mb-2">
                             <span class="px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-[11px] font-semibold">${t.category}</span>
-                            <span class="text-[11px] font-semibold text-gray-500">${t.tier}</span>
+                            ${statusBadge}
                         </div>
                         <h3 class="text-lg font-bold text-charcoal mb-1">${t.name}</h3>
                         <p class="text-xs sm:text-sm text-gray-600">${t.purpose}</p>
                     </div>
                     <div class="pt-3 border-t border-borderSubtle/70 flex items-center justify-between text-xs ${locked ? 'locked-card-content' : ''}">
                         <span class="text-gray-500">${t.bestUse}</span>
-                        ${locked ? '<button type="button" class="unlock-tool-btn text-goldDark font-semibold">Բացել</button>' : ''}
+                        ${locked
+                            ? '<button type="button" class="unlock-tool-btn text-goldDark font-semibold">Բացել</button>'
+                            : `<span class="text-[11px] font-semibold text-emerald-700">${t.tier}</span>`
+                        }
                     </div>
                     ${locked ? `<div class="locked-overlay"><span class="locked-overlay-pill">🔒 Կողպված է</span><span class="text-xs font-semibold text-white/95">Բացելու համար ձեռք բեր փաթեթը</span></div>` : ''}
                 </article>
             `;
         }).join('');
+
         grid.querySelectorAll('.unlock-tool-btn').forEach(btn => btn.addEventListener('click', openCheckoutModal));
     }
 
@@ -1019,9 +1056,7 @@ if (IS_PAYMENT_PAGE) {
     if (glossaryCountEl) glossaryCountEl.textContent = String(AI_GLOSSARY.length);
     if (faqCountEl) faqCountEl.textContent = String(AI_FAQ.length);
 
-    let savedTheme = 'light';
-    try { savedTheme = localStorage.getItem(STORAGE_THEME_KEY) || 'light'; } catch (_) {}
-    applyTheme(savedTheme);
+    applyTheme(applySavedThemeToDocument());
     updateAccountHeaderUI(); updateCurrencyUI(); updateAccessUI();
     initFilters(); renderCards(); renderPrompts(); renderTools(); renderGlossary(); renderFaq();
 
