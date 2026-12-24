@@ -575,12 +575,11 @@ if (IS_PAYMENT_PAGE) {
         if (!grid) return;
         document.getElementById('toolsEmptyState')?.classList.toggle('hidden', list.length > 0);
         grid.innerHTML = list.map(t => {
-            const locked = !packagePaid;
-            const statusBadge = packagePaid
-                ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${SUBSCRIBED_LABEL}</span>`
+           const locked = !packagePaid;
+           const statusBadge = packagePaid
+                ? ''
                 : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">🔒 Կողպված</span>`;
-            return `<article class="bg-cardBg border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between gap-3 ${locked ? 'locked-card' : ''}"><div class="${locked ? 'locked-card-content' : ''}"><div class="flex justify-between mb-2"><span class="px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-[11px] font-semibold">${t.category}</span>${statusBadge}</div><h3 class="text-lg font-bold text-charcoal mb-1">${t.name}</h3><p class="text-xs sm:text-sm text-gray-600">${t.purpose}</p></div>${locked ? `<div class="locked-overlay"><span class="locked-overlay-pill">🔒 Կողպված է</span></div>` : ''}</article>`;
-        }).join('');
+
     }
 
     function renderGlossary() {
