@@ -223,3 +223,32 @@ html.dark-theme pre {
 html.dark-theme .locked-overlay {
     background: linear-gradient(180deg, rgba(18, 19, 22, 0.45) 0%, rgba(10, 11, 14, 0.78) 100%) !important;
 }
+
+/* ================= HERO & TEXT CONTRAST IN DARK THEME ================= */
+html.dark-theme #guideShell > main > section:first-child,
+html.dark-theme #guideShell > main > section:first-child h1,
+html.dark-theme #guideShell > main > section:first-child span:not(.locked-overlay-pill),
+html.dark-theme #guideShell > main > section:first-child [class*="text-charcoal"] {
+    color: #F3F4F6 !important;
+}
+
+html.dark-theme #guideShell > main > section:first-child p,
+html.dark-theme #guideShell > main > section:first-child [class*="text-gray-600"],
+html.dark-theme #guideShell > main > section:first-child [class*="text-gray-500"] {
+    color: #D1D5DB !important;
+}
+
+html.dark-theme #unlockedBanner {
+    background-color: rgba(16, 185, 129, 0.14) !important;
+    border-color: rgba(52, 211, 153, 0.45) !important;
+    color: #A7F3D0 !important;
+}
+
+html.dark-theme #unlockedBanner span,
+html.dark-theme #unlockedBanner button {
+    color: #ECFDF5 !important;
+}
+
+html.dark-theme [class*="text-goldDark"] {
+    color: #E3C78D !important;
+}
