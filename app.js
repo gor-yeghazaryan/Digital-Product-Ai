@@ -673,11 +673,6 @@ if (IS_PAYMENT_PAGE) {
             if (document.getElementById('profilePurchaseStatus')) {
                 document.getElementById('profilePurchaseStatus').textContent = hasPaidPurchase() ? `✓ ${SUBSCRIBED_LABEL}` : 'Սպասվում է հաստատմանը';
             }
-            if (document.getElementById('purchasesHistoryList')) {
-                document.getElementById('purchasesHistoryList').innerHTML = purchaseRecords.length === 0
-                    ? '<div class="text-xs text-gray-500">Գնումներ չկան։</div>'
-                    : purchaseRecords.map(r => `<div class="p-3 rounded-xl bg-bgMain border border-borderSubtle text-xs">${r.amount} (${formatStatusLabel(r.status)})</div>`).join('');
-            }
         } else {
             const reg = mode === 'register';
             if (document.getElementById('authModalTitle')) document.getElementById('authModalTitle').textContent = reg ? 'Գրանցվել' : 'Մուտք գործել';
