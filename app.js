@@ -6,7 +6,9 @@ const IS_PAYMENT_PAGE = document.body?.dataset?.page === 'payment' || Boolean(do
 const SUBSCRIBED_LABEL = 'Բաժանորդագրված (անսահմանափակ)';
 
 function formatStatusLabel(status) {
-    return status === 'paid' ? SUBSCRIBED_LABEL : status;
+    if (status === 'paid') return SUBSCRIBED_LABEL;
+    if (status === 'pending') return 'Սպասվում է հաստատմանը';
+    return 'Հաստատված';
 }
 
 function applySavedThemeToDocument() {
@@ -107,7 +109,11 @@ function initPaymentPage() {
         if (isApproved) return;
         if (timerInterval) clearInterval(timerInterval);
         const tick = () => {
-            if (isApproved) { clearInterval(timerInterval); timerInterval = null; return; }
+            if (isApproved) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                return;
+            }
             const remaining = deadline - Date.now();
             if (remaining <= 0) {
                 clearInterval(timerInterval);
@@ -124,17 +130,41 @@ function initPaymentPage() {
 
     function setApprovedUI(recordAmount) {
         isApproved = true;
-        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
-        try { sessionStorage.removeItem(deadlineKey); sessionStorage.removeItem(awaitingSendKey); } catch (_) {}
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+        if (pollTimer) {
+            clearInterval(pollTimer);
+            pollTimer = null;
+        }
+        try {
+            sessionStorage.removeItem(deadlineKey);
+            sessionStorage.removeItem(awaitingSendKey);
+        } catch (_) {}
         if (recordAmount && document.getElementById('pAmount')) document.getElementById('pAmount').textContent = recordAmount;
-        if (pStatus) { pStatus.textContent = SUBSCRIBED_LABEL; pStatus.className = 'font-semibold text-emerald-700 text-right'; }
-        if (topBadge) { topBadge.textContent = `${SUBSCRIBED_LABEL} • Հաստատված`; topBadge.className = 'inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200 mb-2'; }
+        if (pStatus) {
+            pStatus.textContent = SUBSCRIBED_LABEL;
+            pStatus.className = 'font-semibold text-emerald-700 text-right';
+        }
+        if (topBadge) {
+            topBadge.textContent = `${SUBSCRIBED_LABEL} • Հաստատված`;
+            topBadge.className = 'inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200 mb-2';
+        }
         if (introText) introText.textContent = 'Այս հաշվով AI 360° փաթեթն արդեն ակտիվ է։';
         transferSection?.classList.add('hidden');
-        [copyDestBtn, sendGmailBtn, copyTextBtn].forEach((btn) => { if (btn) { btn.disabled = true; btn.classList.add('hidden'); } });
+        [copyDestBtn, sendGmailBtn, copyTextBtn].forEach((btn) => {
+            if (btn) {
+                btn.disabled = true;
+                btn.classList.add('hidden');
+            }
+        });
         if (actionsRow) actionsRow.className = 'grid grid-cols-1 gap-3';
-        if (backBtn) { backBtn.href = './index.html#/modules'; backBtn.textContent = 'Վերադառնալ ուղեցույցին ✓'; backBtn.className = 'text-center px-4 py-3 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 transition-colors'; }
+        if (backBtn) {
+            backBtn.href = './index.html#/modules';
+            backBtn.textContent = 'Վերադառնալ ուղեցույցին ✓';
+            backBtn.className = 'text-center px-4 py-3 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 transition-colors';
+        }
         if (statusEl) statusEl.textContent = `${SUBSCRIBED_LABEL}։ Բոլոր 16 մոդուլները բաց են։`;
     }
 
@@ -166,11 +196,17 @@ function initPaymentPage() {
     if (pStatus) pStatus.textContent = STATUS_LABEL;
     copyDestBtn?.addEventListener('click', async () => {
         if (isApproved) return;
-        try { await navigator.clipboard.writeText(`${dest} | ${note}`); if (statusEl) statusEl.textContent = 'Պատճենվեց։'; } catch (_) {}
+        try {
+            await navigator.clipboard.writeText(`${dest} | ${note}`);
+            if (statusEl) statusEl.textContent = 'Պատճենվեց։';
+        } catch (_) {}
     });
     sendGmailBtn?.addEventListener('click', async () => {
         if (isApproved) return;
-        try { await navigator.clipboard.writeText(getConfirmationBody()); sessionStorage.setItem(awaitingSendKey, '1'); } catch (_) {}
+        try {
+            await navigator.clipboard.writeText(getConfirmationBody());
+            sessionStorage.setItem(awaitingSendKey, '1');
+        } catch (_) {}
         window.open(getGmailUrl(), '_blank', 'noopener');
     });
     copyTextBtn?.addEventListener('click', async () => {
@@ -310,7 +346,9 @@ if (IS_PAYMENT_PAGE) {
     let favoritePromptIds = new Set(), currentUser = null, purchaseRecords = [], authModalViewMode = 'login', currentModalItem = null, promptVarValues = {};
     let indexPollTimer = null;
 
-    try { favoritePromptIds = new Set(JSON.parse(localStorage.getItem(STORAGE_FAVORITES_KEY) || '[]')); } catch (_) {}
+    try {
+        favoritePromptIds = new Set(JSON.parse(localStorage.getItem(STORAGE_FAVORITES_KEY) || '[]'));
+    } catch (_) {}
 
     function getAllPrompts() {
         return [
@@ -339,7 +377,10 @@ if (IS_PAYMENT_PAGE) {
         toast.textContent = msg;
         document.getElementById('toastContainer')?.appendChild(toast);
         requestAnimationFrame(() => toast.classList.replace('toast-leave', 'toast-enter'));
-        setTimeout(() => { toast.classList.replace('toast-enter', 'toast-leave'); setTimeout(() => toast.remove(), 300); }, 2600);
+        setTimeout(() => {
+            toast.classList.replace('toast-enter', 'toast-leave');
+            setTimeout(() => toast.remove(), 300);
+        }, 2600);
     }
 
     function setAuthNotice(text, type = 'error') {
@@ -380,7 +421,9 @@ if (IS_PAYMENT_PAGE) {
         const label = document.getElementById('themeLabel');
         if (icon) icon.textContent = dark ? '☀️' : '🌙';
         if (label) label.textContent = dark ? 'Բաց' : 'Մուգ';
-        try { localStorage.setItem(STORAGE_THEME_KEY, dark ? 'dark' : 'light'); } catch (_) {}
+        try {
+            localStorage.setItem(STORAGE_THEME_KEY, dark ? 'dark' : 'light');
+        } catch (_) {}
     }
 
     function updateAccountHeaderUI() {
@@ -389,11 +432,13 @@ if (IS_PAYMENT_PAGE) {
         const label = document.getElementById('userDisplayLabel');
         if (currentUser?.email) {
             controls?.classList.add('hidden');
-            badge?.classList.remove('hidden'); badge?.classList.add('flex');
+            badge?.classList.remove('hidden');
+            badge?.classList.add('flex');
             if (label) label.textContent = currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || currentUser.email;
         } else {
             controls?.classList.remove('hidden');
-            badge?.classList.add('hidden'); badge?.classList.remove('flex');
+            badge?.classList.add('hidden');
+            badge?.classList.remove('flex');
         }
     }
 
@@ -432,7 +477,13 @@ if (IS_PAYMENT_PAGE) {
         if (payBtnText) payBtnText.textContent = amd ? 'Գրանցել հայտը (12,900 ֏)' : 'Գրանցել հայտը ($29)';
     }
 
-    function stopPurchasesPolling() { if (indexPollTimer) { clearInterval(indexPollTimer); indexPollTimer = null; } }
+    function stopPurchasesPolling() {
+        if (indexPollTimer) {
+            clearInterval(indexPollTimer);
+            indexPollTimer = null;
+        }
+    }
+
     function startPurchasesPolling() {
         stopPurchasesPolling();
         if (!currentUser?.email) return;
@@ -448,8 +499,13 @@ if (IS_PAYMENT_PAGE) {
         currentUser = session?.user || null;
         updateAccountHeaderUI();
         if (!currentUser?.email) {
-            stopPurchasesPolling(); purchaseRecords = []; isUnlocked = false;
-            updateAccessUI(); renderCards(); renderPrompts(); renderTools();
+            stopPurchasesPolling();
+            purchaseRecords = [];
+            isUnlocked = false;
+            updateAccessUI();
+            renderCards();
+            renderPrompts();
+            renderTools();
             return;
         }
         const email = currentUser.email.toLowerCase();
@@ -458,8 +514,15 @@ if (IS_PAYMENT_PAGE) {
             purchaseRecords = (!error && Array.isArray(data)) ? data : [];
             const dbPaid = await verifyPaidPurchaseFromDb(currentUser);
             isUnlocked = dbPaid && hasPaidPurchase();
-        } catch (_) { purchaseRecords = []; isUnlocked = false; }
-        updateAccountHeaderUI(); updateAccessUI(); renderCards(); renderPrompts(); renderTools();
+        } catch (_) {
+            purchaseRecords = [];
+            isUnlocked = false;
+        }
+        updateAccountHeaderUI();
+        updateAccessUI();
+        renderCards();
+        renderPrompts();
+        renderTools();
         if (isUnlocked && !wasUnlocked && !opts.silentToast) showToast(`${SUBSCRIBED_LABEL} ✓`);
         startPurchasesPolling();
     }
@@ -494,7 +557,15 @@ if (IS_PAYMENT_PAGE) {
             const locked = !isItemUnlocked(p.preview), fav = favoritePromptIds.has(p.id);
             return `<article class="bg-cardBg border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between gap-4 ${locked ? 'locked-card' : ''}"><div class="${locked ? 'locked-card-content' : ''}"><div class="flex justify-between mb-2"><span class="px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-[11px] font-semibold">${p.category} • ${p.source}</span><button type="button" data-fav="${p.id}" class="fav-btn text-sm ${fav ? 'text-amber-500' : 'text-gray-400'}">${fav ? '★' : '☆'}</button></div><h3 class="text-base font-bold text-charcoal mb-2">${p.title}</h3><p class="text-xs sm:text-sm text-gray-600 bg-bgMain border border-borderSubtle rounded-xl p-3">${p.prompt}</p></div>${locked ? `<div class="locked-overlay"><span class="locked-overlay-pill">🔒 Կողպված է</span></div>` : ''}</article>`;
         }).join('');
-        grid.querySelectorAll('.fav-btn').forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); const id = Number(btn.getAttribute('data-fav')); favoritePromptIds.has(id) ? favoritePromptIds.delete(id) : favoritePromptIds.add(id); try { localStorage.setItem(STORAGE_FAVORITES_KEY, JSON.stringify([...favoritePromptIds])); } catch (_) {} renderPrompts(); }));
+        grid.querySelectorAll('.fav-btn').forEach(btn => btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = Number(btn.getAttribute('data-fav'));
+            favoritePromptIds.has(id) ? favoritePromptIds.delete(id) : favoritePromptIds.add(id);
+            try {
+                localStorage.setItem(STORAGE_FAVORITES_KEY, JSON.stringify([...favoritePromptIds]));
+            } catch (_) {}
+            renderPrompts();
+        }));
     }
 
     function renderTools() {
@@ -574,7 +645,8 @@ if (IS_PAYMENT_PAGE) {
     }
 
     function showLegalPage(docKey, push = true) {
-        const doc = LEGAL_DOCS[docKey]; if (!doc) return;
+        const doc = LEGAL_DOCS[docKey];
+        if (!doc) return;
         document.getElementById('guideShell')?.classList.add('hidden');
         document.getElementById('legalPageView')?.classList.remove('hidden');
         if (document.getElementById('legalUrlBadge')) document.getElementById('legalUrlBadge').textContent = `#/${docKey}`;
@@ -598,24 +670,48 @@ if (IS_PAYMENT_PAGE) {
             if (document.getElementById('profileNameText')) document.getElementById('profileNameText').textContent = currentUser.user_metadata?.full_name || currentUser.email.split('@')[0];
             if (document.getElementById('profileEmailText')) document.getElementById('profileEmailText').textContent = currentUser.email;
             if (document.getElementById('profileProviderText')) document.getElementById('profileProviderText').textContent = 'Supabase Auth';
-            if (document.getElementById('profilePurchaseStatus')) document.getElementById('profilePurchaseStatus').textContent = hasPaidPurchase() ? `✓ ${SUBSCRIBED_LABEL}` : 'Սպասվում է հաստատմանը';
-            if (document.getElementById('purchasesHistoryList')) document.getElementById('purchasesHistoryList').innerHTML = purchaseRecords.length === 0 ? '<div class="text-xs text-gray-500">Գնումներ չկան։</div>' : purchaseRecords.map(r => `<div class="p-3 rounded-xl bg-bgMain border border-borderSubtle text-xs">${r.amount} (${formatStatusLabel(r.status)})</div>`).join('');
+            if (document.getElementById('profilePurchaseStatus')) {
+                document.getElementById('profilePurchaseStatus').textContent = hasPaidPurchase() ? `✓ ${SUBSCRIBED_LABEL}` : 'Սպասվում է հաստատմանը';
+            }
+            if (document.getElementById('purchasesHistoryList')) {
+                document.getElementById('purchasesHistoryList').innerHTML = purchaseRecords.length === 0
+                    ? '<div class="text-xs text-gray-500">Գնումներ չկան։</div>'
+                    : purchaseRecords.map(r => `<div class="p-3 rounded-xl bg-bgMain border border-borderSubtle text-xs">${r.amount} (${formatStatusLabel(r.status)})</div>`).join('');
+            }
         } else {
             const reg = mode === 'register';
             if (document.getElementById('authModalTitle')) document.getElementById('authModalTitle').textContent = reg ? 'Գրանցվել' : 'Մուտք գործել';
             document.getElementById('authNameField')?.classList.toggle('hidden', !reg);
             if (document.getElementById('authSubmitBtn')) document.getElementById('authSubmitBtn').textContent = reg ? 'Ստեղծել հաշիվ' : 'Մուտք գործել';
         }
-        const m = document.getElementById('authModal'); m?.classList.remove('hidden');
-        requestAnimationFrame(() => { document.getElementById('authBackdrop')?.classList.remove('opacity-0'); document.getElementById('authPanel')?.classList.remove('opacity-0', 'translate-y-6'); });
+        const m = document.getElementById('authModal');
+        m?.classList.remove('hidden');
+        requestAnimationFrame(() => {
+            document.getElementById('authBackdrop')?.classList.remove('opacity-0');
+            document.getElementById('authPanel')?.classList.remove('opacity-0', 'translate-y-6');
+        });
     }
-    function closeAuthModal() { document.getElementById('authBackdrop')?.classList.add('opacity-0'); document.getElementById('authPanel')?.classList.add('opacity-0', 'translate-y-6'); setTimeout(() => document.getElementById('authModal')?.classList.add('hidden'), 220); }
+
+    function closeAuthModal() {
+        document.getElementById('authBackdrop')?.classList.add('opacity-0');
+        document.getElementById('authPanel')?.classList.add('opacity-0', 'translate-y-6');
+        setTimeout(() => document.getElementById('authModal')?.classList.add('hidden'), 220);
+    }
 
     function openResetPasswordModal() {
-        const m = document.getElementById('resetPasswordModal'); m?.classList.remove('hidden');
-        requestAnimationFrame(() => { document.getElementById('resetBackdrop')?.classList.remove('opacity-0'); document.getElementById('resetPanel')?.classList.remove('opacity-0', 'translate-y-6'); });
+        const m = document.getElementById('resetPasswordModal');
+        m?.classList.remove('hidden');
+        requestAnimationFrame(() => {
+            document.getElementById('resetBackdrop')?.classList.remove('opacity-0');
+            document.getElementById('resetPanel')?.classList.remove('opacity-0', 'translate-y-6');
+        });
     }
-    function closeResetPasswordModal() { document.getElementById('resetBackdrop')?.classList.add('opacity-0'); document.getElementById('resetPanel')?.classList.add('opacity-0', 'translate-y-6'); setTimeout(() => document.getElementById('resetPasswordModal')?.classList.add('hidden'), 220); }
+
+    function closeResetPasswordModal() {
+        document.getElementById('resetBackdrop')?.classList.add('opacity-0');
+        document.getElementById('resetPanel')?.classList.add('opacity-0', 'translate-y-6');
+        setTimeout(() => document.getElementById('resetPasswordModal')?.classList.add('hidden'), 220);
+    }
 
     async function openCheckoutModal() {
         if (currentUser?.email) {
@@ -624,15 +720,29 @@ if (IS_PAYMENT_PAGE) {
             if (nameEl) nameEl.value = currentUser.user_metadata?.full_name || currentUser.email.split('@')[0];
             if (emailEl) emailEl.value = currentUser.email;
         }
-        const m = document.getElementById('checkoutModal'); m?.classList.remove('hidden');
-        requestAnimationFrame(() => { document.getElementById('checkoutBackdrop')?.classList.remove('opacity-0'); document.getElementById('checkoutPanel')?.classList.remove('opacity-0', 'translate-y-6'); });
+        const m = document.getElementById('checkoutModal');
+        m?.classList.remove('hidden');
+        requestAnimationFrame(() => {
+            document.getElementById('checkoutBackdrop')?.classList.remove('opacity-0');
+            document.getElementById('checkoutPanel')?.classList.remove('opacity-0', 'translate-y-6');
+        });
     }
-    function closeCheckoutModal() { document.getElementById('checkoutBackdrop')?.classList.add('opacity-0'); document.getElementById('checkoutPanel')?.classList.add('opacity-0', 'translate-y-6'); setTimeout(() => document.getElementById('checkoutModal')?.classList.add('hidden'), 220); }
+
+    function closeCheckoutModal() {
+        document.getElementById('checkoutBackdrop')?.classList.add('opacity-0');
+        document.getElementById('checkoutPanel')?.classList.add('opacity-0', 'translate-y-6');
+        setTimeout(() => document.getElementById('checkoutModal')?.classList.add('hidden'), 220);
+    }
 
     function openModuleModal(id) {
-        const d = DIRECTIONS.find(x => x.id === id); if (!d) return;
-        if (!isItemUnlocked(d.preview)) { openCheckoutModal(); return; }
-        currentModalItem = d; promptVarValues = {};
+        const d = DIRECTIONS.find(x => x.id === id);
+        if (!d) return;
+        if (!isItemUnlocked(d.preview)) {
+            openCheckoutModal();
+            return;
+        }
+        currentModalItem = d;
+        promptVarValues = {};
         if (document.getElementById('modalBadge')) document.getElementById('modalBadge').textContent = d.category;
         if (document.getElementById('modalTitle')) document.getElementById('modalTitle').textContent = `${d.id}. ${d.title}`;
         if (document.getElementById('modalDescription')) document.getElementById('modalDescription').textContent = d.description;
@@ -640,26 +750,45 @@ if (IS_PAYMENT_PAGE) {
         if (document.getElementById('modalToolsLogic')) document.getElementById('modalToolsLogic').textContent = d.toolsLogic;
         if (document.getElementById('modalChecklist')) document.getElementById('modalChecklist').innerHTML = d.checklist.map(c => `<li class="text-xs text-gray-700">• ${c}</li>`).join('');
         const vars = [...new Set([...d.prompt.matchAll(/\[([^\]]+)\]/g)].map(m => m[1]))];
-        const box = document.getElementById('promptVarsBox'), inputs = document.getElementById('promptVarsInputs');
+        const box = document.getElementById('promptVarsBox');
+        const inputs = document.getElementById('promptVarsInputs');
         if (vars.length > 0 && box && inputs) {
             box.classList.remove('hidden');
             inputs.innerHTML = vars.map(v => `<input type="text" data-var="${v}" placeholder="${v}" class="prompt-var-input px-3 py-2 rounded-xl border border-gold/40 bg-cardBg text-xs" />`).join('');
-            inputs.querySelectorAll('.prompt-var-input').forEach(inp => inp.addEventListener('input', () => { promptVarValues[inp.getAttribute('data-var')] = inp.value; updateModalPromptText(); }));
+            inputs.querySelectorAll('.prompt-var-input').forEach(inp => inp.addEventListener('input', () => {
+                promptVarValues[inp.getAttribute('data-var')] = inp.value;
+                updateModalPromptText();
+            }));
         } else box?.classList.add('hidden');
         updateModalPromptText();
-        const m = document.getElementById('detailModal'); m?.classList.remove('hidden');
-        requestAnimationFrame(() => { document.getElementById('modalBackdrop')?.classList.remove('opacity-0'); document.getElementById('modalPanel')?.classList.remove('opacity-0', 'translate-y-6'); });
+        const m = document.getElementById('detailModal');
+        m?.classList.remove('hidden');
+        requestAnimationFrame(() => {
+            document.getElementById('modalBackdrop')?.classList.remove('opacity-0');
+            document.getElementById('modalPanel')?.classList.remove('opacity-0', 'translate-y-6');
+        });
     }
+
     function updateModalPromptText() {
         if (!currentModalItem) return;
         let text = currentModalItem.prompt;
-        Object.entries(promptVarValues).forEach(([k, v]) => { if (v.trim()) text = text.replaceAll(`[${k}]`, v.trim()); });
+        Object.entries(promptVarValues).forEach(([k, v]) => {
+            if (v.trim()) text = text.replaceAll(`[${k}]`, v.trim());
+        });
         if (document.getElementById('modalPrompt')) document.getElementById('modalPrompt').textContent = text;
     }
-    function closeDetailModal() { document.getElementById('modalBackdrop')?.classList.add('opacity-0'); document.getElementById('modalPanel')?.classList.add('opacity-0', 'translate-y-6'); setTimeout(() => document.getElementById('detailModal')?.classList.add('hidden'), 220); }
+
+    function closeDetailModal() {
+        document.getElementById('modalBackdrop')?.classList.add('opacity-0');
+        document.getElementById('modalPanel')?.classList.add('opacity-0', 'translate-y-6');
+        setTimeout(() => document.getElementById('detailModal')?.classList.add('hidden'), 220);
+    }
 
     document.getElementById('themeToggleBtn')?.addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark-theme') ? 'light' : 'dark'));
-    document.getElementById('currencyToggleBtn')?.addEventListener('click', () => { currencyMode = currencyMode === 'AMD' ? 'USD' : 'AMD'; updateCurrencyUI(); });
+    document.getElementById('currencyToggleBtn')?.addEventListener('click', () => {
+        currencyMode = currencyMode === 'AMD' ? 'USD' : 'AMD';
+        updateCurrencyUI();
+    });
     document.getElementById('openLoginBtn')?.addEventListener('click', () => openAuthModal('login'));
     document.getElementById('openRegisterBtn')?.addEventListener('click', () => openAuthModal('register'));
     document.getElementById('openProfileBtn')?.addEventListener('click', () => openAuthModal('profile'));
@@ -675,20 +804,33 @@ if (IS_PAYMENT_PAGE) {
     document.getElementById('checkoutBackdrop')?.addEventListener('click', closeCheckoutModal);
     document.getElementById('closeModalBtn')?.addEventListener('click', closeDetailModal);
     document.getElementById('modalBackdrop')?.addEventListener('click', closeDetailModal);
-    document.getElementById('copyPromptBtn')?.addEventListener('click', () => { navigator.clipboard?.writeText(document.getElementById('modalPrompt')?.textContent || '').catch(() => {}); showToast('Պատճենվեց'); });
+    document.getElementById('copyPromptBtn')?.addEventListener('click', () => {
+        navigator.clipboard?.writeText(document.getElementById('modalPrompt')?.textContent || '').catch(() => {});
+        showToast('Պատճենվեց');
+    });
 
     document.getElementById('googleLoginBtn')?.addEventListener('click', async () => {
-        if (window.location.protocol === 'file:') { setAuthNotice('Բացիր HTTP սերվերով կամ GitHub Pages-ով։'); return; }
+        if (window.location.protocol === 'file:') {
+            setAuthNotice('Բացիր HTTP սերվերով կամ GitHub Pages-ով։');
+            return;
+        }
         await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${window.location.origin}${window.location.pathname}` } });
     });
 
-    const logoutHandler = async () => { stopPurchasesPolling(); await sb.auth.signOut(); closeAuthModal(); };
+    const logoutHandler = async () => {
+        stopPurchasesPolling();
+        await sb.auth.signOut();
+        closeAuthModal();
+    };
     document.getElementById('logoutBtn')?.addEventListener('click', logoutHandler);
     document.getElementById('profileLogoutBtn')?.addEventListener('click', logoutHandler);
 
     document.getElementById('forgotPasswordBtn')?.addEventListener('click', async () => {
         const email = document.getElementById('authEmail')?.value.trim().toLowerCase();
-        if (!email) { setAuthNotice('Մուտքագրիր էլ․ հասցեն։'); return; }
+        if (!email) {
+            setAuthNotice('Մուտքագրիր էլ․ հասցեն։');
+            return;
+        }
         await sb.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}${window.location.pathname}#/reset-password` });
         setAuthNotice('Նամակն ուղարկվեց։', 'success');
     });
@@ -701,7 +843,10 @@ if (IS_PAYMENT_PAGE) {
         const res = authModalViewMode === 'register'
             ? await sb.auth.signUp({ email, password, options: { data: { full_name: fullName } } })
             : await sb.auth.signInWithPassword({ email, password });
-        if (res.error) { setAuthNotice(res.error.message); return; }
+        if (res.error) {
+            setAuthNotice(res.error.message);
+            return;
+        }
         closeAuthModal();
     });
 
@@ -718,7 +863,10 @@ if (IS_PAYMENT_PAGE) {
         e.preventDefault();
         if (!currentUser?.email) {
             const errEl = document.getElementById('checkoutError');
-            if (errEl) { errEl.textContent = 'Նախ մուտք գործիր։'; errEl.classList.remove('hidden'); }
+            if (errEl) {
+                errEl.textContent = 'Նախ մուտք գործիր։';
+                errEl.classList.remove('hidden');
+            }
             return;
         }
         const amountLabel = currencyMode === 'AMD' ? '12,900 ֏' : '$29';
@@ -732,7 +880,10 @@ if (IS_PAYMENT_PAGE) {
         });
         if (error) {
             const errEl = document.getElementById('checkoutError');
-            if (errEl) { errEl.textContent = error.message; errEl.classList.remove('hidden'); }
+            if (errEl) {
+                errEl.textContent = error.message;
+                errEl.classList.remove('hidden');
+            }
             return;
         }
         closeCheckoutModal();
@@ -744,44 +895,105 @@ if (IS_PAYMENT_PAGE) {
     document.getElementById('tabToolsBtn')?.addEventListener('click', () => switchMainTab('tools'));
     document.getElementById('tabGlossaryBtn')?.addEventListener('click', () => switchMainTab('glossary'));
     document.getElementById('tabFaqBtn')?.addEventListener('click', () => switchMainTab('faq'));
-    document.querySelector('[data-home-link]')?.addEventListener('click', (e) => { e.preventDefault(); switchMainTab('modules'); });
+    document.querySelector('[data-home-link]')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchMainTab('modules');
+    });
     document.getElementById('backFromLegalBtn')?.addEventListener('click', () => switchMainTab(activeMainTab || 'modules'));
-    document.querySelectorAll('[data-legal-doc]').forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); showLegalPage(link.getAttribute('data-legal-doc')); }));
+    document.querySelectorAll('[data-legal-doc]').forEach(link => link.addEventListener('click', (e) => {
+        e.preventDefault();
+        showLegalPage(link.getAttribute('data-legal-doc'));
+    }));
 
-    document.getElementById('searchInput')?.addEventListener('input', (e) => { searchQuery = e.target.value; renderCards(); });
-    document.getElementById('promptsSearchInput')?.addEventListener('input', (e) => { promptSearchQuery = e.target.value; renderPrompts(); });
-    document.getElementById('toolsSearchInput')?.addEventListener('input', (e) => { toolSearchQuery = e.target.value; renderTools(); });
-    document.getElementById('glossarySearchInput')?.addEventListener('input', (e) => { glossarySearchQuery = e.target.value; renderGlossary(); });
-    document.getElementById('faqSearchInput')?.addEventListener('input', (e) => { faqSearchQuery = e.target.value; renderFaq(); });
-    document.getElementById('resetModulesBtn')?.addEventListener('click', () => { activeModuleCat = 'Բոլորը'; searchQuery = ''; initFilters(); renderCards(); });
+    document.getElementById('searchInput')?.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderCards();
+    });
+    document.getElementById('promptsSearchInput')?.addEventListener('input', (e) => {
+        promptSearchQuery = e.target.value;
+        renderPrompts();
+    });
+    document.getElementById('toolsSearchInput')?.addEventListener('input', (e) => {
+        toolSearchQuery = e.target.value;
+        renderTools();
+    });
+    document.getElementById('glossarySearchInput')?.addEventListener('input', (e) => {
+        glossarySearchQuery = e.target.value;
+        renderGlossary();
+    });
+    document.getElementById('faqSearchInput')?.addEventListener('input', (e) => {
+        faqSearchQuery = e.target.value;
+        renderFaq();
+    });
+    document.getElementById('resetModulesBtn')?.addEventListener('click', () => {
+        activeModuleCat = 'Բոլորը';
+        searchQuery = '';
+        initFilters();
+        renderCards();
+    });
 
     function initFilters() {
-        renderChips('filterContainer', MODULE_CATEGORIES, activeModuleCat, (c) => { activeModuleCat = c; initFilters(); renderCards(); });
-        renderChips('promptsFilterContainer', ['Բոլորը', 'Սիրելիներ', ...MODULE_CATEGORIES.slice(1)], activePromptCat, (c) => { activePromptCat = c; initFilters(); renderPrompts(); });
-        renderChips('toolsFilterContainer', TOOL_CATEGORIES, activeToolCat, (c) => { activeToolCat = c; initFilters(); renderTools(); });
-        renderChips('glossaryFilterContainer', GLOSSARY_CATEGORIES, activeGlossaryCat, (c) => { activeGlossaryCat = c; initFilters(); renderGlossary(); });
-        renderChips('faqFilterContainer', FAQ_CATEGORIES, activeFaqCat, (c) => { activeFaqCat = c; initFilters(); renderFaq(); });
+        renderChips('filterContainer', MODULE_CATEGORIES, activeModuleCat, (c) => {
+            activeModuleCat = c;
+            initFilters();
+            renderCards();
+        });
+        renderChips('promptsFilterContainer', ['Բոլորը', 'Սիրելիներ', ...MODULE_CATEGORIES.slice(1)], activePromptCat, (c) => {
+            activePromptCat = c;
+            initFilters();
+            renderPrompts();
+        });
+        renderChips('toolsFilterContainer', TOOL_CATEGORIES, activeToolCat, (c) => {
+            activeToolCat = c;
+            initFilters();
+            renderTools();
+        });
+        renderChips('glossaryFilterContainer', GLOSSARY_CATEGORIES, activeGlossaryCat, (c) => {
+            activeGlossaryCat = c;
+            initFilters();
+            renderGlossary();
+        });
+        renderChips('faqFilterContainer', FAQ_CATEGORIES, activeFaqCat, (c) => {
+            activeFaqCat = c;
+            initFilters();
+            renderFaq();
+        });
         normalizeSectionSearchAndFilters();
     }
 
     syncTabCounts();
     applyTheme(applySavedThemeToDocument());
-    updateAccountHeaderUI(); updateCurrencyUI(); updateAccessUI();
-    initFilters(); renderCards(); renderPrompts(); renderTools(); renderGlossary(); renderFaq();
+    updateAccountHeaderUI();
+    updateCurrencyUI();
+    updateAccessUI();
+    initFilters();
+    renderCards();
+    renderPrompts();
+    renderTools();
+    renderGlossary();
+    renderFaq();
 
     const hadRecoveryParam = hasRecoveryInUrl();
     sb.auth.onAuthStateChange(async (event, session) => {
         await syncSupabaseSession(session);
-        if (event === 'PASSWORD_RECOVERY') { closeAuthModal(); openResetPasswordModal(); }
+        if (event === 'PASSWORD_RECOVERY') {
+            closeAuthModal();
+            openResetPasswordModal();
+        }
     });
 
     (async () => {
         const code = new URL(window.location.href).searchParams.get('code');
         if (code && typeof sb.auth.exchangeCodeForSession === 'function') {
-            try { await sb.auth.exchangeCodeForSession(code); } catch (_) {}
+            try {
+                await sb.auth.exchangeCodeForSession(code);
+            } catch (_) {}
         }
         const { data } = await sb.auth.getSession();
         await syncSupabaseSession(data.session);
-        if (hadRecoveryParam && data.session) { closeAuthModal(); openResetPasswordModal(); }
+        if (hadRecoveryParam && data.session) {
+            closeAuthModal();
+            openResetPasswordModal();
+        }
     })();
 }
