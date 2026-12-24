@@ -11,7 +11,9 @@
   />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
@@ -27,10 +29,9 @@
       }
     };
   </script>
-  
+  <link rel="stylesheet" href="./styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./app.js" defer></script>
-  <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="guide" class="bg-bgMain text-charcoal min-h-screen flex flex-col">
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
@@ -86,21 +87,21 @@
         </div>
       </section>
 
-      <div role="tablist" class="bg-white border border-borderSubtle rounded-2xl p-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <button id="tabModulesBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal text-white shadow-sm transition-all">
-          <span>Մոդուլներ</span><span class="px-2 py-0.5 rounded-full text-[11px] bg-gray-100 text-gray-700">16</span>
+      <div role="tablist" class="ai360-tablist bg-white border border-borderSubtle rounded-2xl p-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button id="tabModulesBtn" type="button" class="main-tab-btn is-active inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+          <span>Մոդուլներ</span><span id="modulesTabCount" class="tab-count px-2 py-0.5 rounded-full text-[11px]">16</span>
         </button>
-        <button id="tabPromptsBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all">
-          <span>Prompt-եր</span><span id="promptsTabCount" class="px-2 py-0.5 rounded-full text-[11px] bg-gray-100 text-gray-700">24</span>
+        <button id="tabPromptsBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+          <span>Prompt-եր</span><span id="promptsTabCount" class="tab-count px-2 py-0.5 rounded-full text-[11px]">24</span>
         </button>
-        <button id="tabToolsBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all">
-          <span>AI Գործիքներ</span><span class="px-2 py-0.5 rounded-full text-[11px] bg-gray-100 text-gray-700">13</span>
+        <button id="tabToolsBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+          <span>AI Գործիքներ</span><span id="toolsTabCount" class="tab-count px-2 py-0.5 rounded-full text-[11px]">13</span>
         </button>
-        <button id="tabGlossaryBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all">
-          <span>Բառարան</span><span id="glossaryTabCount" class="px-2 py-0.5 rounded-full text-[11px] bg-gray-100 text-gray-700">36</span>
+        <button id="tabGlossaryBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+          <span>Բառարան</span><span id="glossaryTabCount" class="tab-count px-2 py-0.5 rounded-full text-[11px]">36</span>
         </button>
-        <button id="tabFaqBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all">
-          <span>FAQ</span><span id="faqTabCount" class="px-2 py-0.5 rounded-full text-[11px] bg-gray-100 text-gray-700">12</span>
+        <button id="tabFaqBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+          <span>FAQ</span><span id="faqTabCount" class="tab-count px-2 py-0.5 rounded-full text-[11px]">12</span>
         </button>
       </div>
 
