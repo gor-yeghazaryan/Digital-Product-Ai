@@ -267,39 +267,15 @@ html.dark-theme #authModal .modal-panel #profilePurchaseStatus {
     color: #6EE7B7 !important;
 }
 
-/* ================= TAB SECTIONS TEXT CONTRAST IN DARK MODE ================= */
-html.dark-theme #modulesSection article,
-html.dark-theme #modulesSection article h3,
-html.dark-theme #modulesSection article p,
-html.dark-theme #promptsSection article,
-html.dark-theme #promptsSection article h3,
-html.dark-theme #promptsSection article p,
-html.dark-theme #toolsSection article,
-html.dark-theme #toolsSection article h3,
-html.dark-theme #toolsSection article p,
-html.dark-theme #glossarySection article,
-html.dark-theme #glossarySection article h3,
-html.dark-theme #glossarySection article p,
-html.dark-theme #faqSection details,
-html.dark-theme #faqSection details summary,
-html.dark-theme #faqSection details p {
-    color: #F3F4F6 !important;
-}
-
-html.dark-theme #modulesSection article p,
-html.dark-theme #promptsSection article p,
-html.dark-theme #toolsSection article p,
-html.dark-theme #glossarySection article p.text-gray-500,
-html.dark-theme #faqSection details p {
-    color: #D1D5DB !important;
-}
-
-html.dark-theme #modulesSection [class*="text-charcoal"],
-html.dark-theme #promptsSection [class*="text-charcoal"],
-html.dark-theme #toolsSection [class*="text-charcoal"],
-html.dark-theme #glossarySection [class*="text-charcoal"],
-html.dark-theme #faqSection [class*="text-charcoal"] {
+/* ================= cardsGrid .module-card DARK MODE TEXT ================= */
+html.dark-theme #cardsGrid .module-card,
+html.dark-theme #cardsGrid .module-card h3,
+html.dark-theme #cardsGrid .module-card p {
     color: #F9FAFB !important;
+}
+
+html.dark-theme #cardsGrid .module-card p.text-gray-600 {
+    color: #E5E7EB !important;
 }
 
 
