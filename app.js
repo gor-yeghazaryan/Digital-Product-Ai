@@ -3,6 +3,11 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 
 const STORAGE_THEME_KEY = 'ai360_theme';
 const IS_PAYMENT_PAGE = document.body?.dataset?.page === 'payment' || Boolean(document.getElementById('actionButtonsRow'));
+const SUBSCRIBED_LABEL = 'Բաժանորդագրված (անսահմանափակ)';
+
+function formatStatusLabel(status) {
+    return status === 'paid' ? SUBSCRIBED_LABEL : status;
+}
 
 function applySavedThemeToDocument() {
     let savedTheme = 'light';
@@ -123,14 +128,14 @@ function initPaymentPage() {
         if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
         try { sessionStorage.removeItem(deadlineKey); sessionStorage.removeItem(awaitingSendKey); } catch (_) {}
         if (recordAmount && document.getElementById('pAmount')) document.getElementById('pAmount').textContent = recordAmount;
-        if (pStatus) { pStatus.textContent = 'Արդեն գնված է (paid)'; pStatus.className = 'font-semibold text-emerald-700 text-right'; }
-        if (topBadge) { topBadge.textContent = 'Արդեն գնված է • Հաստատված'; topBadge.className = 'inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200 mb-2'; }
-        if (introText) introText.textContent = 'Այս հաշվով AI 360° փաթեթն արդեն գնված և հաստատված է։';
+        if (pStatus) { pStatus.textContent = SUBSCRIBED_LABEL; pStatus.className = 'font-semibold text-emerald-700 text-right'; }
+        if (topBadge) { topBadge.textContent = `${SUBSCRIBED_LABEL} • Հաստատված`; topBadge.className = 'inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200 mb-2'; }
+        if (introText) introText.textContent = 'Այս հաշվով AI 360° փաթեթն արդեն ակտիվ է։';
         transferSection?.classList.add('hidden');
         [copyDestBtn, sendGmailBtn, copyTextBtn].forEach((btn) => { if (btn) { btn.disabled = true; btn.classList.add('hidden'); } });
         if (actionsRow) actionsRow.className = 'grid grid-cols-1 gap-3';
         if (backBtn) { backBtn.href = './index.html#/modules'; backBtn.textContent = 'Վերադառնալ ուղեցույցին ✓'; backBtn.className = 'text-center px-4 py-3 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 transition-colors'; }
-        if (statusEl) statusEl.textContent = 'Փաթեթն արդեն գնված է։ Բոլոր 16 մոդուլները բաց են։';
+        if (statusEl) statusEl.textContent = `${SUBSCRIBED_LABEL}։ Բոլոր 16 մոդուլները բաց են։`;
     }
 
     async function pollPurchaseStatus() {
@@ -286,24 +291,24 @@ if (IS_PAYMENT_PAGE) {
         { id: 8, category: 'Գործնական կիրառում', question: 'Ինչպե՞ս են աշխատում prompt-ի փոփոխականները ([...])։', answer: 'Մոդուլի պատուհանում լրացրեք քառակուսի փակագծերում նշված դաշտերը, և տեքստը կթարմացվի ավտոմատ՝ պատրաստ պատճենման համար։' },
         { id: 9, category: 'Փաթեթ և վճարում', question: 'Ե՞րբ է բացվում փաթեթը հայտի գրանցումից հետո։', answer: 'Հայտը սկզբում գրանցվում է pending կարգավիճակով, իսկ ամբողջական հասանելիությունը բացվում է միայն գումարի մուտքը ստուգելուց և Supabase-ի purchases աղյուսակում status = paid դառնալուց հետո։' },
         { id: 10, category: 'Փաթեթ և վճարում', question: 'Ինչո՞ւ է «Սիրելիներ» ֆիլտրը պահվում բրաուզերում։', answer: 'Ընտրված prompt-երի ցանկը պահվում է տեղային պահոցում (localStorage), որպեսզի արագ վերադառնաք ձեր նախընտրած ձևանմուշներին։' },
-        { id: 11, category: 'Փաթեթ և վճարում', question: 'Ի՞նչ անել, եթե մուտք եմ գործել Google-ով, բայց մոդուլները դեռ փակ են։', answer: 'Ստուգեք «Իմ հաշիվը և գնումները» բաժնում՝ արդյոք կա հաստատված (paid) գրառում նույն էլ․ հասցեով, և համոզվեք, որ Demo կողպումը միացված չէ։' },
+        { id: 11, category: 'Փաթեթ և վճարում', question: 'Ի՞նչ անել, եթե մուտք եմ գործել Google-ով, բայց մոդուլները դեռ փակ են։', answer: 'Ստուգեք «Իմ հաշիվը և գնումները» բաժնում՝ արդյոք կա հաստատված գրառում նույն էլ․ հասցեով։' },
         { id: 12, category: 'Փաթեթ և վճարում', question: 'Կա՞ն արդյոք ամսական պարտադիր վճարներ։', answer: 'Ոչ․ փաթեթը նախատեսված է միանվագ ձեռքբերման տրամաբանությամբ, իսկ բառարանն ու FAQ բաժինը մնում են անվճար։' }
     ];
 
     const LEGAL_DOCS = {
         terms: { badge: 'Օգտագործման պայմաններ', title: 'Օգտագործման պայմաններ', subtitle: 'AI 360° թվային ուղեցույցի օգտագործման կանոնները։', updated: 'Թարմացված է՝ Դեկտեմբեր 2026', sections: [{ heading: '1. Լիցենզիա', body: 'Փաթեթը նախատեսված է անձնական կամ ներքին թիմային օգտագործման համար։' }] },
-        refund: { badge: 'Վճարում և վերադարձ', title: 'Վճարում և վերադարձի քաղաքականություն', subtitle: 'Պայմաններ՝ թվային փաթեթի վճարման և վերադարձի վերաբերյալ։', updated: 'Թարմացված է՝ Դեկտեմբեր 2026', sections: [{ heading: '1. Հաստատում', body: 'Հասանելիությունը բացվում է purchases աղյուսակում status = paid հաստատումից հետո։' }] },
+        refund: { badge: 'Վճարում և վերադարձ', title: 'Վճարում և վերադարձի քաղաքականություն', subtitle: 'Պայմաններ՝ թվային փաթեթի վճարման և վերադարձի վերաբերյալ։', updated: 'Թարմացված է՝ Դեկտեմբեր 2026', sections: [{ heading: '1. Հաստատում', body: `Հասանելիությունը բացվում է ${SUBSCRIBED_LABEL} հաստատումից հետո։` }] },
         privacy: { badge: 'Գաղտնիություն', title: 'Գաղտնիության քաղաքականություն', subtitle: 'Ինչպես են պահվում հաշիվների և գնումների տվյալները։', updated: 'Թարմացված է՝ Դեկտեմբեր 2026', sections: [{ heading: '1. Supabase Auth և RLS', body: 'Օգտատերերի տվյալները պաշտպանված են Row Level Security կանոններով։' }] },
         cookies: { badge: 'Cookies', title: 'Cookies և տեղային պահոց', subtitle: 'Ֆունկցիոնալ նշիչների կիրառում։', updated: 'Թարմացված է՝ Դեկտեմբեր 2026', sections: [{ heading: '1. Բանալիներ', body: 'Օգտագործվում են Supabase սեսիայի տոկենները և տեղային նախասիրությունները։' }] },
         contact: { badge: 'Կապ', title: 'Կապ մեզ հետ', subtitle: 'Աջակցություն և առաջարկներ։', updated: 'Թարմացված է՝ Դեկտեմբեր 2026', sections: [{ heading: '1. Էլ․ փոստ', body: 'support@ai360-guide.am' }] }
     };
 
     const STORAGE_FAVORITES_KEY = 'ai360_favorite_prompts';
-    let isUnlocked = false, demoRelocked = false, currencyMode = 'AMD', hasScrolledForPaid = false;
+    let isUnlocked = false, currencyMode = 'AMD';
     let activeMainTab = 'modules', activeModuleCat = 'Բոլորը', activePromptCat = 'Բոլորը', activeToolCat = 'Բոլորը', activeGlossaryCat = 'Բոլորը', activeFaqCat = 'Բոլորը';
     let searchQuery = '', promptSearchQuery = '', toolSearchQuery = '', glossarySearchQuery = '', faqSearchQuery = '';
     let favoritePromptIds = new Set(), currentUser = null, purchaseRecords = [], authModalViewMode = 'login', currentModalItem = null, promptVarValues = {};
-    let indexPollTimer = null, isRecoveryFlow = false;
+    let indexPollTimer = null;
 
     try { favoritePromptIds = new Set(JSON.parse(localStorage.getItem(STORAGE_FAVORITES_KEY) || '[]')); } catch (_) {}
 
@@ -353,7 +358,7 @@ if (IS_PAYMENT_PAGE) {
 
     function hasPaidPurchase() { return purchaseRecords.some(p => p.status === 'paid'); }
     function hasPendingPurchase() { return purchaseRecords.some(p => p.status === 'pending'); }
-    function isPackagePurchased() { return Boolean(currentUser?.email) && isUnlocked && !demoRelocked; }
+    function isPackagePurchased() { return Boolean(currentUser?.email) && isUnlocked; }
     function isItemUnlocked(preview) { return isPackagePurchased() || Boolean(preview); }
 
     async function verifyPaidPurchaseFromDb(user) {
@@ -394,25 +399,22 @@ if (IS_PAYMENT_PAGE) {
 
     function updateAccessUI() {
         const dbConfirmedPaid = Boolean(currentUser?.email) && hasPaidPurchase();
-        const effectiveUnlocked = dbConfirmedPaid && !demoRelocked;
-        const isPending = !effectiveUnlocked && hasPendingPurchase();
+        const isPending = !dbConfirmedPaid && hasPendingPurchase();
         const openCheckoutBtn = document.getElementById('openCheckoutBtn');
         const topBuyBtn = document.getElementById('topBuyBtn');
 
-        document.getElementById('heroLockedBlock')?.classList.toggle('hidden', effectiveUnlocked);
-        document.getElementById('unlockedBanner')?.classList.toggle('hidden', !effectiveUnlocked);
+        document.getElementById('heroLockedBlock')?.classList.toggle('hidden', dbConfirmedPaid);
+        document.getElementById('unlockedBanner')?.classList.toggle('hidden', !dbConfirmedPaid);
         if (topBuyBtn) {
-            topBuyBtn.classList.toggle('hidden', effectiveUnlocked);
+            topBuyBtn.classList.toggle('hidden', dbConfirmedPaid);
             topBuyBtn.textContent = isPending ? 'Հայտը սպասման մեջ է' : 'Գնել փաթեթը';
         }
         if (openCheckoutBtn) {
-            openCheckoutBtn.textContent = dbConfirmedPaid ? 'Արդեն հասանելի' : (isPending ? 'Հայտը սպասման մեջ է' : 'Ստանալ ամբողջական հասանելիություն');
+            openCheckoutBtn.textContent = dbConfirmedPaid ? SUBSCRIBED_LABEL : (isPending ? 'Հայտը սպասման մեջ է' : 'Ստանալ ամբողջական հասանելիություն');
         }
-        document.getElementById('relockDemoBtn')?.classList.toggle('hidden', !effectiveUnlocked);
-        document.getElementById('footerRelockBtn')?.classList.toggle('hidden', !effectiveUnlocked);
         const statusText = document.getElementById('statusText');
         if (statusText) {
-            statusText.textContent = !currentUser?.email ? 'Նախադիտում (Demo)' : (effectiveUnlocked ? 'Ամբողջական հասանելիություն ✓' : `Մուտք գործած է • ${currentUser.email}`);
+            statusText.textContent = !currentUser?.email ? 'Նախադիտում' : (dbConfirmedPaid ? `${SUBSCRIBED_LABEL} ✓` : `Մուտք գործած է • ${currentUser.email}`);
         }
     }
 
@@ -435,7 +437,7 @@ if (IS_PAYMENT_PAGE) {
         stopPurchasesPolling();
         if (!currentUser?.email) return;
         indexPollTimer = setInterval(async () => {
-            if (isUnlocked && !demoRelocked) return;
+            if (isUnlocked) return;
             const { data } = await sb.auth.getSession();
             if (data?.session?.user?.email) await syncSupabaseSession(data.session, { silentToast: false });
         }, 6000);
@@ -444,10 +446,9 @@ if (IS_PAYMENT_PAGE) {
     async function syncSupabaseSession(session, opts = { silentToast: true }) {
         const wasUnlocked = isUnlocked;
         currentUser = session?.user || null;
-        demoRelocked = false;
         updateAccountHeaderUI();
         if (!currentUser?.email) {
-            stopPurchasesPolling(); purchaseRecords = []; isUnlocked = false; hasScrolledForPaid = false;
+            stopPurchasesPolling(); purchaseRecords = []; isUnlocked = false;
             updateAccessUI(); renderCards(); renderPrompts(); renderTools();
             return;
         }
@@ -459,7 +460,7 @@ if (IS_PAYMENT_PAGE) {
             isUnlocked = dbPaid && hasPaidPurchase();
         } catch (_) { purchaseRecords = []; isUnlocked = false; }
         updateAccountHeaderUI(); updateAccessUI(); renderCards(); renderPrompts(); renderTools();
-        if (isUnlocked && !wasUnlocked && !opts.silentToast) showToast('Վճարումը հաստատվեց ✓');
+        if (isUnlocked && !wasUnlocked && !opts.silentToast) showToast(`${SUBSCRIBED_LABEL} ✓`);
         startPurchasesPolling();
     }
 
@@ -477,7 +478,8 @@ if (IS_PAYMENT_PAGE) {
         document.getElementById('emptyState')?.classList.toggle('hidden', list.length > 0);
         grid.innerHTML = list.map(d => {
             const locked = !isItemUnlocked(d.preview);
-            return `<article data-id="${d.id}" class="module-card card-hover cursor-pointer bg-cardBg border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between ${locked ? 'locked-card' : ''}"><div class="${locked ? 'locked-card-content' : ''}"><div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-[11px] font-semibold">${d.category}</span><span class="text-[11px] font-semibold ${locked ? 'text-amber-700' : 'text-emerald-700'}">${locked ? '🔒 Կողպված' : 'Բաց է'}</span></div><h3 class="text-base font-bold text-charcoal mb-2">${d.id}. ${d.title}</h3><p class="text-xs sm:text-sm text-gray-600">${d.shortDesc}</p></div>${locked ? `<div class="locked-overlay"><span class="locked-overlay-pill">🔒 Կողպված է</span></div>` : ''}</article>`;
+            const statusText = locked ? '🔒 Կողպված' : 'Անվճար';
+            return `<article data-id="${d.id}" class="module-card card-hover cursor-pointer bg-cardBg border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between ${locked ? 'locked-card' : ''}"><div class="${locked ? 'locked-card-content' : ''}"><div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-[11px] font-semibold">${d.category}</span><span class="text-[11px] font-semibold ${locked ? 'text-amber-700' : 'text-emerald-700'}">${statusText}</span></div><h3 class="text-base font-bold text-charcoal mb-2">${d.id}. ${d.title}</h3><p class="text-xs sm:text-sm text-gray-600">${d.shortDesc}</p></div>${locked ? `<div class="locked-overlay"><span class="locked-overlay-pill">🔒 Կողպված է</span></div>` : ''}</article>`;
         }).join('');
         grid.querySelectorAll('.module-card').forEach(card => card.addEventListener('click', () => openModuleModal(Number(card.getAttribute('data-id')))));
     }
@@ -504,7 +506,7 @@ if (IS_PAYMENT_PAGE) {
         grid.innerHTML = list.map(t => {
             const locked = !packagePaid;
             const statusBadge = packagePaid
-                ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Բաց է</span>`
+                ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${SUBSCRIBED_LABEL}</span>`
                 : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">🔒 Կողպված</span>`;
             return `<article class="bg-cardBg border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between gap-3 ${locked ? 'locked-card' : ''}"><div class="${locked ? 'locked-card-content' : ''}"><div class="flex justify-between mb-2"><span class="px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-[11px] font-semibold">${t.category}</span>${statusBadge}</div><h3 class="text-lg font-bold text-charcoal mb-1">${t.name}</h3><p class="text-xs sm:text-sm text-gray-600">${t.purpose}</p></div>${locked ? `<div class="locked-overlay"><span class="locked-overlay-pill">🔒 Կողպված է</span></div>` : ''}</article>`;
         }).join('');
@@ -596,8 +598,8 @@ if (IS_PAYMENT_PAGE) {
             if (document.getElementById('profileNameText')) document.getElementById('profileNameText').textContent = currentUser.user_metadata?.full_name || currentUser.email.split('@')[0];
             if (document.getElementById('profileEmailText')) document.getElementById('profileEmailText').textContent = currentUser.email;
             if (document.getElementById('profileProviderText')) document.getElementById('profileProviderText').textContent = 'Supabase Auth';
-            if (document.getElementById('profilePurchaseStatus')) document.getElementById('profilePurchaseStatus').textContent = hasPaidPurchase() ? '✓ Հաստատված է (paid)' : 'Սպասվում է հաստատմանը';
-            if (document.getElementById('purchasesHistoryList')) document.getElementById('purchasesHistoryList').innerHTML = purchaseRecords.length === 0 ? '<div class="text-xs text-gray-500">Գնումներ չկան։</div>' : purchaseRecords.map(r => `<div class="p-3 rounded-xl bg-bgMain border border-borderSubtle text-xs">${r.amount} (${r.status})</div>`).join('');
+            if (document.getElementById('profilePurchaseStatus')) document.getElementById('profilePurchaseStatus').textContent = hasPaidPurchase() ? `✓ ${SUBSCRIBED_LABEL}` : 'Սպասվում է հաստատմանը';
+            if (document.getElementById('purchasesHistoryList')) document.getElementById('purchasesHistoryList').innerHTML = purchaseRecords.length === 0 ? '<div class="text-xs text-gray-500">Գնումներ չկան։</div>' : purchaseRecords.map(r => `<div class="p-3 rounded-xl bg-bgMain border border-borderSubtle text-xs">${r.amount} (${formatStatusLabel(r.status)})</div>`).join('');
         } else {
             const reg = mode === 'register';
             if (document.getElementById('authModalTitle')) document.getElementById('authModalTitle').textContent = reg ? 'Գրանցվել' : 'Մուտք գործել';
@@ -610,11 +612,10 @@ if (IS_PAYMENT_PAGE) {
     function closeAuthModal() { document.getElementById('authBackdrop')?.classList.add('opacity-0'); document.getElementById('authPanel')?.classList.add('opacity-0', 'translate-y-6'); setTimeout(() => document.getElementById('authModal')?.classList.add('hidden'), 220); }
 
     function openResetPasswordModal() {
-        isRecoveryFlow = true;
         const m = document.getElementById('resetPasswordModal'); m?.classList.remove('hidden');
         requestAnimationFrame(() => { document.getElementById('resetBackdrop')?.classList.remove('opacity-0'); document.getElementById('resetPanel')?.classList.remove('opacity-0', 'translate-y-6'); });
     }
-    function closeResetPasswordModal() { isRecoveryFlow = false; document.getElementById('resetBackdrop')?.classList.add('opacity-0'); document.getElementById('resetPanel')?.classList.add('opacity-0', 'translate-y-6'); setTimeout(() => document.getElementById('resetPasswordModal')?.classList.add('hidden'), 220); }
+    function closeResetPasswordModal() { document.getElementById('resetBackdrop')?.classList.add('opacity-0'); document.getElementById('resetPanel')?.classList.add('opacity-0', 'translate-y-6'); setTimeout(() => document.getElementById('resetPasswordModal')?.classList.add('hidden'), 220); }
 
     async function openCheckoutModal() {
         if (currentUser?.email) {
@@ -737,11 +738,6 @@ if (IS_PAYMENT_PAGE) {
         closeCheckoutModal();
         window.open(`./payment.html?email=${encodeURIComponent(currentUser.email.toLowerCase())}&amount=${encodeURIComponent(amountLabel)}&method=${encodeURIComponent('Փոխանցում')}`, '_blank', 'noopener');
     });
-
-    const relock = () => { demoRelocked = true; updateAccessUI(); renderCards(); renderPrompts(); renderTools(); };
-    document.getElementById('relockDemoBtn')?.addEventListener('click', relock);
-    document.getElementById('bannerRelockBtn')?.addEventListener('click', relock);
-    document.getElementById('footerRelockBtn')?.addEventListener('click', relock);
 
     document.getElementById('tabModulesBtn')?.addEventListener('click', () => switchMainTab('modules'));
     document.getElementById('tabPromptsBtn')?.addEventListener('click', () => switchMainTab('prompts'));
