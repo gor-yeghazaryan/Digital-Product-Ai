@@ -289,7 +289,9 @@ html.dark-theme #glossaryGrid article h3,
 html.dark-theme #glossaryGrid article p,
 html.dark-theme #faqList details,
 html.dark-theme #faqList details summary,
-html.dark-theme #faqList details p {
+html.dark-theme #faqList details p,
+htmk.dark-theme #checkoutPanel h2 span
+                                        {
     color: #F9FAFB !important;
 }
 
