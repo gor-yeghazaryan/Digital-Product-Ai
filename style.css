@@ -107,31 +107,44 @@ body {
     color: #FFFFFF;
 }
 
-/* Որոնման դաշտերի չափի պահպանում flex կոնտեյներներում */
-input[id$="SearchInput"],
-#searchInput {
-    min-width: 0;
-    flex: 1 1 auto;
-}
-
 #searchInput::placeholder {
     color: #9CA3AF;
 }
 
-/* Ֆիլտրերի շերտերի միասնական դասավորություն (առանց հարկադիր սքրոլլի) */
-#filterContainer,
-#promptsFilterContainer,
-#toolsFilterContainer,
-#glossaryFilterContainer,
-#faqFilterContainer {
+/* Միասնական դասավորություն բոլոր բաժինների որոնման և ֆիլտրերի համար */
+.ai360-toolbar-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.ai360-search-row {
+    width: 100%;
+}
+
+.ai360-search-row input[id$="SearchInput"],
+.ai360-search-row #searchInput {
+    width: 100%;
+    min-width: 0;
+}
+
+.ai360-filter-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
+    width: 100%;
     overflow-x: visible;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
-/* ================= DARK THEME (COLORS ONLY) ================= */
+.ai360-filter-row::-webkit-scrollbar {
+    display: none;
+}
+
+/* ================= FULL DARK THEME (COLORS ONLY) ================= */
 html.dark-theme,
 html.dark-theme body,
 html.dark-theme #guideShell,
