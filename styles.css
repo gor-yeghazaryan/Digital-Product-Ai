@@ -157,7 +157,7 @@ html.dark-theme #legalPageView,
 html.dark-theme main,
 html.dark-theme section {
     background-color: #121316 !important;
-    color: #F3F4F6 !important;
+    color: #F9FAFB !important;
 }
 
 html.dark-theme header,
@@ -201,14 +201,14 @@ html.dark-theme article,
 html.dark-theme details,
 html.dark-theme .modal-panel {
     background-color: #1B1D22 !important;
-    color: #F3F4F6 !important;
+    color: #F9FAFB !important;
     border-color: #2D3139 !important;
 }
 
 html.dark-theme [class*="bg-bgMain"],
 html.dark-theme [class*="bg-gray-100"] {
     background-color: #15171B !important;
-    color: #F3F4F6 !important;
+    color: #F9FAFB !important;
 }
 
 html.dark-theme input:not([type="checkbox"]):not([type="radio"]),
@@ -216,7 +216,7 @@ html.dark-theme textarea,
 html.dark-theme select,
 html.dark-theme pre {
     background-color: #1B1D22 !important;
-    color: #F3F4F6 !important;
+    color: #F9FAFB !important;
     border-color: #2D3139 !important;
 }
 
@@ -224,31 +224,37 @@ html.dark-theme .locked-overlay {
     background: linear-gradient(180deg, rgba(18, 19, 22, 0.45) 0%, rgba(10, 11, 14, 0.78) 100%) !important;
 }
 
-/* ================= HERO & TEXT CONTRAST IN DARK THEME ================= */
-html.dark-theme #guideShell > main > section:first-child,
+/* ================= DARK MODE: text-charcoal & CONTRAST ================= */
+html.dark-theme [class*="text-charcoal"],
+html.dark-theme .text-charcoal,
 html.dark-theme #guideShell > main > section:first-child h1,
-html.dark-theme #guideShell > main > section:first-child span:not(.locked-overlay-pill),
-html.dark-theme #guideShell > main > section:first-child [class*="text-charcoal"] {
-    color: #F3F4F6 !important;
+html.dark-theme #guideShell > main > section:first-child span:not(.locked-overlay-pill) {
+    color: #F9FAFB !important;
+}
+
+html.dark-theme .main-tab-btn.is-active,
+html.dark-theme .main-tab-btn.is-active [class*="text-charcoal"],
+html.dark-theme .main-tab-btn.is-active .tab-count {
+    color: #121316 !important;
 }
 
 html.dark-theme #guideShell > main > section:first-child p,
 html.dark-theme #guideShell > main > section:first-child [class*="text-gray-600"],
 html.dark-theme #guideShell > main > section:first-child [class*="text-gray-500"] {
-    color: #D1D5DB !important;
+    color: #E5E7EB !important;
 }
 
 html.dark-theme #unlockedBanner {
-    background-color: rgba(16, 185, 129, 0.14) !important;
-    border-color: rgba(52, 211, 153, 0.45) !important;
-    color: #A7F3D0 !important;
+    background-color: rgba(16, 185, 129, 0.16) !important;
+    border-color: rgba(52, 211, 153, 0.5) !important;
+    color: #ECFDF5 !important;
 }
 
 html.dark-theme #unlockedBanner span,
 html.dark-theme #unlockedBanner button {
-    color: #ECFDF5 !important;
+    color: #F9FAFB !important;
 }
 
 html.dark-theme [class*="text-goldDark"] {
-    color: #E3C78D !important;
+    color: #EBD29B !important;
 }
