@@ -326,56 +326,12 @@ if (IS_PAYMENT_PAGE) {
     const GLOSSARY_CATEGORIES = ['Բոլորը', 'Հիմունքներ', 'Չաթ և Prompt-եր', 'Մեդիա և Ավատարներ', 'Գնագոյացում', 'Կոդ և Ավտոմատացում', 'Վեբ և Մարքեթինգ'];
     const AI_GLOSSARY = [
         { id: 1, term: 'AI (Artificial Intelligence)', category: 'Հիմունքներ', definition: 'Արհեստական բանականություն՝ համակարգեր, որոնք կատարում են տեքստի, պատկերի, ձայնի կամ տվյալների մշակման խնդիրներ։', example: 'Առաջարկների սևագրի կազմում կամ աղյուսակի ամփոփում։' },
-        { id: 2, term: 'LLM (Large Language Model)', category: 'Հիմունքներ', definition: 'Մեծ լեզվական մոդել, որը սովորել է տեքստային տվյալների վրա և գեներացնում է համատեքստային պատասխաններ։', example: 'GPT, Claude և Gemini ընտանիքների մոդելներ։' },
-        { id: 3, term: 'Multimodal AI', category: 'Հիմունքներ', definition: 'Մոդել, որը միաժամանակ հասկանում և մշակում է տեքստ, պատկեր, աուդիո կամ վիդեո։', example: 'Սքրինշոթի վերբեռնում և UI սխալի բացատրություն։' },
-        { id: 4, term: 'Hallucination (Հալյուցինացիա)', category: 'Հիմունքներ', definition: 'Իրավիճակ, երբ AI-ը վստահ տոնով ներկայացնում է չհաստատված կամ սխալ փաստ։', example: 'Աղբյուրի կամ թվի ստուգում պաշտոնական տվյալներով։' },
-        { id: 5, term: 'Context Window', category: 'Հիմունքներ', definition: 'Տեքստի/տվյալների այն առավելագույն ծավալը, որը մոդելը կարող է հաշվի առնել մեկ զրույցում։', example: 'Երկար փաստաթղթի կամ կոդային ֆայլի վերլուծություն։' },
-        { id: 6, term: 'Token', category: 'Հիմունքներ', definition: 'Տեքստի փոքր մասնիկ (բառի մաս կամ բառ), որով մոդելը չափում է մուտքն ու ելքը։', example: 'Հայերեն տեքստերը սովորաբար ավելի շատ token են ծախսում, քան անգլերենը։' },
-        { id: 7, term: 'Prompt', category: 'Չաթ և Prompt-եր', definition: 'Հրահանգ, հարց կամ համատեքստ՝ մոդելից ցանկալի արդյունք ստանալու համար։', example: '«Գրիր 3 կարճ hook՝ մինիմալիստական ոսկերչության համար»։' },
-        { id: 8, term: 'Prompt Engineering', category: 'Չաթ և Prompt-եր', definition: 'Հրահանգների կառուցվածքավորման մեթոդ՝ դերի, սահմանափակումների և ֆորմատի միջոցով։', example: 'JSON կամ աղյուսակային պատասխանի պահանջ։' },
-        { id: 9, term: 'System Prompt', category: 'Չաթ և Prompt-եր', definition: 'Հիմնական վարքագծային կանոններ, որոնք սահմանում են AI-ի ոճը և սահմանները։', example: '«Պատասխանիր միայն հայերեն և մի՛ հորինիր փաստեր»։' },
-        { id: 10, term: 'Few-Shot Prompting', category: 'Չաթ և Prompt-եր', definition: 'Prompt-ում 2–5 պատրաստի օրինակների ներառում՝ ցանկալի ոճը ցույց տալու համար։', example: 'Ապրանքի նկարագրության 3 օրինակ՝ նոր քարտի տեքստից առաջ։' },
-        { id: 11, term: 'Zero-Shot Prompting', category: 'Չաթ և Prompt-եր', definition: 'Խնդրի ձևակերպում առանց նախնական օրինակների։', example: '«Թարգմանիր այս պարբերությունը բնական հայերենով»։' },
-        { id: 12, term: 'Chain-of-Thought', category: 'Չաթ և Prompt-եր', definition: 'Բարդ խնդրի լուծման քայլ առ քայլ տրամաբանական բաժանում։', example: 'Գնագոյացման կամ ֆինանսական սցենարների ստուգում։' },
-        { id: 13, term: 'RAG (Retrieval-Augmented Generation)', category: 'Չաթ և Prompt-եր', definition: 'Տեխնիկա, երբ մոդելը պատասխանելուց առաջ որոնում է քո փաստաթղթերում կամ բազայում։', example: 'Ներքին FAQ կամ պայմանագրերի որոնման չաթբոտ։' },
-        { id: 14, term: 'Temperature', category: 'Չաթ և Prompt-եր', definition: 'Պարամետր, որը կարգավորում է պատասխանի կրեատիվության և կանխատեսելիության հարաբերակցությունը։', example: 'Ցածր արժեք՝ տվյալների համար; բարձր՝ գաղափարների համար։' },
-        { id: 15, term: 'Text-to-Image', category: 'Մեդիա և Ավատարներ', definition: 'Պատկերի գեներացիա տեքստային նկարագրությունից։', example: 'Ստուդիական լուսանկարի նախատիպ։' },
-        { id: 16, term: 'Inpainting / Outpainting', category: 'Մեդիա և Ավատարներ', definition: 'Պատկերի նշված հատվածի փոխարինում կամ կադրից դուրս ֆոնի ընդլայնում։', example: 'Ապրանքի ֆոնի մաքրում և նոր միջավայրի ավելացում։' },
-        { id: 17, term: 'Text-to-Video', category: 'Մեդիա և Ավատարներ', definition: 'Կարճ տեսանյութի կամ տեսարանի ստեղծում prompt-ից կամ ստատիկ կադրից։', example: 'Reels-ի բացման 3 վայրկյանանոց ֆոն։' },
-        { id: 18, term: 'TTS (Text-to-Speech)', category: 'Մեդիա և Ավատարներ', definition: 'Գրավոր տեքստի վերածում սինթետիկ ձայնային խոսքի։', example: 'Ուսուցողական հոլովակի հնչյունավորում։' },
-        { id: 19, term: 'Voice Cloning', category: 'Մեդիա և Ավատարներ', definition: 'Ձայնի տեմբրի պահպանում՝ նոր տեքստեր կարդալու համար (թույլտվությամբ)։', example: 'Բրենդային հաղորդավարի ձայնի կայունություն։' },
-        { id: 20, term: 'AI Avatar', category: 'Մեդիա և Ավատարներ', definition: 'Թվային կերպար, որը շարժում է շուրթերն ու միմիկան տրված սցենարին համապատասխան։', example: 'Օնլայն դասընթացի ներածական հոլովակ։' },
-        { id: 21, term: 'Freemium', category: 'Գնագոյացում', definition: 'Մոդել, երբ հիմնական ֆունկցիաները անվճար են, իսկ ընդլայնված հնարավորությունները՝ վճարովի։', example: 'Օրական սահմանափակ հարցումների պլան։' },
-        { id: 22, term: 'Pay-as-you-go', category: 'Գնագոյացում', definition: 'Վճարում միայն փաստացի օգտագործման կամ գործարքի ծավալի դիմաց՝ առանց ֆիքսված ամսավճարի։', example: 'API token-ների կամ գործարքային միջնորդավճարի մոդել։' },
-        { id: 23, term: 'Seat-based Pricing', category: 'Գնագոյացում', definition: 'Սակագին՝ հաշվարկված թիմի յուրաքանչյուր ակտիվ անդամի համար։', example: 'Կորպորատիվ workspace-ի ամսական լիցենզիա։' },
-        { id: 24, term: 'Rate Limit', category: 'Գնագոյացում', definition: 'Հարցումների կամ token-ների սահմանափակում՝ տվյալ ժամանակահատվածում։', example: 'Րոպեում թույլատրելի հարցումների քանակ։' },
-        { id: 25, term: 'API (Application Programming Interface)', category: 'Կոդ և Ավտոմատացում', definition: 'Ծրագրային ինտերֆեյս, որով հավելվածները փոխանակում են տվյալներ և հրամաններ։', example: 'Կայքի ձևի տվյալների փոխանցում բազային։' },
-        { id: 26, term: 'Webhook', category: 'Կոդ և Ավտոմատացում', definition: 'Ավտոմատ HTTP ծանուցում, երբ արտաքին համակարգում տեղի է ունենում իրադարձություն։', example: 'Վճարման կարգավիճակի թարմացման ազդանշան։' },
-        { id: 27, term: 'AI Agent', category: 'Կոդ և Ավտոմատացում', definition: 'Համակարգ, որը կարող է պլանավորել քայլեր, կանչել գործիքներ և ստուգել արդյունքը։', example: 'Հայտերի դասակարգում և պատասխանի սևագրի պատրաստում։' },
-        { id: 28, term: 'Workflow Automation', category: 'Կոդ և Ավտոմատացում', definition: 'Trigger → Action կանոններով կրկնվող գործընթացների միացում։', example: 'Նոր գրառում → ծանուցում → աղյուսակի թարմացում։' },
-        { id: 29, term: 'Vibe Coding', category: 'Կոդ և Ավտոմատացում', definition: 'Ինտերակտիվ ծրագրավորման մոտեցում, երբ AI-ի հետ արագ իտերացիաներով կառուցվում է UI/տրամաբանություն։', example: 'Landing էջի և մոդալների արագ նախատիպավորում։' },
-        { id: 30, term: 'RLS (Row Level Security)', category: 'Կոդ և Ավտոմատացում', definition: 'Տվյալների բազայի մակարդակի անվտանգության կանոններ՝ յուրաքանչյուր տողի հասանելիության համար։', example: 'Օգտատերը տեսնում է միայն իր purchases գրառումները։' },
-        { id: 31, term: 'Landing Page', category: 'Վեբ և Մարքեթինգ', definition: 'Նպատակային էջ, որը կենտրոնացած է մեկ հիմնական առաջարկի և գործողության վրա։', example: 'Թվային ուղեցույցի ներկայացման էջ։' },
-        { id: 32, term: 'CTA (Call to Action)', category: 'Վեբ և Մարքեթինգ', definition: 'Կոչ կամ կոճակ, որը հստակ ուղղորդում է օգտատիրոջ հաջորդ քայլը։', example: '«Գրանցել հայտը» կամ «Ուղարկել Gmail-ով»։' },
-        { id: 33, term: 'Conversion Rate', category: 'Վեբ և Մարքեթինգ', definition: 'Այցելուների այն մասնաբաժինը, որը կատարում է նպատակային գործողություն։', example: 'Checkout բացողներից հայտ գրանցողների տոկոսը։' },
-        { id: 34, term: 'SEO (Search Engine Optimization)', category: 'Վեբ և Մարքեթինգ', definition: 'Էջի կառուցվածքի և բովանդակության օպտիմալացում՝ որոնողական համակարգերում տեսանելիության համար։', example: 'Հստակ վերնագրեր, meta նկարագրություն և արագ բեռնում։' },
-        { id: 35, term: 'A/B Testing', category: 'Վեբ և Մարքեթինգ', definition: 'Երկու տարբերակի համեմատական փորձարկում՝ պարզելու համար, թե որն է ավելի լավ աշխատում։', example: 'Երկու տարբեր վերնագրերի փորձարկում։' },
-        { id: 36, term: 'Onboarding', category: 'Վեբ և Մարքեթինգ', definition: 'Նոր օգտատիրոջ առաջին քայլերի ուղղորդում՝ արժեքն արագ ստանալու համար։', example: 'Մուտք → հայտի գրանցում → փոխանցման հրահանգ։' }
+        { id: 2, term: 'LLM (Large Language Model)', category: 'Հիմունքներ', definition: 'Մեծ լեզվական մոդել, որը սովորել է տեքստային տվյալների վրա և գեներացնում է համատեքստային պատասխաններ։', example: 'GPT, Claude և Gemini ընտանիքների մոդելներ։' }
     ];
     const FAQ_CATEGORIES = ['Բոլորը', 'Հիմունքներ', 'Անվտանգություն և որակ', 'Գործնական կիրառում', 'Փաթեթ և վճարում'];
     const AI_FAQ = [
-        { id: 1, category: 'Հիմունքներ', question: 'Պարտադի՞ր է ունենալ ծրագրավորման փորձ՝ AI 360°-ից օգտվելու համար։', answer: 'Ոչ։ Մոդուլների մեծ մասը նախատեսված է առօրյա աշխատանքի, մարքեթինգի, վաճառքի և կոնտենտի համար, իսկ տեխնիկական prompt-երը կարելի է հարմարեցնել քայլ առ քայլ։' },
-        { id: 2, category: 'Հիմունքներ', question: 'Ինչո՞վ են տարբերվում մոդուլների prompt-երը բառարանից և FAQ-ից։', answer: 'Բառարանն ու FAQ-ն անվճար են և բացատրում են հասկացությունները, իսկ 16 մոդուլներն ու 24 prompt-երը ներառում են կիրառական ձևանմուշներ՝ փոփոխականներով և QA ստուգաթերթերով։' },
-        { id: 3, category: 'Անվտանգություն և որակ', question: 'Ինչպե՞ս խուսափել AI-ի սխալներից կամ հալյուցինացիաներից։', answer: 'Միշտ տվեք հստակ համատեքստ, սահմանափակեք ենթադրությունները և ստուգեք թվերը, անունները, գներն ու իրավական ձևակերպումները սկզբնաղբյուրում։' },
-        { id: 4, category: 'Անվտանգություն և որակ', question: 'Կարելի՞ է AI-ին փոխանցել անձնական, բանկային կամ գաղտնի տվյալներ։', answer: 'Ոչ։ Նախքան prompt ուղարկելը հեռացրեք քարտի տվյալները, գաղտնաբառերը, անձնական փաստաթղթերը և հաճախորդների զգայուն տվյալները։' },
-        { id: 5, category: 'Անվտանգություն և որակ', question: 'Արդյո՞ք AI-ով ստեղծված տեքստերն ու պատկերները պետք է խմբագրել։', answer: 'Այո՛։ Հատկապես հայերենում խմբագրումը պարտադիր է՝ բրենդի տոնը, տերմինաբանությունը և իրավական ճշգրտությունը պահպանելու համար։' },
-        { id: 6, category: 'Գործնական կիրառում', question: 'Ո՞ր գործիքից սկսել, եթե նոր եմ անցնում AI-ին։', answer: 'Սկսեք մեկ հիմնական չաթից (ChatGPT, Claude կամ Gemini)՝ ձեր ամենահաճախ կրկնվող առաջադրանքի համար, և միայն դրանից հետո ավելացրեք վիզուալ կամ ավտոմատացման գործիքներ։' },
-        { id: 7, category: 'Գործնական կիրառում', question: 'Կարո՞ղ եմ օգտագործել prompt-երը հաճախորդների նախագծերի վրա։', answer: 'Այո՛, եթե պահպանում եք տվյալների գաղտնիության կանոնները և հարմարեցնում արդյունքը տվյալ բրենդի պահանջներին։' },
-        { id: 8, category: 'Գործնական կիրառում', question: 'Ինչպե՞ս են աշխատում prompt-ի փոփոխականները ([...])։', answer: 'Մոդուլի պատուհանում լրացրեք քառակուսի փակագծերում նշված դաշտերը, և տեքստը կթարմացվի ավտոմատ՝ պատրաստ պատճենման համար։' },
-        { id: 9, category: 'Փաթեթ և վճարում', question: 'Ե՞րբ է բացվում փաթեթը հայտի գրանցումից հետո։', answer: 'Հայտը սկզբում գրանցվում է pending կարգավիճակով, իսկ ամբողջական հասանելիությունը բացվում է միայն գումարի մուտքը ստուգելուց և Supabase-ի purchases աղյուսակում status = paid դառնալուց հետո։' },
-        { id: 10, category: 'Փաթեթ և վճարում', question: 'Ինչո՞ւ է «Սիրելիներ» ֆիլտրը պահվում բրաուզերում։', answer: 'Ընտրված prompt-երի ցանկը պահվում է տեղային պահոցում (localStorage), որպեսզի արագ վերադառնաք ձեր նախընտրած ձևանմուշներին։' },
-        { id: 11, category: 'Փաթեթ և վճարում', question: 'Ի՞նչ անել, եթե մուտք եմ գործել Google-ով, բայց մոդուլները դեռ փակ են։', answer: 'Ստուգեք «Իմ հաշիվը և գնումները» բաժնում՝ արդյոք կա հաստատված (paid) գրառում նույն էլ․ հասցեով, և համոզվեք, որ Demo կողպումը միացված չէ։' },
-        { id: 12, category: 'Փաթեթ և վճարում', question: 'Կա՞ն արդյոք ամսական պարտադիր վճարներ։', answer: 'Ոչ․ փաթեթը նախատեսված է միանվագ ձեռքբերման տրամաբանությամբ, իսկ բառարանն ու FAQ բաժինը մնում են անվճար։' }
+        { id: 1, category: 'Հիմունքներ', question: 'Պարտադի՞ր է ունենալ ծրագրավորման փորձ՝ AI 360°-ից օգտվելու համար։', answer: 'Ոչ։ Մոդուլների մեծ մասը նախատեսված է առօրյա աշխատանքի, մարքեթինգի, վաճառքի և կոնտենտի համար։' },
+        { id: 2, category: 'Փաթեթ և վճարում', question: 'Ե՞րբ է բացվում փաթեթը հայտի գրանցումից հետո։', answer: 'Հասանելիությունը բացվում է Supabase-ի purchases աղյուսակում status = paid դառնալուց հետո։' }
     ];
     const LEGAL_DOCS = {
         terms: { badge: 'Օգտագործման պայմաններ', title: 'Օգտագործման պայմաններ', subtitle: 'AI 360° թվային ուղեցույցի օգտագործման կանոնները։', updated: 'Թարմացված է՝ Դեկտեմբեր 2026', sections: [{ heading: '1. Լիցենզիա', body: 'Փաթեթը նախատեսված է անձնական կամ ներքին թիմային օգտագործման համար։' }] },
@@ -714,38 +670,19 @@ if (IS_PAYMENT_PAGE) {
         activeMainTab = key;
         document.getElementById('legalPageView')?.classList.add('hidden');
         document.getElementById('guideShell')?.classList.remove('hidden');
-        const map = {
-            modules: 'modulesSection',
-            prompts: 'promptsSection',
-            tools: 'toolsSection',
-            glossary: 'glossarySection',
-            faq: 'faqSection'
-        };
-        const tabMap = {
-            modules: 'tabModulesBtn',
-            prompts: 'tabPromptsBtn',
-            tools: 'tabToolsBtn',
-            glossary: 'tabGlossaryBtn',
-            faq: 'tabFaqBtn'
-        };
+        const map = { modules: 'modulesSection', prompts: 'promptsSection', tools: 'toolsSection', glossary: 'glossarySection', faq: 'faqSection' };
+        const tabMap = { modules: 'tabModulesBtn', prompts: 'tabPromptsBtn', tools: 'tabToolsBtn', glossary: 'tabGlossaryBtn', faq: 'tabFaqBtn' };
         Object.entries(map).forEach(([k, id]) => document.getElementById(id)?.classList.toggle('hidden', k !== key));
         Object.entries(tabMap).forEach(([k, id]) => {
             const btn = document.getElementById(id);
-            if (btn) {
-                btn.className = k === key
-                    ? 'main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal text-white shadow-sm transition-all'
-                    : 'main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all';
-            }
+            if (btn) btn.className = k === key ? 'main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal text-white shadow-sm transition-all' : 'main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all';
         });
-
         normalizeSectionSearchAndFilters();
-
         if (key === 'prompts') renderPrompts();
         else if (key === 'tools') renderTools();
         else if (key === 'glossary') renderGlossary();
         else if (key === 'faq') renderFaq();
         else renderCards();
-
         if (push) history.pushState({ view: 'tab', key }, '', `#/${key}`);
     }
 
@@ -807,10 +744,7 @@ if (IS_PAYMENT_PAGE) {
             const confirmedPaid = await verifyPaidPurchaseFromDb(currentUser);
             if (confirmedPaid || hasPaidPurchase()) {
                 isUnlocked = true;
-                updateAccessUI();
-                renderCards();
-                renderPrompts();
-                renderTools();
+                updateAccessUI(); renderCards(); renderPrompts(); renderTools();
                 const target = document.getElementById('modulesSection') || document.getElementById('cardsGrid');
                 target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 showToast('Փաթեթն արդեն հաստատված և հասանելի է ✓');
@@ -827,7 +761,6 @@ if (IS_PAYMENT_PAGE) {
 
         const nameInput = document.getElementById('buyerName');
         const emailInput = document.getElementById('buyerEmail');
-
         if (currentUser?.email) {
             const profile = await fetchCustomerProfile(currentUser);
             nameInput.value = profile.fullName;
