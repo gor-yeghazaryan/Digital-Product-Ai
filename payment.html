@@ -3,89 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 360° — Փոխանցման տվյալներ և հաստատում</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Armenian:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['"Noto Sans Armenian"', 'Inter', 'sans-serif'] }
-        }
-      }
-    };
-  </script>
+  <title>AI 360° — Վճարման հաստատում</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2023'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23C8A96B' font-family='sans-serif' font-size='26' font-weight='700'%3EAI%3C/text%3E%3C/svg%3E"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body data-page="payment" class="min-h-screen bg-[#FAFAFA] text-[#1F2023] flex items-center justify-center p-4">
-  <div class="w-full max-w-xl bg-white border border-[#E5E7EB] rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+<body data-page="payment" class="min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-lg rounded-2xl border bg-white p-6 space-y-5 shadow-sm">
     <div>
       <span id="topBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold border border-amber-200 mb-2">
-        Հայտը գրանցված է • Սպասվում է Հաստատմանը
+        Սպասվում է հաստատմանը
       </span>
-      <h1 class="text-2xl font-bold text-[#1F2023]">AI 360° Ամբողջական Փաթեթ</h1>
-      <p id="pageIntroText" class="text-sm text-gray-600 mt-1">
-        Նախ կատարիր փոխանցումը ստորև նշված տվյալներով, ապա ուղարկիր հաստատումը Gmail-ով։ Հասանելիությունը բացվում է միայն քարտին մուտքից և Supabase-ում <code>paid</code> հաստատումից հետո։
+      <h1 class="text-xl font-bold">Վճարման տվյալներ</h1>
+      <p id="pageIntroText" class="text-xs sm:text-sm text-gray-600 mt-1">
+        Կատարիր փոխանցումը և ուղարկիր հաստատման նամակը։
       </p>
     </div>
 
-    <section id="transferDetailsSection" class="rounded-2xl bg-[#FAFAFA] border border-[#C8A96B]/50 p-4 sm:p-5 space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-[#B39355]">Փոխանցման տվյալներ</span>
-        <button id="copyDestBtn" type="button" class="px-3 py-1 rounded-lg bg-[#1F2023] text-white text-xs font-semibold hover:bg-black transition-colors">
-          Պատճենել
-        </button>
-      </div>
-      <div class="text-sm space-y-2.5">
-        <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
-          <span class="text-gray-500">Եղանակ:</span>
-          <span id="pMethod" class="font-semibold text-[#1F2023]">Փոխանցում</span>
-        </div>
-        <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
-          <span class="text-gray-500">Ստացող / Հաշիվ:</span>
-          <span id="pDest" class="font-semibold text-[#1F2023] sm:text-right break-all">ԱՆՈՒՆ ԱԶԳԱՆՈՒՆ • 0000 0000 0000 0000</span>
-        </div>
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-          <span class="text-gray-500">Մեկնաբանություն (պարտադիր):</span>
-          <span id="pNote" class="font-mono text-xs bg-white px-2.5 py-1.5 rounded-lg border border-[#E5E7EB] text-[#1F2023] break-all">AI360 — —</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="rounded-2xl bg-gray-50 border border-[#E5E7EB] p-4 sm:p-5 space-y-2.5 text-sm">
-      <div class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Հայտի ամփոփում</div>
-      <div class="flex justify-between gap-3">
-        <span class="text-gray-500">Հաշիվ (Email):</span>
-        <span id="pEmail" class="font-semibold text-[#1F2023] break-all">—</span>
-      </div>
-      <div class="flex justify-between gap-3">
-        <span class="text-gray-500">Գումար:</span>
-        <span id="pAmount" class="font-semibold text-[#1F2023]">12,900 ֏</span>
-      </div>
-      <div class="flex justify-between items-center gap-3">
-        <span class="text-gray-500">Կարգավիճակ:</span>
-        <span id="pStatus" class="font-semibold text-amber-700 text-right">Սպասվում է Հաստատմանը</span>
-      </div>
-    </section>
-
-    <div id="actionButtonsRow" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-      <a id="backToGuideBtn" href="./index.html#/modules" class="text-center px-4 py-3 rounded-xl bg-[#1F2023] text-white text-sm font-semibold hover:bg-black transition-colors">
-        Վերադառնալ ուղեցույցին
-      </a>
-      <button id="sendGmailBtn" type="button" class="text-center px-4 py-3 rounded-xl bg-[#C8A96B] text-[#1F2023] text-sm font-semibold hover:bg-[#B39355] transition-colors">
-        Ուղարկել Gmail-ով
-      </button>
-      <button id="copyTextBtn" type="button" class="text-center px-4 py-3 rounded-xl border border-[#E5E7EB] bg-white text-[#1F2023] text-sm font-semibold hover:border-[#C8A96B] transition-colors">
-        Պատճենել տեքստը
-      </button>
+    <div id="transferDetailsSection" class="rounded-xl border p-4 space-y-2 text-xs sm:text-sm">
+      <div class="flex justify-between gap-2"><span class="text-gray-500">Եղանակ</span><span id="pMethod" class="font-semibold text-right"></span></div>
+      <div class="flex justify-between gap-2"><span class="text-gray-500">Ստացող</span><span id="pDest" class="font-semibold text-right"></span></div>
+      <div class="flex justify-between gap-2"><span class="text-gray-500">Գումար</span><span id="pAmount" class="font-semibold text-right"></span></div>
+      <div class="flex justify-between gap-2"><span class="text-gray-500">Հաշիվ</span><span id="pEmail" class="font-semibold text-right"></span></div>
+      <div class="flex justify-between gap-2"><span class="text-gray-500">Մեկնաբանություն</span><span id="pNote" class="font-semibold text-right"></span></div>
+      <div class="flex justify-between gap-2"><span class="text-gray-500">Կարգավիճակ</span><span id="pStatus" class="font-semibold text-amber-800 text-right"></span></div>
     </div>
 
-    <p id="copyStatus" class="text-xs text-gray-600 font-medium min-h-[1.25rem]"></p>
+    <p id="copyStatus" class="text-xs text-gray-500 min-h-[1.25rem]"></p>
+
+    <div id="actionButtonsRow" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <button id="copyDestBtn" type="button" class="px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold">Պատճենել տվյալները</button>
+      <button id="copyTextBtn" type="button" class="px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold">Պատճենել տեքստը</button>
+      <button id="sendGmailBtn" type="button" class="sm:col-span-2 px-4 py-3 rounded-xl bg-gray-900 text-white text-xs sm:text-sm font-semibold">Ուղարկել Gmail-ով</button>
+      <a id="backToGuideBtn" href="./index.html#/modules" class="sm:col-span-2 text-center px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold">Վերադառնալ ուղեցույցին</a>
+    </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./app.js"></script>
 </body>
 </html>
