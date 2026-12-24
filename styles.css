@@ -277,6 +277,29 @@ html.dark-theme #cardsGrid .module-card p {
 html.dark-theme #cardsGrid .module-card p.text-gray-600 {
     color: #E5E7EB !important;
 }
+/* ================= GRIDS & FAQ DARK MODE TEXT CONTRAST ================= */
+html.dark-theme #promptsGrid article,
+html.dark-theme #promptsGrid article h3,
+html.dark-theme #promptsGrid article p,
+html.dark-theme #toolsGrid article,
+html.dark-theme #toolsGrid article h3,
+html.dark-theme #toolsGrid article p,
+html.dark-theme #glossaryGrid article,
+html.dark-theme #glossaryGrid article h3,
+html.dark-theme #glossaryGrid article p,
+html.dark-theme #faqList details,
+html.dark-theme #faqList details summary,
+html.dark-theme #faqList details p {
+    color: #F9FAFB !important;
+}
+
+html.dark-theme #promptsGrid article p,
+html.dark-theme #toolsGrid article p,
+html.dark-theme #glossaryGrid article p.text-gray-500,
+html.dark-theme #faqList details p {
+    color: #E5E7EB !important;
+}
+
 
 
 
