@@ -3,246 +3,296 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 360°</title>
+  <title>AI 360° — Թվային ուղեցույց</title>
   <link
     rel="icon"
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2023'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23C8A96B' font-family='sans-serif' font-size='26' font-weight='700'%3EAI%3C/text%3E%3C/svg%3E"
   />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgMain: '#FAFAFA',
+            cardBg: '#FFFFFF',
+            charcoal: '#1F2023',
+            gold: '#C8A96B',
+            goldDark: '#9E7E42',
+            goldSoft: '#F5EFE2',
+            borderSubtle: '#E5E7EB'
+          }
+        }
+      }
+    };
+  </script>
   <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./app.js" defer></script>
 </head>
-<body data-page="guide">
+<body data-page="guide" class="bg-bgMain text-charcoal min-h-screen flex flex-col">
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
 
-  <div id="guideShell">
-    <header class="sticky top-0 z-30 border-b border-gray-200 bg-white/90 backdrop-blur">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-        <a href="#/modules" data-home-link class="font-bold text-lg text-gray-900">AI 360°</a>
-        <div class="flex items-center gap-2">
-          <button id="themeToggleBtn" type="button" class="px-3 py-1.5 rounded-xl border text-xs font-semibold">
+  <div id="guideShell" class="flex-1 flex flex-col">
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-borderSubtle">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="#/modules" data-home-link class="font-bold text-lg tracking-tight text-charcoal">AI 360°</a>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+          <span id="statusText" class="px-3 py-1.5 rounded-xl bg-gray-100 text-gray-700 font-medium">Նախադիտում (Demo)</span>
+          <button id="themeToggleBtn" type="button" class="px-3 py-1.5 rounded-xl border border-borderSubtle font-semibold">
             <span id="themeIcon">🌙</span> <span id="themeLabel">Մուգ</span>
           </button>
+          <button id="topBuyBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-charcoal text-white font-semibold">Գնել փաթեթը</button>
+
           <div id="accountControls" class="flex items-center gap-2">
-            <button id="openLoginBtn" type="button" class="px-3 py-1.5 rounded-xl border text-xs font-semibold">Մուտք</button>
-            <button id="openRegisterBtn" type="button" class="px-3 py-1.5 rounded-xl bg-gray-900 text-white text-xs font-semibold">Գրանցում</button>
+            <button id="openLoginBtn" type="button" class="px-3 py-1.5 rounded-xl border border-borderSubtle font-semibold">Մուտք</button>
+            <button id="openRegisterBtn" type="button" class="px-3 py-1.5 rounded-xl bg-goldSoft text-goldDark font-semibold">Գրանցում</button>
           </div>
+
           <div id="userAccountBadge" class="hidden items-center gap-2">
-            <button id="openProfileBtn" type="button" class="px-3 py-1.5 rounded-xl border text-xs font-semibold">
-              <span id="userDisplayLabel"></span>
+            <button id="openProfileBtn" type="button" class="px-3 py-1.5 rounded-xl bg-goldSoft text-goldDark font-semibold">
+              <span id="userDisplayLabel">Հաշիվ</span>
             </button>
-            <button id="logoutBtn" type="button" class="px-3 py-1.5 rounded-xl border text-xs font-semibold">Ելք</button>
+            <button id="logoutBtn" type="button" class="px-3 py-1.5 rounded-xl border border-borderSubtle font-semibold">Ելք</button>
           </div>
-          <button id="topBuyBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-gray-900 text-white text-xs font-semibold">Գնել փաթեթը</button>
         </div>
       </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 py-8 space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div id="statusText" class="text-xs font-semibold text-gray-600">Նախադիտում (Demo)</div>
-        <div class="flex items-center gap-2">
-          <span id="priceOldDisplay" class="text-xs line-through text-gray-400">24,000 ֏</span>
-          <span id="priceMainDisplay" class="text-sm font-bold">12,900 ֏</span>
-          <button id="currencyToggleBtn" type="button" class="px-3 py-1 rounded-lg border text-xs font-semibold">Ցույց տալ դոլարով ($29)</button>
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-8">
+      <section class="bg-white border border-borderSubtle rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-charcoal">AI 360° գործնական ուղեցույց</h1>
+          <p id="unlockedOwnerText" class="text-sm sm:text-base text-gray-600">16 մոդուլ, 24 prompt, 13 AI գործիք և 36 տերմինանոց բառարան։</p>
         </div>
-      </div>
 
-      <div id="heroLockedBlock" class="p-5 rounded-2xl border bg-white flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p id="unlockedOwnerText" class="text-sm font-semibold">16 մոդուլ, 24 prompt, 13 AI գործիք և 36 տերմինանոց բառարան։</p>
+        <div id="heroLockedBlock" class="bg-bgMain border border-borderSubtle rounded-2xl p-5 space-y-3 min-w-[260px]">
+          <div class="flex items-baseline gap-2">
+            <span id="priceMainDisplay" class="text-2xl font-extrabold text-charcoal">12,900 ֏</span>
+            <span id="priceOldDisplay" class="text-sm line-through text-gray-400">24,000 ֏</span>
+          </div>
+          <button id="currencyToggleBtn" type="button" class="text-xs font-semibold text-goldDark underline">Ցույց տալ դոլարով ($29)</button>
+          <button id="openCheckoutBtn" type="button" class="w-full px-4 py-3 rounded-xl bg-charcoal text-white text-sm font-semibold hover:bg-black transition-colors">
+            Ստանալ ամբողջական հասանելիություն
+          </button>
         </div>
-        <button id="openCheckoutBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gray-900 text-white text-xs font-semibold">Ստանալ ամբողջական հասանելիություն</button>
-      </div>
 
-      <div id="unlockedBanner" class="hidden p-4 rounded-2xl border bg-emerald-50 flex items-center justify-between gap-3">
-        <span class="text-xs font-semibold text-emerald-800">Փաթեթն ակտիվ է</span>
-        <button id="bannerRelockBtn" type="button" class="px-3 py-1.5 rounded-lg border text-xs font-semibold">Demo կողպում</button>
-      </div>
-
-      <div role="tablist" class="flex flex-wrap gap-2 p-2 rounded-2xl border bg-white">
-        <button id="tabModulesBtn" type="button" class="main-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-gray-900 text-white">Մոդուլներ</button>
-        <button id="tabPromptsBtn" type="button" class="main-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold">Prompt-եր <span id="promptsTabCount"></span></button>
-        <button id="tabToolsBtn" type="button" class="main-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold">AI Գործիքներ</button>
-        <button id="tabGlossaryBtn" type="button" class="main-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold">Բառարան <span id="glossaryTabCount"></span></button>
-        <button id="tabFaqBtn" type="button" class="main-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold">FAQ <span id="faqTabCount"></span></button>
-      </div>
-
-      <section id="modulesSection" class="space-y-4">
-        <div class="relative">
-          <input id="searchInput" type="text" placeholder="Որոնել մոդուլ..." class="w-full px-4 py-2.5 rounded-xl border" />
-          <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-2.5 text-xs">✕</button>
+        <div id="unlockedBanner" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex items-center justify-between gap-4">
+          <span class="text-sm font-semibold text-emerald-800">Փաթեթը բաց է ✓</span>
+          <button id="bannerRelockBtn" type="button" class="px-3 py-1.5 rounded-xl border border-emerald-300 text-xs font-semibold text-emerald-800">Demo կողպում</button>
         </div>
-        <div id="filterContainer"></div>
-        <div id="emptyState" class="hidden p-6 rounded-2xl border text-center text-sm">Արդյունք չի գտնվել</div>
-        <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        <button id="resetModulesBtn" type="button" class="px-3 py-1.5 rounded-xl border text-xs font-semibold">Վերականգնել ֆիլտրերը</button>
       </section>
 
-      <section id="promptsSection" class="hidden space-y-4">
-        <input id="promptsSearchInput" type="text" placeholder="Որոնել prompt..." class="w-full px-4 py-2.5 rounded-xl border" />
-        <div id="promptsFilterContainer"></div>
-        <div id="promptsEmptyState" class="hidden p-6 rounded-2xl border text-center text-sm">Արդյունք չի գտնվել</div>
-        <div id="promptsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div role="tablist" class="bg-white border border-borderSubtle rounded-2xl p-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button id="tabModulesBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal text-white shadow-sm transition-all">
+          <span>Մոդուլներ</span><span class="px-2 py-0.5 rounded-full text-[11px] bg-gray-100 text-gray-700">16</span>
+        </button>
+        <button id="tabPromptsBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all">
+          <span>Prompt-եր</span><span id="promptsTabCount" class="px-2 py-0.5 rounded-full text-[11px] bg-gray-100 text-gray-700">24</span>
+        </button>
+        <button id="tabToolsBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all">
+          <span>AI Գործիքներ</span><span class="px-2 py-0.5 rounded-full text-[11px] bg-gray-100 text-gray-700">13</span>
+        </button>
+        <button id="tabGlossaryBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all">
+          <span>Բառարան</span><span id="glossaryTabCount" class="px-2 py-0.5 rounded-full text-[11px] bg-gray-100 text-gray-700">36</span>
+        </button>
+        <button id="tabFaqBtn" type="button" class="main-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-charcoal hover:bg-bgMain transition-all">
+          <span>FAQ</span><span id="faqTabCount" class="px-2 py-0.5 rounded-full text-[11px] bg-gray-100 text-gray-700">12</span>
+        </button>
+      </div>
+
+      <section id="modulesSection" class="space-y-5">
+        <div class="space-y-3">
+          <div class="relative">
+            <input id="searchInput" type="search" placeholder="Որոնել մոդուլ..." class="w-full px-4 py-3 rounded-2xl bg-white border border-borderSubtle text-sm" />
+            <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400">✕</button>
+          </div>
+          <div id="filterContainer"></div>
+        </div>
+        <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <div id="emptyState" class="hidden bg-white border border-borderSubtle rounded-2xl p-8 text-center space-y-3">
+          <p class="text-sm text-gray-500">Արդյունք չի գտնվել։</p>
+          <button id="resetModulesBtn" type="button" class="px-4 py-2 rounded-xl bg-charcoal text-white text-xs font-semibold">Վերականգնել ֆիլտրերը</button>
+        </div>
       </section>
 
-      <section id="toolsSection" class="hidden space-y-4">
-        <input id="toolsSearchInput" type="text" placeholder="Որոնել AI գործիք..." class="w-full px-4 py-2.5 rounded-xl border" />
-        <div id="toolsFilterContainer"></div>
-        <div id="toolsEmptyState" class="hidden p-6 rounded-2xl border text-center text-sm">Արդյունք չի գտնվել</div>
-        <div id="toolsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      <section id="promptsSection" class="hidden space-y-5">
+        <div class="space-y-3">
+          <input id="promptsSearchInput" type="search" placeholder="Որոնել prompt..." class="w-full px-4 py-3 rounded-2xl bg-white border border-borderSubtle text-sm" />
+          <div id="promptsFilterContainer"></div>
+        </div>
+        <div id="promptsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        <div id="promptsEmptyState" class="hidden bg-white border border-borderSubtle rounded-2xl p-8 text-center text-sm text-gray-500">Prompt-եր չեն գտնվել։</div>
       </section>
 
-      <section id="glossarySection" class="hidden space-y-4">
-        <input id="glossarySearchInput" type="text" placeholder="Որոնել տերմին..." class="w-full px-4 py-2.5 rounded-xl border" />
-        <div id="glossaryFilterContainer"></div>
-        <div id="glossaryEmptyState" class="hidden p-6 rounded-2xl border text-center text-sm">Արդյունք չի գտնվել</div>
-        <div id="glossaryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <section id="toolsSection" class="hidden space-y-5">
+        <div class="space-y-3">
+          <input id="toolsSearchInput" type="search" placeholder="Որոնել AI գործիք..." class="w-full px-4 py-3 rounded-2xl bg-white border border-borderSubtle text-sm" />
+          <div id="toolsFilterContainer"></div>
+        </div>
+        <div id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <div id="toolsEmptyState" class="hidden bg-white border border-borderSubtle rounded-2xl p-8 text-center text-sm text-gray-500">Գործիքներ չեն գտնվել։</div>
       </section>
 
-      <section id="faqSection" class="hidden space-y-4">
-        <input id="faqSearchInput" type="text" placeholder="Որոնել հարց..." class="w-full px-4 py-2.5 rounded-xl border" />
-        <div id="faqFilterContainer"></div>
-        <div id="faqEmptyState" class="hidden p-6 rounded-2xl border text-center text-sm">Արդյունք չի գտնվել</div>
+      <section id="glossarySection" class="hidden space-y-5">
+        <div class="space-y-3">
+          <input id="glossarySearchInput" type="search" placeholder="Որոնել տերմին..." class="w-full px-4 py-3 rounded-2xl bg-white border border-borderSubtle text-sm" />
+          <div id="glossaryFilterContainer"></div>
+        </div>
+        <div id="glossaryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <div id="glossaryEmptyState" class="hidden bg-white border border-borderSubtle rounded-2xl p-8 text-center text-sm text-gray-500">Տերմիններ չեն գտնվել։</div>
+      </section>
+
+      <section id="faqSection" class="hidden space-y-5">
+        <div class="space-y-3">
+          <input id="faqSearchInput" type="search" placeholder="Որոնել հարց..." class="w-full px-4 py-3 rounded-2xl bg-white border border-borderSubtle text-sm" />
+          <div id="faqFilterContainer"></div>
+        </div>
         <div id="faqList" class="space-y-3"></div>
+        <div id="faqEmptyState" class="hidden bg-white border border-borderSubtle rounded-2xl p-8 text-center text-sm text-gray-500">Հարցեր չեն գտնվել։</div>
       </section>
     </main>
 
-    <footer class="border-t py-6 px-4 text-xs text-gray-500 flex flex-wrap items-center justify-between gap-3 max-w-6xl mx-auto">
-      <div class="flex flex-wrap gap-3">
-        <a href="#/terms" data-legal-doc="terms">Պայմաններ</a>
-        <a href="#/refund" data-legal-doc="refund">Վերադարձ</a>
-        <a href="#/privacy" data-legal-doc="privacy">Գաղտնիություն</a>
-        <a href="#/cookies" data-legal-doc="cookies">Cookies</a>
-        <a href="#/contact" data-legal-doc="contact">Կապ</a>
-      </div>
-      <div class="flex items-center gap-2">
-        <button id="relockDemoBtn" type="button" class="hidden px-2.5 py-1 rounded border">Demo կողպում</button>
-        <button id="footerRelockBtn" type="button" class="hidden px-2.5 py-1 rounded border">Կողպել</button>
+    <footer class="bg-white border-t border-borderSubtle py-6 text-xs text-gray-500">
+      <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-4">
+          <a href="#/terms" data-legal-doc="terms" class="hover:text-charcoal">Պայմաններ</a>
+          <a href="#/refund" data-legal-doc="refund" class="hover:text-charcoal">Վերադարձ</a>
+          <a href="#/privacy" data-legal-doc="privacy" class="hover:text-charcoal">Գաղտնիություն</a>
+          <a href="#/cookies" data-legal-doc="cookies" class="hover:text-charcoal">Cookies</a>
+          <a href="#/contact" data-legal-doc="contact" class="hover:text-charcoal">Կապ</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="relockDemoBtn" type="button" class="hidden underline">Կողպել Demo</button>
+          <button id="footerRelockBtn" type="button" class="hidden underline">Demo ռեժիմ</button>
+        </div>
       </div>
     </footer>
   </div>
 
-  <div id="legalPageView" class="hidden max-w-4xl mx-auto px-4 py-10 space-y-6">
-    <div class="flex items-center justify-between">
-      <button id="backFromLegalBtn" type="button" class="px-3 py-1.5 rounded-xl border text-xs font-semibold">← Հետ</button>
-      <span id="legalUrlBadge" class="text-xs text-gray-500"></span>
+  <div id="legalPageView" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-10 space-y-6">
+    <div class="flex items-center justify-between gap-4">
+      <button id="backFromLegalBtn" type="button" class="px-4 py-2 rounded-xl bg-charcoal text-white text-xs font-semibold">← Վերադառնալ</button>
+      <span id="legalUrlBadge" class="text-xs text-gray-400"></span>
     </div>
-    <span id="legalBadge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-50"></span>
-    <h1 id="legalTitle" class="text-2xl font-bold"></h1>
-    <p id="legalSubtitle" class="text-sm text-gray-600"></p>
+    <span id="legalBadge" class="inline-flex px-3 py-1 rounded-full bg-goldSoft text-goldDark text-xs font-semibold"></span>
+    <h1 id="legalTitle" class="text-3xl font-extrabold text-charcoal"></h1>
+    <p id="legalSubtitle" class="text-gray-600"></p>
     <p id="legalUpdated" class="text-xs text-gray-400"></p>
     <div id="legalSections" class="space-y-4"></div>
   </div>
 
   <!-- Auth Modal -->
   <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div id="authBackdrop" class="modal-backdrop opacity-0 fixed inset-0 bg-black/50"></div>
-    <div id="authPanel" class="modal-panel opacity-0 translate-y-6 relative z-10 w-full max-w-md rounded-2xl border bg-white p-6 space-y-4">
-      <div class="flex items-center justify-between">
+    <div id="authBackdrop" class="modal-backdrop opacity-0 fixed inset-0 bg-black/60"></div>
+    <div id="authPanel" class="modal-panel opacity-0 translate-y-6 relative z-10 w-full max-w-md bg-white border border-borderSubtle rounded-3xl p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
         <div>
-          <span id="authBadge" class="text-xs font-semibold text-amber-700">Հաշիվ</span>
-          <h2 id="authModalTitle" class="text-lg font-bold">Մուտք գործել հաշիվ</h2>
+          <span id="authBadge" class="text-xs font-semibold text-goldDark">Հաշիվ</span>
+          <h2 id="authModalTitle" class="text-xl font-bold text-charcoal">Մուտք գործել հաշիվ</h2>
         </div>
-        <button id="closeAuthBtn" type="button" class="text-sm">✕</button>
+        <button id="closeAuthBtn" type="button" class="text-gray-400 hover:text-charcoal text-lg">✕</button>
       </div>
-      <div id="authModeTabs" class="flex gap-2">
-        <button id="authSwitchLoginBtn" type="button" class="px-3 py-1.5 rounded-lg border text-xs font-semibold">Մուտք</button>
-        <button id="authSwitchRegisterBtn" type="button" class="px-3 py-1.5 rounded-lg border text-xs font-semibold">Գրանցում</button>
+
+      <div id="authModeTabs" class="grid grid-cols-2 gap-2 bg-bgMain p-1 rounded-xl">
+        <button id="authSwitchLoginBtn" type="button" class="py-2 rounded-lg text-xs font-semibold bg-white text-charcoal">Մուտք</button>
+        <button id="authSwitchRegisterBtn" type="button" class="py-2 rounded-lg text-xs font-semibold text-gray-500">Գրանցում</button>
       </div>
+
       <div id="googleAuthBox">
-        <button id="googleLoginBtn" type="button" class="w-full py-2.5 rounded-xl border text-xs font-semibold">Շարունակել Google-ով</button>
+        <button id="googleLoginBtn" type="button" class="w-full py-2.5 rounded-xl border border-borderSubtle text-sm font-semibold hover:bg-bgMain">Շարունակել Google-ով</button>
       </div>
-      <div id="authError" class="hidden p-3 rounded-xl border text-xs"></div>
+
+      <div id="authError" class="hidden p-3 rounded-xl border text-xs font-medium"></div>
+
       <form id="authForm" class="space-y-3">
         <div id="authNameField" class="hidden">
-          <input id="authFullName" type="text" placeholder="Անուն Ազգանուն" class="w-full px-3 py-2 rounded-xl border text-sm" />
+          <input id="authFullName" type="text" placeholder="Անուն Ազգանուն" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm" />
         </div>
-        <input id="authEmail" type="email" placeholder="Էլ․ հասցե" class="w-full px-3 py-2 rounded-xl border text-sm" />
-        <input id="authPassword" type="password" placeholder="Գաղտնաբառ" class="w-full px-3 py-2 rounded-xl border text-sm" />
-        <div class="flex items-center justify-between gap-2">
-          <button id="forgotPasswordBtn" type="button" class="text-xs underline">Մոռացել եմ գաղտնաբառը</button>
-          <button id="authSubmitBtn" type="submit" class="px-4 py-2 rounded-xl bg-gray-900 text-white text-xs font-semibold">Մուտք գործել</button>
-        </div>
+        <input id="authEmail" type="email" placeholder="Էլ․ հասցե" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm" />
+        <input id="authPassword" type="password" placeholder="Գաղտնաբառ (նվազ․ 6 նիշ)" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm" />
+        <button id="authSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-charcoal text-white text-sm font-semibold">Մուտք գործել</button>
+        <button id="forgotPasswordBtn" type="button" class="w-full text-xs text-goldDark underline">Մոռացել եմ գաղտնաբառը</button>
       </form>
-      <div id="accountProfileView" class="hidden space-y-3 text-xs">
-        <div id="profileNameText" class="font-bold text-sm"></div>
-        <div id="profileEmailText"></div>
-        <div id="profileProviderText"></div>
-        <div id="profilePurchaseStatus" class="font-semibold"></div>
+
+      <div id="accountProfileView" class="hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-bgMain border border-borderSubtle space-y-1 text-xs">
+          <div id="profileNameText" class="font-bold text-sm text-charcoal"></div>
+          <div id="profileEmailText" class="text-gray-600"></div>
+          <div id="profileProviderText" class="text-gray-500"></div>
+          <div id="profilePurchaseStatus" class="font-semibold text-emerald-700 pt-1"></div>
+        </div>
         <div id="purchasesHistoryList" class="space-y-2 max-h-48 overflow-y-auto"></div>
-        <button id="profileLogoutBtn" type="button" class="w-full py-2 rounded-xl border font-semibold">Ելք հաշվից</button>
+        <button id="profileLogoutBtn" type="button" class="w-full py-2.5 rounded-xl border border-borderSubtle text-xs font-semibold">Դուրս գալ հաշվից</button>
       </div>
     </div>
   </div>
 
   <!-- Reset Password Modal -->
   <div id="resetPasswordModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div id="resetBackdrop" class="modal-backdrop opacity-0 fixed inset-0 bg-black/50"></div>
-    <div id="resetPanel" class="modal-panel opacity-0 translate-y-6 relative z-10 w-full max-w-md rounded-2xl border bg-white p-6 space-y-4">
+    <div id="resetBackdrop" class="modal-backdrop opacity-0 fixed inset-0 bg-black/60"></div>
+    <div id="resetPanel" class="modal-panel opacity-0 translate-y-6 relative z-10 w-full max-w-md bg-white border border-borderSubtle rounded-3xl p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold">Նոր գաղտնաբառ</h2>
-        <button id="closeResetBtn" type="button" class="text-sm">✕</button>
+        <h2 class="text-xl font-bold text-charcoal">Նոր գաղտնաբառ</h2>
+        <button id="closeResetBtn" type="button" class="text-gray-400 text-lg">✕</button>
       </div>
-      <div id="resetError" class="hidden p-3 rounded-xl border border-red-200 bg-red-50 text-red-600 text-xs"></div>
+      <div id="resetError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs"></div>
       <form id="resetPasswordForm" class="space-y-3">
-        <input id="newPasswordInput" type="password" placeholder="Նոր գաղտնաբառ" class="w-full px-3 py-2 rounded-xl border text-sm" />
-        <input id="confirmPasswordInput" type="password" placeholder="Կրկնել գաղտնաբառը" class="w-full px-3 py-2 rounded-xl border text-sm" />
-        <button id="resetSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-gray-900 text-white text-xs font-semibold">Պահպանել</button>
+        <input id="newPasswordInput" type="password" placeholder="Նոր գաղտնաբառ" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm" />
+        <input id="confirmPasswordInput" type="password" placeholder="Կրկնել գաղտնաբառը" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm" />
+        <button id="resetSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-charcoal text-white text-sm font-semibold">Պահպանել</button>
       </form>
     </div>
   </div>
 
   <!-- Checkout Modal -->
   <div id="checkoutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div id="checkoutBackdrop" class="modal-backdrop opacity-0 fixed inset-0 bg-black/50"></div>
-    <div id="checkoutPanel" class="modal-panel opacity-0 translate-y-6 relative z-10 w-full max-w-md rounded-2xl border bg-white p-6 space-y-4">
+    <div id="checkoutBackdrop" class="modal-backdrop opacity-0 fixed inset-0 bg-black/60"></div>
+    <div id="checkoutPanel" class="modal-panel opacity-0 translate-y-6 relative z-10 w-full max-w-md bg-white border border-borderSubtle rounded-3xl p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold">Փաթեթի հայտ</h2>
-        <button id="closeCheckoutBtn" type="button" class="text-sm">✕</button>
+        <h2 class="text-xl font-bold text-charcoal">Փաթեթի հայտ — <span id="checkoutPriceText">12,900 ֏</span></h2>
+        <button id="closeCheckoutBtn" type="button" class="text-gray-400 text-lg">✕</button>
       </div>
-      <div id="checkoutError" class="hidden p-3 rounded-xl border border-red-200 bg-red-50 text-red-600 text-xs"></div>
-      <div id="checkoutProcessingView" class="hidden py-6 text-center text-sm font-semibold">Գրանցվում է...</div>
-      <form id="checkoutFormView" class="space-y-3">
-        <div id="checkoutForm" class="space-y-3">
-          <div class="flex justify-between text-xs font-semibold">
-            <span>Արժեքը՝</span>
-            <span id="checkoutPriceText">12,900 ֏</span>
-          </div>
-          <input id="buyerName" type="text" placeholder="Անուն Ազգանուն" class="w-full px-3 py-2 rounded-xl border text-sm" />
-          <input id="buyerEmail" type="email" placeholder="Էլ․ հասցե" class="w-full px-3 py-2 rounded-xl border text-sm" />
-          <button id="payBtnText" type="submit" class="w-full py-2.5 rounded-xl bg-gray-900 text-white text-xs font-semibold">Գրանցել հայտը (12,900 ֏)</button>
-        </div>
-      </form>
+      <div id="checkoutError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs"></div>
+      <div id="checkoutFormView">
+        <form id="checkoutForm" class="space-y-3">
+          <input id="buyerName" type="text" placeholder="Անուն Ազգանուն" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm" />
+          <input id="buyerEmail" type="email" placeholder="Էլ․ հասցե" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm" />
+          <button type="submit" class="w-full py-3 rounded-xl bg-charcoal text-white text-sm font-semibold">
+            <span id="payBtnText">Գրանցել հայտը (12,900 ֏)</span>
+          </button>
+        </form>
+      </div>
+      <div id="checkoutProcessingView" class="hidden py-6 text-center text-sm text-gray-600">Գրանցվում է հայտը...</div>
     </div>
   </div>
 
-  <!-- Module Detail Modal -->
+  <!-- Detail Modal -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div id="modalBackdrop" class="modal-backdrop opacity-0 fixed inset-0 bg-black/50"></div>
-    <div id="modalPanel" class="modal-panel opacity-0 translate-y-6 relative z-10 w-full max-w-xl rounded-2xl border bg-white p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+    <div id="modalBackdrop" class="modal-backdrop opacity-0 fixed inset-0 bg-black/60"></div>
+    <div id="modalPanel" class="modal-panel opacity-0 translate-y-6 relative z-10 w-full max-w-xl bg-white border border-borderSubtle rounded-3xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span id="modalBadge" class="text-xs font-semibold text-amber-700"></span>
-          <h2 id="modalTitle" class="text-xl font-bold"></h2>
+          <span id="modalBadge" class="px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-xs font-semibold"></span>
+          <h2 id="modalTitle" class="text-xl font-bold text-charcoal mt-1"></h2>
         </div>
-        <button id="closeModalBtn" type="button" class="text-sm">✕</button>
+        <button id="closeModalBtn" type="button" class="text-gray-400 text-lg">✕</button>
       </div>
-      <p id="modalDescription" class="text-sm text-gray-700"></p>
+      <p id="modalDescription" class="text-sm text-gray-600"></p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-        <div class="p-3 rounded-xl border"><div class="font-bold mb-1">Կիրառություն</div><div id="modalUseCase"></div></div>
-        <div class="p-3 rounded-xl border"><div class="font-bold mb-1">Գործիքներ</div><div id="modalToolsLogic"></div></div>
+        <div class="p-3 rounded-xl bg-bgMain border border-borderSubtle"><strong class="block text-charcoal mb-1">Կիրառում</strong><span id="modalUseCase"></span></div>
+        <div class="p-3 rounded-xl bg-bgMain border border-borderSubtle"><strong class="block text-charcoal mb-1">Գործիքներ</strong><span id="modalToolsLogic"></span></div>
       </div>
       <div id="promptVarsBox" class="hidden space-y-2">
-        <div class="text-xs font-bold">Փոփոխականներ</div>
+        <div class="text-xs font-semibold text-goldDark">Լրացրու փոփոխականները</div>
         <div id="promptVarsInputs" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
       </div>
-      <pre id="modalPrompt" class="p-3.5 rounded-xl border text-xs whitespace-pre-wrap"></pre>
+      <pre id="modalPrompt" class="p-4 rounded-2xl bg-bgMain border border-borderSubtle text-xs sm:text-sm whitespace-pre-wrap"></pre>
       <ul id="modalChecklist" class="space-y-1.5"></ul>
-      <button id="copyPromptBtn" type="button" class="w-full py-2.5 rounded-xl bg-gray-900 text-white text-xs font-semibold">Պատճենել Prompt-ը</button>
+      <button id="copyPromptBtn" type="button" class="w-full py-3 rounded-xl bg-charcoal text-white text-sm font-semibold">Պատճենել Prompt-ը</button>
     </div>
   </div>
-
-  <script src="./app.js"></script>
 </body>
 </html>
