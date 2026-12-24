@@ -9,40 +9,40 @@
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2023'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23C8A96B' font-family='sans-serif' font-size='26' font-weight='700'%3EAI%3C/text%3E%3C/svg%3E"
   />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./app.js" defer></script>
 </head>
-<body data-page="payment" class="min-h-screen flex items-center justify-center p-4">
-  <div class="w-full max-w-lg rounded-2xl border bg-white p-6 space-y-5 shadow-sm">
+<body data-page="payment" class="bg-bgMain text-charcoal min-h-screen flex items-center justify-center p-4">
+  <main class="w-full max-w-lg bg-white border border-borderSubtle rounded-3xl p-6 sm:p-8 space-y-5 shadow-sm">
     <div>
       <span id="topBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold border border-amber-200 mb-2">
-        Սպասվում է հաստատմանը
+        Սպասվում է Հաստատմանը
       </span>
-      <h1 class="text-xl font-bold">Վճարման տվյալներ</h1>
-      <p id="pageIntroText" class="text-xs sm:text-sm text-gray-600 mt-1">
-        Կատարիր փոխանցումը և ուղարկիր հաստատման նամակը։
+      <h1 class="text-2xl font-extrabold text-charcoal">Վճարման տվյալներ</h1>
+      <p id="pageIntroText" class="text-sm text-gray-600 mt-1">
+        Կատարիր փոխանցումը և ուղարկիր հաստատման նամակը՝ մուտքի ստուգման համար։
       </p>
     </div>
 
-    <div id="transferDetailsSection" class="rounded-xl border p-4 space-y-2 text-xs sm:text-sm">
-      <div class="flex justify-between gap-2"><span class="text-gray-500">Եղանակ</span><span id="pMethod" class="font-semibold text-right"></span></div>
-      <div class="flex justify-between gap-2"><span class="text-gray-500">Ստացող</span><span id="pDest" class="font-semibold text-right"></span></div>
-      <div class="flex justify-between gap-2"><span class="text-gray-500">Գումար</span><span id="pAmount" class="font-semibold text-right"></span></div>
-      <div class="flex justify-between gap-2"><span class="text-gray-500">Հաշիվ</span><span id="pEmail" class="font-semibold text-right"></span></div>
-      <div class="flex justify-between gap-2"><span class="text-gray-500">Մեկնաբանություն</span><span id="pNote" class="font-semibold text-right"></span></div>
-      <div class="flex justify-between gap-2"><span class="text-gray-500">Կարգավիճակ</span><span id="pStatus" class="font-semibold text-amber-800 text-right"></span></div>
+    <div id="transferDetailsSection" class="rounded-2xl bg-bgMain border border-borderSubtle p-4 space-y-2.5 text-sm">
+      <div class="flex justify-between gap-4"><span class="text-gray-500">Եղանակ</span><span id="pMethod" class="font-semibold text-right"></span></div>
+      <div class="flex justify-between gap-4"><span class="text-gray-500">Հասցեատեր / Հաշիվ</span><span id="pDest" class="font-semibold text-right"></span></div>
+      <div class="flex justify-between gap-4"><span class="text-gray-500">Գումար</span><span id="pAmount" class="font-semibold text-right"></span></div>
+      <div class="flex justify-between gap-4"><span class="text-gray-500">Հաշիվ</span><span id="pEmail" class="font-semibold text-right"></span></div>
+      <div class="flex justify-between gap-4"><span class="text-gray-500">Մեկնաբանություն</span><span id="pNote" class="font-semibold text-right"></span></div>
+      <div class="flex justify-between gap-4"><span class="text-gray-500">Կարգավիճակ</span><span id="pStatus" class="font-semibold text-amber-700 text-right"></span></div>
     </div>
 
     <p id="copyStatus" class="text-xs text-gray-500 min-h-[1.25rem]"></p>
 
     <div id="actionButtonsRow" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <button id="copyDestBtn" type="button" class="px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold">Պատճենել տվյալները</button>
-      <button id="copyTextBtn" type="button" class="px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold">Պատճենել տեքստը</button>
-      <button id="sendGmailBtn" type="button" class="sm:col-span-2 px-4 py-3 rounded-xl bg-gray-900 text-white text-xs sm:text-sm font-semibold">Ուղարկել Gmail-ով</button>
-      <a id="backToGuideBtn" href="./index.html#/modules" class="sm:col-span-2 text-center px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold">Վերադառնալ ուղեցույցին</a>
+      <button id="copyDestBtn" type="button" class="px-4 py-3 rounded-xl border border-borderSubtle text-sm font-semibold hover:bg-bgMain">Պատճենել տվյալները</button>
+      <button id="copyTextBtn" type="button" class="px-4 py-3 rounded-xl border border-borderSubtle text-sm font-semibold hover:bg-bgMain">Պատճենել նամակը</button>
+      <button id="sendGmailBtn" type="button" class="sm:col-span-2 px-4 py-3 rounded-xl bg-charcoal text-white text-sm font-semibold hover:bg-black">Ուղարկել Gmail-ով</button>
+      <a id="backToGuideBtn" href="./index.html#/modules" class="sm:col-span-2 text-center px-4 py-3 rounded-xl bg-goldSoft text-goldDark text-sm font-semibold">Վերադառնալ ուղեցույցին</a>
     </div>
-  </div>
-
-  <script src="./app.js"></script>
+  </main>
 </body>
 </html>
