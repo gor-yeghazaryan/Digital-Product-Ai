@@ -25,9 +25,6 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     }
 });
 
-/* ============================================================================
-   PAYMENT PAGE LOGIC (payment.html)
-   ============================================================================ */
 function initPaymentPage() {
     const SUPPORT_EMAIL = 'support@ai360-guide.am';
     const FIVE_MINUTES_MS = 5 * 60 * 1000;
@@ -105,20 +102,13 @@ function initPaymentPage() {
         if (isApproved) return;
         if (timerInterval) clearInterval(timerInterval);
         const tick = () => {
-            if (isApproved) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-                return;
-            }
+            if (isApproved) { clearInterval(timerInterval); timerInterval = null; return; }
             const remaining = deadline - Date.now();
             if (remaining <= 0) {
                 clearInterval(timerInterval);
                 timerInterval = null;
                 if (pStatus) pStatus.textContent = STATUS_LABEL;
-                if (statusEl) {
-                    statusEl.className = 'text-xs text-amber-800 font-medium min-h-[1.25rem]';
-                    statusEl.textContent = '5 րոպեն ավարտվեց։ Եթե վճարումը դեռ չի հաստատվել, սպասիր քարտին մուտքի ստուգմանը։';
-                }
+                if (statusEl) statusEl.textContent = '5 րոպեն ավարտվեց։';
                 return;
             }
             if (pStatus) pStatus.textContent = `${STATUS_LABEL} • ${formatRemaining(remaining)}`;
@@ -131,62 +121,20 @@ function initPaymentPage() {
         isApproved = true;
         if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
         if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
-        try {
-            sessionStorage.removeItem(deadlineKey);
-            sessionStorage.removeItem(awaitingSendKey);
-        } catch (_) {}
-
+        try { sessionStorage.removeItem(deadlineKey); sessionStorage.removeItem(awaitingSendKey); } catch (_) {}
         if (recordAmount && document.getElementById('pAmount')) document.getElementById('pAmount').textContent = recordAmount;
-
-        if (pStatus) {
-            pStatus.textContent = 'Արդեն գնված է (paid)';
-            pStatus.className = 'font-semibold text-emerald-700 text-right';
-        }
-        if (topBadge) {
-            topBadge.textContent = 'Արդեն գնված է • Հաստատված';
-            topBadge.className = 'inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200 mb-2';
-        }
-        if (introText) introText.textContent = 'Այս հաշվով AI 360° փաթեթն արդեն գնված և հաստատված է։ Կրկնակի վճարում կամ հաստատում ուղարկելու կարիք չկա։';
-
+        if (pStatus) { pStatus.textContent = 'Արդեն գնված է (paid)'; pStatus.className = 'font-semibold text-emerald-700 text-right'; }
+        if (topBadge) { topBadge.textContent = 'Արդեն գնված է • Հաստատված'; topBadge.className = 'inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200 mb-2'; }
+        if (introText) introText.textContent = 'Այս հաշվով AI 360° փաթեթն արդեն գնված և հաստատված է։';
         transferSection?.classList.add('hidden');
-        [copyDestBtn, sendGmailBtn, copyTextBtn].forEach((btn) => {
-            if (!btn) return;
-            btn.disabled = true;
-            btn.setAttribute('aria-disabled', 'true');
-            btn.classList.add('hidden');
-        });
-
+        [copyDestBtn, sendGmailBtn, copyTextBtn].forEach((btn) => { if (btn) { btn.disabled = true; btn.classList.add('hidden'); } });
         if (actionsRow) actionsRow.className = 'grid grid-cols-1 gap-3';
-        if (backBtn) {
-            backBtn.href = './index.html#/modules';
-            backBtn.textContent = 'Վերադառնալ ուղեցույցին ✓';
-            backBtn.className = 'text-center px-4 py-3 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 transition-colors';
-        }
-        if (statusEl) {
-            statusEl.className = 'text-xs text-emerald-700 font-semibold min-h-[1.25rem]';
-            statusEl.textContent = 'Փաթեթն արդեն գնված է։ Բոլոր 16 մոդուլները բաց են։';
-        }
-    }
-
-    function beginSentTimerIfNeeded() {
-        if (isApproved) return;
-        try {
-            if (sessionStorage.getItem(awaitingSendKey) !== '1') return;
-            sessionStorage.removeItem(awaitingSendKey);
-            const existing = Number(sessionStorage.getItem(deadlineKey) || '0');
-            const deadline = existing > Date.now() ? existing : Date.now() + FIVE_MINUTES_MS;
-            sessionStorage.setItem(deadlineKey, String(deadline));
-            startCountdownFrom(deadline);
-            if (statusEl) {
-                statusEl.className = 'text-xs text-amber-800 font-medium min-h-[1.25rem]';
-                statusEl.textContent = 'Հաստատումը համարվեց ուղարկված՝ սկսվեց 5 րոպեանոց հետհաշվարկը։';
-            }
-        } catch (_) {}
+        if (backBtn) { backBtn.href = './index.html#/modules'; backBtn.textContent = 'Վերադառնալ ուղեցույցին ✓'; backBtn.className = 'text-center px-4 py-3 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 transition-colors'; }
+        if (statusEl) statusEl.textContent = 'Փաթեթն արդեն գնված է։ Բոլոր 16 մոդուլները բաց են։';
     }
 
     async function pollPurchaseStatus() {
-        if (isApproved) return;
-        if (!userId && (!email || email === '—')) return;
+        if (isApproved || (!userId && (!email || email === '—'))) return;
         let query = sb.from('purchases').select('status, amount').eq('status', 'paid').order('created_at', { ascending: false }).limit(1);
         query = userId ? query.eq('user_id', userId) : query.eq('email', email);
         const { data, error } = await query;
@@ -211,45 +159,15 @@ function initPaymentPage() {
     }
 
     if (pStatus) pStatus.textContent = STATUS_LABEL;
-    try {
-        const existingDeadline = Number(sessionStorage.getItem(deadlineKey) || '0');
-        if (existingDeadline > Date.now()) startCountdownFrom(existingDeadline);
-    } catch (_) {}
-
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
-            applySavedThemeToDocument();
-            beginSentTimerIfNeeded();
-            pollPurchaseStatus();
-        }
-    });
-    window.addEventListener('focus', () => { applySavedThemeToDocument(); beginSentTimerIfNeeded(); pollPurchaseStatus(); });
-    window.addEventListener('storage', (e) => { if (e.key === STORAGE_THEME_KEY) applySavedThemeToDocument(); });
-
     copyDestBtn?.addEventListener('click', async () => {
         if (isApproved) return;
-        try {
-            await navigator.clipboard.writeText(`${dest} | ${note}`);
-            if (statusEl) {
-                statusEl.className = 'text-xs text-emerald-700 font-medium min-h-[1.25rem]';
-                statusEl.textContent = 'Փոխանցման տվյալներն ու մեկնաբանությունը պատճենվեցին։';
-            }
-        } catch (_) {
-            if (statusEl) statusEl.textContent = 'Չհաջողվեց պատճենել՝ պատճենիր ձեռքով։';
-        }
+        try { await navigator.clipboard.writeText(`${dest} | ${note}`); if (statusEl) statusEl.textContent = 'Պատճենվեց։'; } catch (_) {}
     });
-
     sendGmailBtn?.addEventListener('click', async () => {
         if (isApproved) return;
         try { await navigator.clipboard.writeText(getConfirmationBody()); sessionStorage.setItem(awaitingSendKey, '1'); } catch (_) {}
         window.open(getGmailUrl(), '_blank', 'noopener');
-        if (pStatus) pStatus.textContent = STATUS_LABEL;
-        if (statusEl) {
-            statusEl.className = 'text-xs text-amber-800 font-medium min-h-[1.25rem]';
-            statusEl.textContent = 'Gmail-ը բացվեց։ Նամակը ուղարկելուց հետո վերադարձիր այս էջ։';
-        }
     });
-
     copyTextBtn?.addEventListener('click', async () => {
         if (isApproved) return;
         try {
@@ -257,22 +175,13 @@ function initPaymentPage() {
             const deadline = Date.now() + FIVE_MINUTES_MS;
             sessionStorage.setItem(deadlineKey, String(deadline));
             startCountdownFrom(deadline);
-            if (statusEl) {
-                statusEl.className = 'text-xs text-emerald-700 font-medium min-h-[1.25rem]';
-                statusEl.textContent = 'Տեքստը պատճենվեց, և 5 րոպեանոց հետհաշվարկը սկսվեց։';
-            }
-        } catch (_) {
-            if (statusEl) statusEl.textContent = 'Չհաջողվեց պատճենել։';
-        }
+        } catch (_) {}
     });
 
     initSessionAndCheckPaid();
     pollTimer = setInterval(pollPurchaseStatus, 5000);
 }
 
-/* ============================================================================
-   GUIDE APP LOGIC (index.html)
-   ============================================================================ */
 if (IS_PAYMENT_PAGE) {
     initPaymentPage();
 } else {
@@ -406,15 +315,17 @@ if (IS_PAYMENT_PAGE) {
     }
 
     function syncTabCounts() {
-        const setCount = (id, value) => {
-            const el = document.getElementById(id);
-            if (el) el.textContent = String(value);
+        const counts = {
+            modulesTabCount: DIRECTIONS.length,
+            promptsTabCount: getAllPrompts().length,
+            toolsTabCount: AI_TOOLS.length,
+            glossaryTabCount: AI_GLOSSARY.length,
+            faqTabCount: AI_FAQ.length
         };
-        setCount('modulesTabCount', DIRECTIONS.length);
-        setCount('promptsTabCount', getAllPrompts().length);
-        setCount('toolsTabCount', AI_TOOLS.length);
-        setCount('glossaryTabCount', AI_GLOSSARY.length);
-        setCount('faqTabCount', AI_FAQ.length);
+        Object.entries(counts).forEach(([id, val]) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = String(val);
+        });
     }
 
     function showToast(msg) {
