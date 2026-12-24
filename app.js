@@ -686,7 +686,7 @@ if (IS_PAYMENT_PAGE) {
         const list = AI_GLOSSARY.filter(g => (activeGlossaryCat === 'Բոլորը' || g.category === activeGlossaryCat) && (!q || g.term.toLowerCase().includes(q) || g.definition.toLowerCase().includes(q) || g.example.toLowerCase().includes(q)));
         document.getElementById('glossaryEmptyState')?.classList.toggle('hidden', list.length > 0);
         const grid = document.getElementById('glossaryGrid');
-        if (grid) grid.innerHTML = list.map(g => `<article class="bg-cardBg border border-borderSubtle rounded-2xl p-5 space-y-2"><div class="flex items-center justify-between gap-2"><span class="px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-[11px] font-semibold">${g.category}</span><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold">Անվճար</span></div><h3 class="text-base font-bold text-charcoal">${g.term}</h3><p class="text-xs sm:text-sm text-gray-700">${g.definition}</p><p class="text-xs text-gray-500">Օրինակ՝ ${g.example}</p></article>`).join('');
+        if (grid) grid.innerHTML = list.map(g => `<article class="bg-cardBg border border-borderSubtle rounded-2xl p-5 space-y-2"><div class="flex items-center justify-between gap-2"><span class="px-2.5 py-0.5 rounded-full bg-goldSoft text-goldDark text-[11px] font-semibold">${g.category}</span><span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold">Անվճար</span></div><h3 class="text-base font-bold text-charcoal">${g.term}</h3><p class="text-xs sm:text-sm text-gray-700">${g.definition}</p><p class="text-xs text-gray-500">Օրինակ՝ ${g.example}</p></article>`).join('');
     }
 
     function renderFaq() {
@@ -1041,12 +1041,41 @@ if (IS_PAYMENT_PAGE) {
     document.getElementById('faqSearchInput')?.addEventListener('input', (e) => { faqSearchQuery = e.target.value; renderFaq(); });
     document.getElementById('resetModulesBtn')?.addEventListener('click', () => { activeModuleCat = 'Բոլորը'; searchQuery = ''; document.getElementById('searchInput').value = ''; syncSearchClear(); initFilters(); renderCards(); });
 
+    function normalizeSectionSearchAndFilters() {
+        const sections = [
+            { searchId: 'searchInput', filterId: 'filterContainer' },
+            { searchId: 'promptsSearchInput', filterId: 'promptsFilterContainer' },
+            { searchId: 'toolsSearchInput', filterId: 'toolsFilterContainer' },
+            { searchId: 'glossarySearchInput', filterId: 'glossaryFilterContainer' },
+            { searchId: 'faqSearchInput', filterId: 'faqFilterContainer' }
+        ];
+
+        sections.forEach(({ searchId, filterId }) => {
+            const input = document.getElementById(searchId);
+            const filterEl = document.getElementById(filterId);
+            if (!input || !filterEl) return;
+
+            const searchWrapper = input.closest('[class*="relative"], [class*="flex"], form, div') || input.parentElement;
+            const parent = searchWrapper?.parentElement;
+            if (!parent) return;
+
+            if (filterEl.parentElement !== parent || filterEl.previousElementSibling !== searchWrapper) {
+                searchWrapper.insertAdjacentElement('afterend', filterEl);
+            }
+
+            parent.classList.add('ai360-toolbar-stack');
+            searchWrapper.classList.add('ai360-search-row');
+            filterEl.classList.add('ai360-filter-row');
+        });
+    }
+
     function initFilters() {
         renderChips('filterContainer', MODULE_CATEGORIES, activeModuleCat, (c) => { activeModuleCat = c; initFilters(); renderCards(); });
         renderChips('promptsFilterContainer', ['Բոլորը', 'Սիրելիներ', ...MODULE_CATEGORIES.slice(1)], activePromptCat, (c) => { activePromptCat = c; initFilters(); renderPrompts(); });
         renderChips('toolsFilterContainer', TOOL_CATEGORIES, activeToolCat, (c) => { activeToolCat = c; initFilters(); renderTools(); });
         renderChips('glossaryFilterContainer', GLOSSARY_CATEGORIES, activeGlossaryCat, (c) => { activeGlossaryCat = c; initFilters(); renderGlossary(); });
         renderChips('faqFilterContainer', FAQ_CATEGORIES, activeFaqCat, (c) => { activeFaqCat = c; initFilters(); renderFaq(); });
+        normalizeSectionSearchAndFilters();
     }
 
     const promptsCountEl = document.getElementById('promptsTabCount');
