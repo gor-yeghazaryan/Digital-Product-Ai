@@ -238,6 +238,35 @@ html.dark-theme #unlockedBanner {
     border-color: rgba(52, 211, 153, 0.5) !important;
     color: #ECFDF5 !important;
 }
+/* ================= ACCOUNT MODAL DARK MODE CONTRAST ================= */
+html.dark-theme #authModal .modal-panel,
+html.dark-theme #authModal .modal-panel h2,
+html.dark-theme #authModal .modal-panel #profileNameText,
+html.dark-theme #authModal .modal-panel #profileEmailText,
+html.dark-theme #authModal .modal-panel #profileProviderText,
+html.dark-theme #authModal .modal-panel #purchasesHistoryList,
+html.dark-theme #authModal .modal-panel #purchasesHistoryList > div,
+html.dark-theme #authModal .modal-panel button:not(.bg-charcoal) {
+    color: #F9FAFB !important;
+}
+
+html.dark-theme #authModal .modal-panel #profileEmailText,
+html.dark-theme #authModal .modal-panel #profileProviderText,
+html.dark-theme #authModal .modal-panel .text-gray-500,
+html.dark-theme #authModal .modal-panel .text-gray-600 {
+    color: #E5E7EB !important;
+}
+
+html.dark-theme #authModal .modal-panel #accountProfileView > div:first-child,
+html.dark-theme #authModal .modal-panel #purchasesHistoryList > div {
+    background-color: #15171B !important;
+    border-color: #2D3139 !important;
+}
+
+html.dark-theme #authModal .modal-panel #profilePurchaseStatus {
+    color: #6EE7B7 !important;
+}
+
 
 html.dark-theme #unlockedBanner span,
 html.dark-theme #unlockedBanner button {
