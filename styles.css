@@ -290,15 +290,17 @@ html.dark-theme #glossaryGrid article p,
 html.dark-theme #faqList details,
 html.dark-theme #faqList details summary,
 html.dark-theme #faqList details p,
-html.dark-theme #checkoutPanel h2 span {
+html.dark-theme #checkoutPanel h2,  
+html.dark-theme #checkoutPanel span{
     color: #F9FAFB !important;
 }
 
 html.dark-theme #promptsGrid article p,
 html.dark-theme #toolsGrid article p,
 html.dark-theme #glossaryGrid article p.text-gray-500,
-html.dark-theme #faqList details p 
-html.dark-theme #checkoutPanel h2 span {
+html.dark-theme #faqList details p ,
+html.dark-theme #checkoutPanel h2,  
+html.dark-theme #checkoutPanel span {
     color: #E5E7EB !important;
 }
 
