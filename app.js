@@ -6,7 +6,7 @@ const STORAGE_THEME_KEY = 'aicompass_theme';
 const STORAGE_FAVORITES_KEY = 'aicompass_favorite_prompts';
 const IS_PAYMENT_PAGE = document.body?.dataset?.page === 'payment' || Boolean(document.getElementById('actionButtonsRow'));
 const SUBSCRIBED_LABEL = 'Բաժանորդագրված (անսահմանափակ)';
-const PAYMENT_CARD_HOLDER = 'ԳՈՌ Եղիազարյան';
+const PAYMENT_CARD_HOLDER = 'ԳՈՌ ԵՂԻԱԶԱՐՅԱՆ';
 const PAYMENT_CARD_NUMBER = '4355 0539 2415 7730';
 const PAYMENT_DESTINATION = `${PAYMENT_CARD_HOLDER} • ${PAYMENT_CARD_NUMBER}`;
 
@@ -69,7 +69,10 @@ function initPaymentPage() {
     const copyTextBtn = document.getElementById('copyTextBtn');
 
     if (document.getElementById('pMethod')) document.getElementById('pMethod').textContent = method;
-    if (document.getElementById('pDest')) document.getElementById('pDest').textContent = dest;
+    const pDestEl = document.getElementById('pDest');
+    if (pDestEl) {
+        pDestEl.innerHTML = `${PAYMENT_CARD_HOLDER}<br><span class="whitespace-nowrap tracking-wide">${PAYMENT_CARD_NUMBER}</span>`;
+    }
     if (document.getElementById('pAmount')) document.getElementById('pAmount').textContent = amount;
 
     function renderEmailAndNote(currentEmail) {
