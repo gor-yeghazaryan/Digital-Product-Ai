@@ -312,7 +312,7 @@ html.dark-theme #unlockedBanner button {
     color: #F9FAFB !important;
 }
 html.dark-theme #priceMainDisplay,
-html.dark-theme #logo_link {
+html.dark-theme #logo_link a{
     color: #E5E7EB !important;
 }
  
