@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 360° — Թվային ուղեցույց</title>
+  <title>aicompass — Թվային ուղեցույց</title>
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2023'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23C8A96B' font-family='sans-serif' font-size='26' font-weight='700'%3EAI%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2023'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23C8A96B' font-family='sans-serif' font-size='26' font-weight='700'%3EAC%3C/text%3E%3C/svg%3E"
   />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -33,13 +33,13 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./app.js" defer></script>
 </head>
-<body data-page="guide" class="bg-bgMain text-charcoal min-h-screen flex flex-col">
+<body data-page="guide" data-brand="aicompass" class="bg-bgMain text-charcoal min-h-screen flex flex-col">
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
 
   <div id="guideShell" class="flex-1 flex flex-col">
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-borderSubtle">
       <div id="logo_link" class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <a href="#/modules"  data-home-link class="font-bold text-lg tracking-tight text-charcoal">AI 360°</a>
+        <a href="#/modules" data-home-link class="font-bold text-lg tracking-tight text-charcoal">aicompass</a>
 
         <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
           <span id="statusText" class="px-3 py-1.5 rounded-xl bg-gray-100 text-gray-700 font-medium">Նախադիտում</span>
@@ -66,7 +66,7 @@
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-8">
       <section class="bg-white border border-borderSubtle rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
-          <h1 class="text-2xl sm:text-4xl font-extrabold text-charcoal">AI 360° գործնական ուղեցույց</h1>
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-charcoal">aicompass գործնական ուղեցույց</h1>
           <p id="unlockedOwnerText" class="text-sm sm:text-base text-gray-600">16 մոդուլ, 24 prompt, 13 AI գործիք և 36 տերմինանոց բառարան։</p>
         </div>
 
@@ -86,7 +86,7 @@
         </div>
       </section>
 
-      <div role="tablist" class="ai360-tablist bg-white border border-borderSubtle rounded-2xl p-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <div role="tablist" class="aicompass-tablist bg-white border border-borderSubtle rounded-2xl p-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
         <button id="tabModulesBtn" type="button" class="main-tab-btn is-active inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
           <span>Մոդուլներ</span><span id="modulesTabCount" class="tab-count px-2 py-0.5 rounded-full text-[11px]">16</span>
         </button>
@@ -158,6 +158,7 @@
 
     <footer class="bg-white border-t border-borderSubtle py-6 text-xs text-gray-500">
       <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-between gap-4">
+        <span>aicompass · ԳՈՌ Եղիազարյան · support@aicompass.am</span>
         <div class="flex flex-wrap gap-4">
           <a href="#/terms" data-legal-doc="terms" class="hover:text-charcoal">Պայմաններ</a>
           <a href="#/refund" data-legal-doc="refund" class="hover:text-charcoal">Վերադարձ</a>
@@ -221,6 +222,7 @@
           <div id="profileProviderText" class="text-gray-500"></div>
           <div id="profilePurchaseStatus" class="font-semibold text-emerald-700 pt-1"></div>
         </div>
+        <div id="purchasesHistoryList" class="space-y-2"></div>
         <button id="profileLogoutBtn" type="button" class="w-full py-2.5 rounded-xl border border-borderSubtle text-xs font-semibold">Դուրս գալ հաշվից</button>
       </div>
     </div>
