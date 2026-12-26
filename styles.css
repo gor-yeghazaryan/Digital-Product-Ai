@@ -311,3 +311,42 @@ html.dark-theme #priceMainDisplay,
 html.dark-theme #logo_link a {
     color: #E5E7EB !important;
 }
+
+/* ================= PAYMENT PAGE: #sendGmailBtn & #pDest ================= */
+#actionButtonsRow #sendGmailBtn,
+#sendGmailBtn.payment-action-btn {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background-color: #FFFFFF !important;
+    color: #1F2023 !important;
+    border: 1px solid #E5E7EB !important;
+}
+
+#actionButtonsRow #sendGmailBtn:hover,
+#sendGmailBtn.payment-action-btn:hover {
+    background-color: #F5EFE2 !important;
+    border-color: #C8A96B !important;
+    color: #1F2023 !important;
+}
+
+html.dark-theme #actionButtonsRow #sendGmailBtn,
+html.dark-theme #sendGmailBtn.payment-action-btn {
+    background-color: #1B1D22 !important;
+    color: #F3F4F6 !important;
+    border-color: #2D3139 !important;
+}
+
+html.dark-theme #actionButtonsRow #sendGmailBtn:hover,
+html.dark-theme #sendGmailBtn.payment-action-btn:hover {
+    background-color: #232730 !important;
+    border-color: #C8A96B !important;
+    color: #FFFFFF !important;
+}
+
+#pDest,
+#pDest span {
+    white-space: nowrap !important;
+}
