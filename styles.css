@@ -311,5 +311,7 @@ html.dark-theme #unlockedBanner span,
 html.dark-theme #unlockedBanner button {
     color: #F9FAFB !important;
 }
-html.dark-theme #priceMainDisplay{}
- color: #E5E7EB !important;
+html.dark-theme #priceMainDisplay{
+    color: #E5E7EB !important;
+}
+ 
