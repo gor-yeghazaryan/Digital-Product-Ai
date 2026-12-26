@@ -91,6 +91,8 @@ body {
     border: 1px solid rgba(200, 169, 107, 0.7);
 }
 
+/* Tablist & Toolbar (aicompass + ai360 compatibility) */
+.aicompass-tablist,
 .ai360-tablist {
     background-color: #FFFFFF;
     border-color: #E5E7EB;
@@ -123,6 +125,7 @@ body {
     color: #F5EFE2;
 }
 
+.aicompass-toolbar-stack,
 .ai360-toolbar-stack {
     display: flex;
     flex-direction: column;
@@ -131,11 +134,13 @@ body {
     min-width: 0;
 }
 
+.aicompass-search-row,
 .ai360-search-row {
     width: 100%;
     min-width: 0;
 }
 
+.aicompass-filter-row,
 .ai360-filter-row {
     display: flex;
     flex-wrap: wrap;
@@ -145,6 +150,7 @@ body {
     min-width: 0;
 }
 
+.aicompass-filter-row > button,
 .ai360-filter-row > button {
     flex: 0 0 auto;
 }
@@ -166,6 +172,7 @@ html.dark-theme footer {
     border-color: #2B2F38 !important;
 }
 
+html.dark-theme .aicompass-tablist,
 html.dark-theme .ai360-tablist {
     background-color: #181A1F !important;
     border-color: #2B2F38 !important;
@@ -224,7 +231,7 @@ html.dark-theme .locked-overlay {
     background: linear-gradient(180deg, rgba(18, 19, 22, 0.45) 0%, rgba(10, 11, 14, 0.78) 100%) !important;
 }
 
-/* ================= ONLY HERO TITLE & SUBTITLE IN DARK THEME ================= */
+/* ================= HERO & BANNER IN DARK THEME ================= */
 html.dark-theme #guideShell > main > section:first-child h1 {
     color: #F9FAFB !important;
 }
@@ -238,6 +245,7 @@ html.dark-theme #unlockedBanner {
     border-color: rgba(52, 211, 153, 0.5) !important;
     color: #ECFDF5 !important;
 }
+
 /* ================= ACCOUNT MODAL DARK MODE CONTRAST ================= */
 html.dark-theme #authModal .modal-panel,
 html.dark-theme #authModal .modal-panel h2,
@@ -267,17 +275,10 @@ html.dark-theme #authModal .modal-panel #profilePurchaseStatus {
     color: #6EE7B7 !important;
 }
 
-/* ================= cardsGrid .module-card DARK MODE TEXT ================= */
+/* ================= CARDS, GRIDS, FAQ & CHECKOUT DARK MODE ================= */
 html.dark-theme #cardsGrid .module-card,
 html.dark-theme #cardsGrid .module-card h3,
-html.dark-theme #cardsGrid .module-card p {
-    color: #F9FAFB !important;
-}
-
-html.dark-theme #cardsGrid .module-card p.text-gray-600 {
-    color: #E5E7EB !important;
-}
-/* ================= GRIDS & FAQ DARK MODE TEXT CONTRAST ================= */
+html.dark-theme #cardsGrid .module-card p,
 html.dark-theme #promptsGrid article,
 html.dark-theme #promptsGrid article h3,
 html.dark-theme #promptsGrid article p,
@@ -290,29 +291,23 @@ html.dark-theme #glossaryGrid article p,
 html.dark-theme #faqList details,
 html.dark-theme #faqList details summary,
 html.dark-theme #faqList details p,
-html.dark-theme #checkoutPanel h2,  
-html.dark-theme #checkoutPanel span{
+html.dark-theme #checkoutPanel h2,
+html.dark-theme #checkoutPanel span {
     color: #F9FAFB !important;
 }
 
+html.dark-theme #cardsGrid .module-card p.text-gray-600,
 html.dark-theme #promptsGrid article p,
 html.dark-theme #toolsGrid article p,
 html.dark-theme #glossaryGrid article p.text-gray-500,
-html.dark-theme #faqList details p ,
-html.dark-theme #checkoutPanel h2,  
+html.dark-theme #faqList details p,
 html.dark-theme #checkoutPanel span {
     color: #E5E7EB !important;
 }
 
-
-
-
 html.dark-theme #unlockedBanner span,
-html.dark-theme #unlockedBanner button {
-    color: #F9FAFB !important;
-}
+html.dark-theme #unlockedBanner button,
 html.dark-theme #priceMainDisplay,
-html.dark-theme #logo_link a{
+html.dark-theme #logo_link a {
     color: #E5E7EB !important;
 }
- 
