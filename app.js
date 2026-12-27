@@ -10,6 +10,31 @@ const PAYMENT_CARD_HOLDER = 'ԳՈՌ ԵՂԻԱԶԱՐՅԱՆ';
 const PAYMENT_CARD_NUMBER = '4355 0539 2415 7730';
 const PAYMENT_DESTINATION = `${PAYMENT_CARD_HOLDER} • ${PAYMENT_CARD_NUMBER}`;
 
+// 3-օրյա զեղչի կարգավորումներ (ավտոմատ կերպով կդառնա 6,900 ֏ ժամկետը լրանալուց հետո)
+const PROMO_END_ISO = '2026-12-30T21:55:00+04:00';
+const PROMO_END_MS = new Date(PROMO_END_ISO).getTime();
+
+function isPromoActive() {
+    return Date.now() < PROMO_END_MS;
+}
+
+function getCurrentPriceLabel(mode = 'AMD') {
+    if (isPromoActive()) {
+        return mode === 'AMD' ? '3,000 ֏' : '$8';
+    }
+    return mode === 'AMD' ? '6,900 ֏' : '$18';
+}
+
+function formatPromoTimeLeft(ms) {
+    if (ms <= 0) return '00:00:00';
+    const totalSec = Math.floor(ms / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const hrs = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, '0');
+    const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+    const secs = String(totalSec % 60).padStart(2, '0');
+    return days > 0 ? `${days} օր ${hrs}:${mins}:${secs}` : `${hrs}:${mins}:${secs}`;
+}
+
 function formatStatusLabel(status) {
     if (status === 'paid') return SUBSCRIBED_LABEL;
     if (status === 'pending') return 'Սպասվում է հաստատմանը';
@@ -50,7 +75,7 @@ function initPaymentPage() {
     const q = new URLSearchParams(location.search);
     let email = (q.get('email') || '—').trim().toLowerCase();
     let userId = null;
-    const amount = q.get('amount') || '12,900 ֏';
+    const amount = q.get('amount') || getCurrentPriceLabel('AMD');
     const method = q.get('method') || 'Փոխանցում';
     const dest = DESTINATIONS[method] || PAYMENT_DESTINATION;
     const subject = 'aicompass վճարման հաստատում';
@@ -473,17 +498,52 @@ if (IS_PAYMENT_PAGE) {
     }
 
     function updateCurrencyUI() {
+        const active = isPromoActive();
         const amd = currencyMode === 'AMD';
+        const currentPrice = getCurrentPriceLabel(currencyMode);
+        const regularPrice = amd ? '6,900 ֏' : '$18';
+
         const priceMain = document.getElementById('priceMainDisplay');
         const priceOld = document.getElementById('priceOldDisplay');
+        const promoBanner = document.getElementById('promoBanner');
+        const promoNote = document.getElementById('promoNoteText');
+        const checkoutPromoNote = document.getElementById('checkoutPromoNote');
         const currencyBtn = document.getElementById('currencyToggleBtn');
         const checkoutPrice = document.getElementById('checkoutPriceText');
         const payBtnText = document.getElementById('payBtnText');
-        if (priceMain) priceMain.textContent = amd ? '12,900 ֏' : '$29';
-        if (priceOld) priceOld.textContent = amd ? '24,000 ֏' : '$49';
-        if (currencyBtn) currencyBtn.textContent = amd ? 'Ցույց տալ դոլարով ($29)' : 'Ցույց տալ դրամով (12,900 ֏)';
-        if (checkoutPrice) checkoutPrice.textContent = amd ? '12,900 ֏' : '$29';
-        if (payBtnText) payBtnText.textContent = amd ? 'Գրանցել հայտը (12,900 ֏)' : 'Գրանցել հայտը ($29)';
+
+        if (priceMain) priceMain.textContent = currentPrice;
+        if (priceOld) {
+            priceOld.textContent = regularPrice;
+            priceOld.classList.toggle('hidden', !active);
+        }
+        if (promoBanner) promoBanner.classList.toggle('hidden', !active);
+        if (promoNote) promoNote.classList.toggle('hidden', !active);
+        if (checkoutPromoNote) checkoutPromoNote.classList.toggle('hidden', !active);
+
+        if (currencyBtn) {
+            currencyBtn.textContent = amd
+                ? `Ցույց տալ դոլարով (${getCurrentPriceLabel('USD')})`
+                : `Ցույց տալ դրամով (${getCurrentPriceLabel('AMD')})`;
+        }
+        if (checkoutPrice) checkoutPrice.textContent = currentPrice;
+        if (payBtnText) payBtnText.textContent = `Գրանցել հայտը (${currentPrice})`;
+    }
+
+    function startPromoCountdown() {
+        const tick = () => {
+            const leftMs = PROMO_END_MS - Date.now();
+            const text = formatPromoTimeLeft(leftMs);
+            const mainCd = document.getElementById('promoCountdown');
+            const checkoutCd = document.getElementById('checkoutCountdown');
+            if (mainCd) mainCd.textContent = text;
+            if (checkoutCd) checkoutCd.textContent = text;
+            if (leftMs <= 0) {
+                updateCurrencyUI();
+            }
+        };
+        tick();
+        setInterval(tick, 1000);
     }
 
     function stopPurchasesPolling() {
@@ -921,7 +981,7 @@ if (IS_PAYMENT_PAGE) {
         }
 
         const emailLower = currentUser.email.toLowerCase();
-        const amountLabel = currencyMode === 'AMD' ? '12,900 ֏' : '$29';
+        const amountLabel = getCurrentPriceLabel(currencyMode);
 
         const existing = await findExistingActivePurchase(currentUser);
         if (existing?.status === 'paid') {
@@ -1053,6 +1113,7 @@ if (IS_PAYMENT_PAGE) {
     applyTheme(applySavedThemeToDocument());
     updateAccountHeaderUI();
     updateCurrencyUI();
+    startPromoCountdown();
     updateAccessUI();
     initFilters();
     renderCards();
