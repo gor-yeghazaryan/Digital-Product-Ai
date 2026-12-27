@@ -71,11 +71,16 @@
         </div>
 
         <div id="heroLockedBlock" class="bg-bgMain border border-borderSubtle rounded-2xl p-5 space-y-3 min-w-[260px]">
-          <div class="flex items-baseline gap-2">
-            <span id="priceMainDisplay" class="text-2xl font-extrabold text-charcoal">12,900 ֏</span>
-            <span id="priceOldDisplay" class="text-sm line-through text-gray-400">24,000 ֏</span>
+          <div id="promoBanner" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">
+            <span>🔥 3-օրյա զեղչ • մնաց</span>
+            <span id="promoCountdown" class="font-mono">--:--:--</span>
           </div>
-          <button id="currencyToggleBtn" type="button" class="text-xs font-semibold text-goldDark underline">Ցույց տալ դոլարով ($29)</button>
+          <div class="flex items-baseline gap-2">
+            <span id="priceMainDisplay" class="text-2xl font-extrabold text-charcoal">3,000 ֏</span>
+            <span id="priceOldDisplay" class="text-sm line-through text-gray-400">6,900 ֏</span>
+          </div>
+          <p id="promoNoteText" class="text-[11px] text-gray-500">3 օրից հետո գինը կդառնա 6,900 ֏</p>
+          <button id="currencyToggleBtn" type="button" class="text-xs font-semibold text-goldDark underline">Ցույց տալ դոլարով ($8)</button>
           <button id="openCheckoutBtn" type="button" class="w-full px-4 py-3 rounded-xl bg-charcoal text-white text-sm font-semibold hover:bg-black transition-colors">
             Ստանալ ամբողջական հասանելիություն
           </button>
@@ -250,8 +255,11 @@
     <div id="checkoutBackdrop" class="modal-backdrop opacity-0 fixed inset-0 bg-black/60"></div>
     <div id="checkoutPanel" class="modal-panel opacity-0 translate-y-6 relative z-10 w-full max-w-md bg-white border border-borderSubtle rounded-3xl p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-xl font-bold text-charcoal">Փաթեթի հայտ — <span id="checkoutPriceText">12,900 ֏</span></h2>
+        <h2 class="text-xl font-bold text-charcoal">Փաթեթի հայտ — <span id="checkoutPriceText">3,000 ֏</span></h2>
         <button id="closeCheckoutBtn" type="button" class="text-gray-400 text-lg">✕</button>
+      </div>
+      <div id="checkoutPromoNote" class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium">
+        🔥 Հատուկ գին՝ 3,000 ֏ (մնաց <span id="checkoutCountdown" class="font-mono font-bold">--:--:--</span>)։ Հետո՝ 6,900 ֏։
       </div>
       <div id="checkoutError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs"></div>
       <div id="checkoutFormView">
@@ -259,7 +267,7 @@
           <input id="buyerName" type="text" placeholder="Անուն Ազգանուն" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm" />
           <input id="buyerEmail" type="email" placeholder="Էլ․ հասցե" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm" />
           <button type="submit" class="w-full py-3 rounded-xl bg-charcoal text-white text-sm font-semibold">
-            <span id="payBtnText">Գրանցել հայտը (12,900 ֏)</span>
+            <span id="payBtnText">Գրանցել հայտը (3,000 ֏)</span>
           </button>
         </form>
       </div>
